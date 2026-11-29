@@ -1,0 +1,2492 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>第十課《老鼠嫁女兒》預習與複習互動樂高屋</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (warm eye-care storybook paper + LEGO brick palette) */
+      --background: #fdf8ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #f5edd9;
+      --surface-container-high: #ebe0c4;
+
+      /* Ink */
+      --on-surface: #2d241e;
+      --on-surface-variant: #5c4d42;
+
+      /* Rules */
+      --outline: #8d7b68;
+      --outline-variant: #dfd3ba;
+
+      /* Accents (LEGO brick storybook colors with WCAG AA contrast) */
+      --primary: #c8372d;
+      --primary-hover: #ad2b22;
+      --primary-shadow: #8a1f18;
+      --on-primary: #ffffff;
+      --primary-container: #fde3df;
+      --on-primary-container: #7c1c16;
+
+      --secondary: #1d5fa7;
+      --secondary-hover: #164b85;
+      --secondary-shadow: #103763;
+      --on-secondary: #ffffff;
+      --secondary-container: #e1effe;
+      --on-secondary-container: #133e6e;
+
+      --tertiary: #f5b800;
+      --tertiary-shadow: #b88500;
+      --tertiary-container: #fff2bf;
+      --on-tertiary-container: #5c4000;
+
+      --error: #b32424;
+      --error-container: #fde8e8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1f7a44;
+      --positive-shadow: #14542e;
+      --positive-container: #def7e8;
+      --on-positive-container: #124d2a;
+      --warning: #c96408;
+      --warning-container: #ffeed9;
+
+      /* LEGO character & brick fills */
+      --lego-yellow: #ffd233;
+      --lego-yellow-dark: #d9a300;
+      --lego-red: #d93b30;
+      --lego-blue: #2573c2;
+      --lego-green: #2d9354;
+      --lego-orange: #ea751c;
+      --lego-purple: #784ba8;
+      --lego-black: #2f2c2a;
+      --lego-gray: #8f8a84;
+      --lego-cream: #fff6e0;
+      --lego-pink: #f38ba8;
+      --lego-sky: #6bc4eb;
+
+      /* Data series */
+      --data-1: #c8372d;
+      --data-2: #1d5fa7;
+      --data-3: #1f7a44;
+      --data-4: #c96408;
+      --data-context: #c9bca4;
+
+      /* Focus ring */
+      --focus: #1d5fa7;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+      /* Type scale (clear, enlarged for students) */
+      --display-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9rem);
+
+      /* Shape */
+      --rounded: 1.125rem;
+      --rounded-lg: 1.75rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+      --space-3xl: 5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Style effects (tinted colorful 3D shadows) */
+      --shadow-red: 0 6px 0 var(--primary-shadow), 0 10px 22px rgb(200 55 45 / 0.22);
+      --shadow-red-soft: 0 6px 18px rgb(200 55 45 / 0.14);
+      --shadow-blue: 0 6px 0 var(--secondary-shadow), 0 10px 22px rgb(29 95 167 / 0.22);
+      --shadow-blue-soft: 0 6px 18px rgb(29 95 167 / 0.14);
+      --shadow-yellow: 0 6px 0 var(--tertiary-shadow), 0 10px 22px rgb(245 184 0 / 0.24);
+      --shadow-green: 0 6px 0 var(--positive-shadow), 0 10px 22px rgb(31 122 68 / 0.22);
+      --shadow-green-soft: 0 6px 18px rgb(31 122 68 / 0.14);
+      --shadow-card: 0 6px 0 var(--outline-variant), 0 12px 28px rgb(92 77 66 / 0.1);
+      --shadow-card-hover: 0 8px 0 var(--outline-variant), 0 16px 32px rgb(92 77 66 / 0.16);
+      --pop-scale: scale(1.025);
+      --lift: translateY(-3px);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      background-image: radial-gradient(var(--outline-variant) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      -webkit-tap-highlight-color: transparent;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top utility bar with prominent top-left 3D return button */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: var(--body-size);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-red);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      cursor: pointer;
+    }
+    .btn-home:hover {
+      background: var(--primary-hover);
+      transform: var(--lift);
+    }
+    .btn-home:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--primary-shadow);
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 3px 0 var(--outline-variant);
+    }
+    .status-pill strong {
+      color: var(--primary);
+    }
+
+    /* Storybook Hero Card with LEGO Bricks & Characters */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-card);
+      border: 3px solid var(--outline-variant);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+      position: relative;
+    }
+
+    .lego-stud-row {
+      display: flex;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .lego-stud {
+      width: 28px;
+      height: 12px;
+      border-radius: var(--space-xs) var(--space-xs) 0 0;
+      background: var(--primary);
+      box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.35);
+    }
+    .lego-stud.is-blue { background: var(--secondary); }
+    .lego-stud.is-yellow { background: var(--tertiary); }
+    .lego-stud.is-green { background: var(--positive); }
+
+    .kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      border: 2px solid var(--tertiary);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      margin: var(--space-sm) 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-lede {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 60ch;
+    }
+
+    .hero-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 2px dashed var(--outline);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .hero-characters {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .hero-caption {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-align: center;
+      margin: 0;
+    }
+
+    /* 3D Navigation Tabs */
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      padding: var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      border: 2px solid var(--outline-variant);
+    }
+
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 56px;
+      padding: var(--space-sm) var(--space-md);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: var(--body-size);
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--outline-variant);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+      text-align: center;
+    }
+    .tab-btn:hover {
+      transform: var(--lift);
+      background: var(--tertiary-container);
+    }
+    .tab-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--outline-variant);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary-shadow);
+      box-shadow: var(--shadow-blue);
+    }
+    .tab-btn[aria-selected="true"]:hover {
+      background: var(--secondary-hover);
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      animation: fadeSlideIn var(--dur-long) var(--ease-out);
+    }
+    .tab-panel.is-active {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .section-desc {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* Generic 3D Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      border: 0;
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover { transform: var(--pop-scale); }
+    .btn:active { transform: translateY(3px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-red);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:active { box-shadow: 0 2px 0 var(--primary-shadow); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-blue);
+    }
+    .btn-secondary:hover { background: var(--secondary-hover); }
+    .btn-secondary:active { box-shadow: 0 2px 0 var(--secondary-shadow); }
+
+    .btn-yellow {
+      background: var(--tertiary);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-yellow);
+    }
+    .btn-yellow:active { box-shadow: 0 2px 0 var(--tertiary-shadow); }
+
+    .btn-green {
+      background: var(--positive);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-green);
+    }
+    .btn-green:active { box-shadow: 0 2px 0 var(--positive-shadow); }
+
+    .btn-outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      box-shadow: 0 4px 0 var(--outline-variant);
+    }
+    .btn-outline:hover { background: var(--surface-container); }
+
+    /* Module 1: Natural paragraph / scene cards */
+    .scene-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .scene-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 3px solid var(--outline-variant);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .scene-card:hover {
+      box-shadow: var(--shadow-card-hover);
+    }
+    .scene-card.is-opened {
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-blue-soft);
+    }
+
+    .scene-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .act-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+    .act-badge.is-act1 { background: var(--primary-container); color: var(--on-primary-container); }
+    .act-badge.is-act2 { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .act-badge.is-act3 { background: var(--positive-container); color: var(--on-positive-container); }
+
+    .scene-header-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .scene-avatar {
+      flex-shrink: 0;
+      width: 68px;
+      height: 68px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scene-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .scene-meta {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      font-weight: 500;
+    }
+
+    .scene-clue {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .scene-answer {
+      display: none;
+      background: var(--tertiary-container);
+      border: 2px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      gap: var(--space-sm);
+      flex-direction: column;
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .scene-card.is-opened .scene-answer {
+      display: flex;
+    }
+    .scene-answer-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-tertiary-container);
+      margin: 0;
+    }
+    .scene-answer-text {
+      margin: 0;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .scene-note {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .flip-btn {
+      margin-top: auto;
+      width: 100%;
+    }
+
+    /* Meaning Segments (起因 / 經過 / 結果) */
+    .meaning-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: 3px solid var(--outline-variant);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .stages-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .stage-box {
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 2px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .stage-box.is-cause { background: var(--primary-container); border-color: var(--primary); }
+    .stage-box.is-process { background: var(--secondary-container); border-color: var(--secondary); }
+    .stage-box.is-result { background: var(--positive-container); border-color: var(--positive); }
+
+    .stage-tag {
+      font-weight: 900;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+    .stage-box.is-cause .stage-tag { color: var(--on-primary-container); }
+    .stage-box.is-process .stage-tag { color: var(--on-secondary-container); }
+    .stage-box.is-result .stage-tag { color: var(--on-positive-container); }
+
+    .chain-bar {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 2px solid var(--outline-variant);
+    }
+    .chain-node {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      font-weight: 800;
+      box-shadow: 0 3px 0 var(--outline-variant);
+    }
+    .chain-node.is-winner {
+      background: var(--tertiary);
+      border-color: var(--tertiary-shadow);
+      box-shadow: 0 3px 0 var(--tertiary-shadow);
+    }
+    .chain-arrow {
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    /* Dropdown Matching Exercise */
+    .matching-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .matching-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 2px solid var(--outline-variant);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .matching-item.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+    }
+    .matching-item.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .matching-prompt {
+      margin: 0;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .select-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .select-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .brick-select {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .matching-feedback {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: none;
+    }
+    .matching-item.is-correct .matching-feedback,
+    .matching-item.is-wrong .matching-feedback {
+      display: block;
+    }
+    .matching-item.is-correct .matching-feedback { color: var(--on-positive-container); }
+    .matching-item.is-wrong .matching-feedback { color: var(--error); }
+
+    .matching-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .matching-summary {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--tertiary-container);
+      border: 2px solid var(--tertiary);
+      font-weight: 800;
+      display: none;
+    }
+    .matching-summary.is-visible { display: block; }
+
+    /* Module 2: PIRLS Quiz */
+    .pirls-overview {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 3px solid var(--outline-variant);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .pirls-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--outline-variant);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .filter-chip:hover { transform: var(--pop-scale); }
+    .filter-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary-shadow);
+      box-shadow: 0 3px 0 var(--primary-shadow);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 18px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 2px solid var(--outline-variant);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--positive);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: 3px solid var(--outline-variant);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-card.is-hidden { display: none; }
+    .quiz-card.is-answered-correct { border-color: var(--positive); box-shadow: var(--shadow-green-soft); }
+    .quiz-card.is-answered-wrong { border-color: var(--error); box-shadow: var(--shadow-red-soft); }
+
+    .quiz-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .pirls-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+    .pirls-badge.lvl-1 { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .pirls-badge.lvl-2 { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .pirls-badge.lvl-3 { background: var(--primary-container); color: var(--on-primary-container); }
+    .pirls-badge.lvl-4 { background: var(--positive-container); color: var(--on-positive-container); }
+
+    .quiz-q-num {
+      font-weight: 900;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quiz-question {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 54px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-align: left;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--outline-variant);
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: var(--lift);
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .option-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--outline-variant);
+    }
+    .option-btn:disabled { cursor: default; }
+
+    .option-btn.is-correct-choice {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+      box-shadow: 0 4px 0 var(--positive);
+    }
+    .option-btn.is-wrong-choice {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      box-shadow: 0 4px 0 var(--error);
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: var(--label-size);
+    }
+
+    .quiz-explanation {
+      display: none;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border-left: 6px solid var(--secondary);
+      gap: var(--space-xs);
+      flex-direction: column;
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .quiz-explanation.is-visible { display: flex; }
+    .quiz-explanation.is-right { border-left-color: var(--positive); background: var(--positive-container); }
+    .quiz-explanation.is-wrong { border-left-color: var(--error); background: var(--error-container); }
+
+    .quiz-exp-title {
+      margin: 0;
+      font-weight: 900;
+    }
+    .quiz-exp-body {
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .quiz-exp-source {
+      margin: 0;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Scoreboard & LEGO Medal Card */
+    .scoreboard-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: 3px solid var(--tertiary);
+      box-shadow: var(--shadow-yellow);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .medal-badge-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      background: var(--tertiary-container);
+      border-radius: var(--rounded);
+      border: 2px solid var(--tertiary);
+      min-width: 150px;
+      text-align: center;
+    }
+    .score-number {
+      font-family: var(--font-headline);
+      font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+    }
+    .medal-title {
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .medal-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Module 3: Mind Map & Structure Tree */
+    .mindmap-visual-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 3px solid var(--outline-variant);
+      box-shadow: var(--shadow-card);
+      overflow-x: auto;
+    }
+    .mindmap-svg {
+      width: 100%;
+      min-width: 660px;
+      height: auto;
+      display: block;
+    }
+
+    .tree-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .branch-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 3px solid var(--outline-variant);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .branch-card.is-red { border-top: 10px solid var(--primary); }
+    .branch-card.is-blue { border-top: 10px solid var(--secondary); }
+    .branch-card.is-yellow { border-top: 10px solid var(--tertiary); }
+    .branch-card.is-green { border-top: 10px solid var(--positive); }
+
+    .branch-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .brick-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .brick-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .brick-tag {
+      display: inline-block;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 800;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      color: var(--on-surface-variant);
+    }
+    .brick-example {
+      margin: 0;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--tertiary);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .brick-note {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .interactive-lab {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: 3px solid var(--secondary);
+      box-shadow: var(--shadow-blue-soft);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .lab-output {
+      background: var(--secondary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 2px solid var(--secondary);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding: var(--space-md) 0 var(--space-xl);
+    }
+
+    /* SVG LEGO styling helpers */
+    .lego-head { fill: var(--lego-yellow); stroke: var(--on-surface); stroke-width: 2.5; }
+    .lego-head-black { fill: var(--lego-black); stroke: var(--on-surface); stroke-width: 2.5; }
+    .lego-head-wall { fill: var(--lego-gray); stroke: var(--on-surface); stroke-width: 2.5; }
+    .lego-eye { fill: var(--on-surface); }
+    .lego-eye-gold { fill: var(--lego-yellow); }
+    .lego-blush { fill: var(--lego-pink); opacity: 0.7; }
+    .lego-smile { fill: none; stroke: var(--on-surface); stroke-width: 2.5; stroke-linecap: round; }
+    .lego-body-red { fill: var(--lego-red); stroke: var(--on-surface); stroke-width: 2.5; }
+    .lego-body-blue { fill: var(--lego-blue); stroke: var(--on-surface); stroke-width: 2.5; }
+    .lego-body-green { fill: var(--lego-green); stroke: var(--on-surface); stroke-width: 2.5; }
+    .lego-body-orange { fill: var(--lego-orange); stroke: var(--on-surface); stroke-width: 2.5; }
+    .lego-body-purple { fill: var(--lego-purple); stroke: var(--on-surface); stroke-width: 2.5; }
+    .lego-body-black { fill: var(--lego-black); stroke: var(--on-surface); stroke-width: 2.5; }
+    .lego-body-sky { fill: var(--lego-sky); stroke: var(--on-surface); stroke-width: 2.5; }
+    .lego-body-gray { fill: var(--lego-gray); stroke: var(--on-surface); stroke-width: 2.5; }
+    .lego-ear { fill: var(--lego-yellow-dark); stroke: var(--on-surface); stroke-width: 2.5; }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .hero-panel { grid-template-columns: 1fr; }
+      .stages-row { grid-template-columns: 1fr; }
+      .matching-item { grid-template-columns: 1fr; }
+      .scoreboard-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .tab-nav { grid-template-columns: 1fr; }
+      .quiz-options { grid-template-columns: 1fr; }
+      .hero-panel, .meaning-panel, .quiz-card { padding: var(--space-lg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Bar with Prominent Left-Top 3D Button -->
+    <div class="top-bar">
+      <a href="index.html" class="btn-home">🏠 返回課程目錄</a>
+      <div class="status-strip" aria-live="polite">
+        <span class="status-pill">🧱 翻卡進度：<strong id="stat-scenes">0 / 7</strong></span>
+        <span class="status-pill">🎯 測驗進度：<strong id="stat-quiz">0 / 16</strong></span>
+        <span class="status-pill">🏆 目前得分：<strong id="stat-score">0 分</strong></span>
+      </div>
+    </div>
+
+    <!-- Storybook Header -->
+    <header class="hero-panel">
+      <div>
+        <div class="lego-stud-row" aria-hidden="true">
+          <span class="lego-stud"></span>
+          <span class="lego-stud is-blue"></span>
+          <span class="lego-stud is-yellow"></span>
+          <span class="lego-stud is-green"></span>
+        </div>
+        <span class="kicker-pill">第肆單元 跟著故事跑 · 臺灣民間故事劇本</span>
+        <h1 class="display">第十課《<em>老鼠嫁女兒</em>》預習與複習樂高屋</h1>
+        <p class="hero-lede">
+          歡迎來到鼠家村積木劇場！透過積木分幕翻卡、PIRLS 四層次閱讀闖關，以及故事結構心智圖，一起跟著鼠爸、鼠媽、鼠妞和鼠郎，發現「天生我才必有用」的秘密！
+        </p>
+      </div>
+      <div class="hero-stage">
+        <div class="hero-characters" aria-hidden="true">
+          <!-- Cute LEGO Mouse Dad -->
+          <svg width="68" height="84" viewBox="0 0 68 84">
+            <rect x="26" y="4" width="16" height="8" rx="3" class="lego-head"/>
+            <circle cx="15" cy="18" r="9" class="lego-ear"/>
+            <circle cx="53" cy="18" r="9" class="lego-ear"/>
+            <rect x="17" y="12" width="34" height="32" rx="9" class="lego-head"/>
+            <circle cx="27" cy="26" r="2.8" class="lego-eye"/>
+            <circle cx="41" cy="26" r="2.8" class="lego-eye"/>
+            <path d="M27 35 Q34 40 41 35" class="lego-smile"/>
+            <path d="M16 47 L52 47 L56 76 L12 76 Z" class="lego-body-blue"/>
+            <rect x="24" y="54" width="20" height="8" rx="4" fill="var(--tertiary)"/>
+          </svg>
+          <!-- Cute LEGO Bride Mouse Niu -->
+          <svg width="72" height="88" viewBox="0 0 72 88">
+            <rect x="28" y="4" width="16" height="8" rx="3" class="lego-body-red"/>
+            <circle cx="16" cy="20" r="9" class="lego-ear"/>
+            <circle cx="56" cy="20" r="9" class="lego-ear"/>
+            <rect x="19" y="14" width="34" height="32" rx="9" class="lego-head"/>
+            <circle cx="26" cy="33" r="3.5" class="lego-blush"/>
+            <circle cx="46" cy="33" r="3.5" class="lego-blush"/>
+            <circle cx="29" cy="28" r="2.8" class="lego-eye"/>
+            <circle cx="43" cy="28" r="2.8" class="lego-eye"/>
+            <path d="M30 37 Q36 42 42 37" class="lego-smile"/>
+            <path d="M18 49 L54 49 L59 80 L13 80 Z" class="lego-body-red"/>
+            <circle cx="58" cy="56" r="9" class="lego-body-red"/>
+          </svg>
+          <!-- Cute LEGO Groom Mouse Lang -->
+          <svg width="68" height="84" viewBox="0 0 68 84">
+            <rect x="26" y="4" width="16" height="8" rx="3" class="lego-head"/>
+            <circle cx="15" cy="18" r="9" class="lego-ear"/>
+            <circle cx="53" cy="18" r="9" class="lego-ear"/>
+            <rect x="17" y="12" width="34" height="32" rx="9" class="lego-head"/>
+            <circle cx="27" cy="26" r="2.8" class="lego-eye"/>
+            <circle cx="41" cy="26" r="2.8" class="lego-eye"/>
+            <path d="M27 34 Q34 41 41 34" class="lego-smile"/>
+            <path d="M16 47 L52 47 L56 76 L12 76 Z" class="lego-body-green"/>
+            <path d="M26 47 L34 57 L42 47" fill="var(--tertiary)"/>
+          </svg>
+          <!-- Cute LEGO Black Cat -->
+          <svg width="64" height="82" viewBox="0 0 64 82">
+            <polygon points="16,16 22,4 29,14" class="lego-head-black"/>
+            <polygon points="48,16 42,4 35,14" class="lego-head-black"/>
+            <rect x="15" y="12" width="34" height="32" rx="9" class="lego-head-black"/>
+            <circle cx="25" cy="26" r="3" class="lego-eye-gold"/>
+            <circle cx="39" cy="26" r="3" class="lego-eye-gold"/>
+            <path d="M25 35 Q32 39 39 35" stroke="var(--lego-yellow)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M14 47 L50 47 L54 76 L10 76 Z" class="lego-body-black"/>
+          </svg>
+        </div>
+        <p class="hero-caption">樂高小劇場角色：鼠爸、拿綵球的鼠妞、機靈的鼠郎與鬧場黑貓</p>
+      </div>
+    </header>
+
+    <!-- 3 Navigation Tabs -->
+    <nav class="tab-nav" role="tablist" aria-label="學習模組切換">
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-structure" aria-selected="true" aria-controls="tab-structure" onclick="switchTab('structure')">
+        <i data-lucide="blocks" aria-hidden="true"></i>
+        <span>模組一：段落大意與結構釐清</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-quiz" aria-selected="false" aria-controls="tab-quiz" onclick="switchTab('quiz')">
+        <i data-lucide="target" aria-hidden="true"></i>
+        <span>模組二：PIRLS 閱讀理解測驗</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-mindmap" aria-selected="false" aria-controls="tab-mindmap" onclick="switchTab('mindmap')">
+        <i data-lucide="network" aria-hidden="true"></i>
+        <span>模組三：課文重點心智圖總表</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 1: 段落大意與結構釐清 -->
+    <!-- ========================================================= -->
+    <section id="tab-structure" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-structure">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🧱 自然段／幕場情節整理（點擊展開大意）</h2>
+          <p class="section-desc">本課是一篇三幕劇本，依照劇情發展可分為 7 個關鍵幕場片段。先試著回想情節，再點擊按鈕翻開課文標準大意與賞析！</p>
+        </div>
+        <button type="button" class="btn btn-yellow" id="toggle-all-scenes-btn" onclick="toggleAllScenes()">
+          <i data-lucide="sparkles" aria-hidden="true"></i>
+          <span>全部展開答案</span>
+        </button>
+      </div>
+
+      <div class="scene-grid" id="scene-grid"></div>
+
+      <!-- Meaning Section & Interactive Matching -->
+      <div class="meaning-panel">
+        <div>
+          <h2 class="section-title">📖 意義段歸納：起因 → 經過 → 結果</h2>
+          <p class="section-desc">把全課三幕串連起來，就是一條完整的「尋找最強女婿」探索之旅！</p>
+        </div>
+
+        <div class="stages-row">
+          <article class="stage-box is-cause">
+            <h3 class="stage-tag">① 起因（第一幕）</h3>
+            <p><strong>地點：</strong>鼠家村（白天）</p>
+            <p><strong>核心大意：</strong>鼠爸為漂亮的鼠妞舉辦「綵球招親」，不料黑貓突然現身追趕老鼠，招親計畫跟著泡湯。</p>
+          </article>
+          <article class="stage-box is-process">
+            <h3 class="stage-tag">② 經過（第二幕）</h3>
+            <p><strong>地點：</strong>村外 → 村裡牆邊（幾天後的早上）</p>
+            <p><strong>核心大意：</strong>鼠爸、鼠媽想找最強女婿，依序問了太陽、烏雲、大風、牆壁，直到鼠郎鑽出牆洞，才悟出自己捨近求遠、小看了老鼠的本事。</p>
+          </article>
+          <article class="stage-box is-result">
+            <h3 class="stage-tag">③ 結果（第三幕）</h3>
+            <p><strong>地點：</strong>鼠家村（正月初三）</p>
+            <p><strong>核心大意：</strong>鼠爸再次舉辦「綵球招親」，兩情相悅的鼠妞與鼠郎順利接球成親，鼠妞隨花轎隊伍快樂出嫁。</p>
+          </article>
+        </div>
+
+        <div class="chain-bar" aria-label="尋找最強女婿相剋順序">
+          <span class="chain-node">☀️ 太陽</span>
+          <span class="chain-arrow">被遮蔽 →</span>
+          <span class="chain-node">☁️ 烏雲</span>
+          <span class="chain-arrow">被吹散 →</span>
+          <span class="chain-node">💨 大風</span>
+          <span class="chain-arrow">被擋住 →</span>
+          <span class="chain-node">🧱 牆壁</span>
+          <span class="chain-arrow">被咬穿 →</span>
+          <span class="chain-node is-winner">🐭 老鼠（最強本事！）</span>
+        </div>
+
+        <hr style="border: 0; border-top: 2px dashed var(--outline-variant); margin: var(--space-sm) 0;">
+
+        <div>
+          <h3 class="section-title">🧩 意義段與主旨互動配對題</h3>
+          <p class="section-desc">請利用下拉選單，選出每個情節對應的段落結構、順序或核心主旨，全部選好後點擊「送出核對答案」。</p>
+        </div>
+
+        <div class="matching-list" id="matching-list"></div>
+
+        <div class="matching-actions">
+          <button type="button" class="btn btn-primary" onclick="gradeMatching()">
+            <i data-lucide="check-circle-2" aria-hidden="true"></i>
+            <span>送出核對答案</span>
+          </button>
+          <button type="button" class="btn btn-outline" onclick="resetMatching()">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>重設配對練習</span>
+          </button>
+          <div class="matching-summary" id="matching-summary" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 2: PIRLS 閱讀理解四層次測驗 (16題) -->
+    <!-- ========================================================= -->
+    <section id="tab-quiz" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-quiz">
+      <div class="pirls-overview">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🎯 PIRLS 閱讀理解四層次闖關（共 16 題）</h2>
+            <p class="section-desc">點選選項立即批改並顯示課文解析！四個層次各有 4 題，滿分 100 分，完成後看看你能獲得哪一個樂高積木勳章！</p>
+          </div>
+          <button type="button" class="btn btn-outline" id="reset-quiz-top-btn" onclick="resetQuiz(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>重新測驗</span>
+          </button>
+        </div>
+
+        <div class="pirls-filter-row" role="group" aria-label="篩選 PIRLS 閱讀層次">
+          <button type="button" class="filter-chip is-active" data-level="all" onclick="filterQuiz('all')">全部題目 (16)</button>
+          <button type="button" class="filter-chip" data-level="1" onclick="filterQuiz('1')">層次一：提取訊息 (4)</button>
+          <button type="button" class="filter-chip" data-level="2" onclick="filterQuiz('2')">層次二：推論訊息 (4)</button>
+          <button type="button" class="filter-chip" data-level="3" onclick="filterQuiz('3')">層次三：詮釋整合 (4)</button>
+          <button type="button" class="filter-chip" data-level="4" onclick="filterQuiz('4')">層次四：比較評估 (4)</button>
+        </div>
+
+        <div class="progress-track" aria-label="作答進度條">
+          <div class="progress-fill" id="quiz-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="quiz-list" id="quiz-list"></div>
+
+      <!-- Scoreboard & LEGO Medal Reward -->
+      <div class="scoreboard-card" id="scoreboard-card" aria-live="polite">
+        <div class="medal-badge-box" id="medal-visual"></div>
+        <div>
+          <p class="score-number" id="final-score-text">0 分</p>
+          <h3 class="medal-title" id="medal-title">準備挑戰：積木小新手</h3>
+          <p class="medal-desc" id="medal-desc">目前已完成 0 / 16 題，答題後會即時計算總分並頒發專屬樂高勳章稱號！</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="reset-quiz-bottom-btn" onclick="resetQuiz(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>重新測驗</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODULE 3: 課文重點心智圖／結構總表 -->
+    <!-- ========================================================= -->
+    <section id="tab-mindmap" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-mindmap">
+      <div>
+        <h2 class="section-title">🗺️ 第十課《老鼠嫁女兒》心智圖全景</h2>
+        <p class="section-desc">一張圖看懂本課的文體劇本形式、主旨文化、修辭技巧與重要句型短語！</p>
+      </div>
+
+      <!-- Visual SVG Mind Map -->
+      <div class="mindmap-visual-card">
+        <svg class="mindmap-svg" viewBox="0 0 920 400" role="img" aria-label="第十課老鼠嫁女兒課文重點心智圖">
+          <!-- Connector Curves -->
+          <path d="M460 200 C340 200, 310 85, 220 85" fill="none" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M460 200 C340 200, 310 315, 220 315" fill="none" stroke="var(--secondary)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M460 200 C580 200, 610 85, 700 85" fill="none" stroke="var(--tertiary-shadow)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M460 200 C580 200, 610 315, 700 315" fill="none" stroke="var(--positive)" stroke-width="5" stroke-linecap="round"/>
+
+          <!-- Center Node -->
+          <rect x="360" y="148" width="200" height="104" rx="22" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="3.5"/>
+          <text x="460" y="188" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="900" font-size="22" fill="var(--on-surface)">老鼠嫁女兒</text>
+          <text x="460" y="218" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="700" font-size="14" fill="var(--on-tertiary-container)">臺灣民間故事 · 劇本</text>
+          <text x="460" y="238" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="700" font-size="13" fill="var(--on-surface)">天生我才必有用</text>
+
+          <!-- Top-Left: 文體與劇本形式 -->
+          <rect x="20" y="25" width="220" height="120" rx="18" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="3"/>
+          <text x="130" y="56" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="900" font-size="18" fill="var(--on-primary-container)">🎭 應用文本（劇本）</text>
+          <text x="130" y="84" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">• 時間、地點、角色</text>
+          <text x="130" y="106" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">• 旁白推展情節</text>
+          <text x="130" y="128" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">• △ 畫面說明與神態對話</text>
+
+          <!-- Bottom-Left: 主旨與民俗文化 -->
+          <rect x="20" y="255" width="220" height="120" rx="18" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="3"/>
+          <text x="130" y="286" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="900" font-size="18" fill="var(--on-secondary-container)">🏮 主旨與民俗文化</text>
+          <text x="130" y="314" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">• 肯定自我、不捨近求遠</text>
+          <text x="130" y="336" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">• 正月初三老鼠娶親日</text>
+          <text x="130" y="358" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">• 早睡、不點燈、撒米鹽</text>
+
+          <!-- Top-Right: 修辭手法 -->
+          <rect x="680" y="25" width="220" height="120" rx="18" fill="var(--tertiary-container)" stroke="var(--tertiary-shadow)" stroke-width="3"/>
+          <text x="790" y="56" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="900" font-size="18" fill="var(--on-tertiary-container)">✨ 寫作與修辭技巧</text>
+          <text x="790" y="84" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">• 類疊：快跑！快跑！</text>
+          <text x="790" y="106" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">• 感嘆：哇！／唉呀！</text>
+          <text x="790" y="128" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">• 擬人對話與比喻（泡湯）</text>
+
+          <!-- Bottom-Right: 句型與短語 -->
+          <rect x="680" y="255" width="220" height="120" rx="18" fill="var(--positive-container)" stroke="var(--positive)" stroke-width="3"/>
+          <text x="790" y="286" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="900" font-size="18" fill="var(--on-positive-container)">🧱 句型與短語寶庫</text>
+          <text x="790" y="314" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">• 假設複句：如果……</text>
+          <text x="790" y="336" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">• 因果複句：既然……就……</text>
+          <text x="790" y="358" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-weight="700" font-size="14" fill="var(--on-surface)">• 短語：轉了好幾圈</text>
+        </svg>
+      </div>
+
+      <!-- Detailed Stepped Brick Tree Cards -->
+      <div class="tree-grid">
+        <!-- Branch 1 -->
+        <article class="branch-card is-red">
+          <h3 class="branch-title">🎭 一、文體特色：應用文本（劇本）</h3>
+          <div class="brick-item">
+            <div class="brick-item-head"><span>1. 時間、地點、角色</span><span class="brick-tag">幕首標示</span></div>
+            <p class="brick-example">例：「時間：白天 地點：鼠家村 角色：鼠爸、鼠妞、鼠郎、村中老鼠們、黑貓」</p>
+            <p class="brick-note">劇本特有的開頭形式，讓讀者與演員一眼掌握該幕的場景與主要人物。</p>
+          </div>
+          <div class="brick-item">
+            <div class="brick-item-head"><span>2. 旁白與「△」畫面說明</span><span class="brick-tag">情節推手</span></div>
+            <p class="brick-example">例：「△ 幕起，鼠爸及鼠妞走上臺，臺下鬧哄哄。」</p>
+            <p class="brick-note">《旁白》負責交代故事背景與推進情節；《△》用來表示舞臺畫面說明或動作敘述。</p>
+          </div>
+          <div class="brick-item">
+            <div class="brick-item-head"><span>3. 人物對話＋神態括號</span><span class="brick-tag">語氣線索</span></div>
+            <p class="brick-example">例：「鼠爸：（愁容滿面）唉！前幾天那黑貓真是嚇人！」</p>
+            <p class="brick-note">透過括號裡的表情與動作（如抹汗、睜大眼、羞答答），幫助我們讀出人物個性與說話語氣。</p>
+          </div>
+        </article>
+
+        <!-- Branch 2 -->
+        <article class="branch-card is-blue">
+          <h3 class="branch-title">🏮 二、主旨寓意與民俗文化</h3>
+          <div class="brick-item">
+            <div class="brick-item-head"><span>1. 本課核心主旨</span><span class="brick-tag">課文啟發</span></div>
+            <p class="brick-example">「天生我才必有用，每個人都有自己的長處。」</p>
+            <p class="brick-note">在欣賞太陽、烏雲、大風、牆壁優點的同時，也要肯定自己的價值，不妄自菲薄、不捨近求遠。</p>
+          </div>
+          <div class="brick-item">
+            <div class="brick-item-head"><span>2. 正月初三老鼠娶親傳說</span><span class="brick-tag">年節民俗</span></div>
+            <p class="brick-example">「年初三，早上床，今晚鼠妞嫁鼠郎。」</p>
+            <p class="brick-note">老鼠是夜行性動物，傳說初三夜晚是老鼠結婚日，人們提早上床、不點燈、在地上撒米和鹽，不打擾老鼠的喜事。</p>
+          </div>
+          <div class="brick-item">
+            <div class="brick-item-head"><span>3. 為什麼黑貓會來鬧場？</span><span class="brick-tag">十二生肖典故</span></div>
+            <p class="brick-example">貓與鼠因生肖排行結下深仇，因此劇本安排黑貓出來打亂招親。</p>
+            <p class="brick-note">相傳老鼠偷聽到貓的通知捷足先登，貓反被擠出生肖之列，從此貓一見老鼠就追捕。</p>
+          </div>
+        </article>
+
+        <!-- Branch 3 -->
+        <article class="branch-card is-yellow">
+          <h3 class="branch-title">✨ 三、寫作手法與修辭解析</h3>
+          <div class="brick-item">
+            <div class="brick-item-head"><span>1. 類疊修辭</span><span class="brick-tag">重複加強語氣</span></div>
+            <p class="brick-example">「給我！給我！」／「快跑！快跑！」</p>
+            <p class="brick-note">同一個字詞或語句重複使用，能加強危險時催促逃命的急迫感，讓文章更有節奏感。</p>
+          </div>
+          <div class="brick-item">
+            <div class="brick-item-head"><span>2. 感嘆修辭</span><span class="brick-tag">呼聲表露情感</span></div>
+            <p class="brick-example">「哇！太陽不見了！烏雲哪！」／「唉呀！我真是捨近求遠！」</p>
+            <p class="brick-note">用「唉」、「哇」、「唉唷」、「唉呀」等呼聲，傳達心有餘悸、驚訝讚嘆或恍然大悟的情緒。</p>
+          </div>
+          <div class="brick-item">
+            <div class="brick-item-head"><span>3. 擬人與比喻</span><span class="brick-tag">生動畫面感</span></div>
+            <p class="brick-example">「招親也跟著泡湯了。」／牆壁：（睜大眼）「唉唷！誰又咬我的腳？」</p>
+            <p class="brick-note">「泡湯」比喻計畫落空；太陽、烏雲、大風、牆壁皆被賦予人的語言與表情，讓對話充滿童趣。</p>
+          </div>
+        </article>
+
+        <!-- Branch 4 -->
+        <article class="branch-card is-green">
+          <h3 class="branch-title">🧱 四、重要句型與短語練習</h3>
+          <div class="brick-item">
+            <div class="brick-item-head"><span>1. 假設複句：如果……</span><span class="brick-tag">假設情況與結果</span></div>
+            <p class="brick-example">課文：「但如果碰到牆，要去哪兒都別想。」</p>
+            <p class="brick-note">例句：「如果明天天氣晴朗，媽媽就要在陽臺晒棉被。」（前句提出假設，後句說明結果）</p>
+          </div>
+          <div class="brick-item">
+            <div class="brick-item-head"><span>2. 因果複句：既然……就……</span><span class="brick-tag">根據事實推論</span></div>
+            <p class="brick-example">課文：「既然你們兩情相悅，就祝福你們吧！」</p>
+            <p class="brick-note">例句：「既然生病了，就應該請假，在家好好休息。」（先說明已發生的原因，再推論決定後續做法）</p>
+          </div>
+          <div class="brick-item">
+            <div class="brick-item-head"><span>3. 課文短語結構</span><span class="brick-tag">擴寫好幫手</span></div>
+            <p class="brick-example">「轉了好幾圈」（動詞＋了＋好＋副詞＋量詞）<br>「隨著花轎隊伍出嫁去」（動詞＋著＋名詞＋動詞＋去）</p>
+            <p class="brick-note">仿寫參考：「想了好多次」、「沿著推薦路線爬山去」。</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Grammar & Rhetoric Spotlight Lab -->
+      <div class="interactive-lab">
+        <div>
+          <h3 class="section-title">🔬 語文修辭與句型積木實驗室</h3>
+          <p class="section-desc">點擊下方標籤，切換查看課文例句拆解與生活造句示範！</p>
+        </div>
+        <div class="lab-tabs" role="group" aria-label="語文實驗室切換">
+          <button type="button" class="filter-chip is-active" data-lab="rhetoric-repeat" onclick="showLabExample('rhetoric-repeat')">類疊：快跑！快跑！</button>
+          <button type="button" class="filter-chip" data-lab="rhetoric-exclaim" onclick="showLabExample('rhetoric-exclaim')">感嘆：哇！太陽不見了</button>
+          <button type="button" class="filter-chip" data-lab="sentence-if" onclick="showLabExample('sentence-if')">假設複句：如果……</button>
+          <button type="button" class="filter-chip" data-lab="sentence-since" onclick="showLabExample('sentence-since')">因果複句：既然……就……</button>
+        </div>
+        <div class="lab-output" id="lab-output" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      內容依據國語第十課《老鼠嫁女兒》課文、課文賞析、修辭與語文練習編製 · 臺灣民間故事劇本
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // Data: Module 1 (7 Scenes / Natural Paragraphs)
+    // =========================================================
+    const SCENES_DATA = [
+      {
+        id: `scene-1`,
+        act: `第一幕 · 片段 1`,
+        actClass: `is-act1`,
+        charType: `niu`,
+        title: `鼠家村舉辦「綵球招親」`,
+        meta: `時間：白天 ｜ 地點：鼠家村`,
+        clue: `鼠爸和漂亮的鼠妞走上高臺，臺下鬧哄哄的。鼠妞手裡拿著紅綵球，眼睛卻害羞地看向誰呢？`,
+        summary: `鼠家村的鼠爸為了幫漂亮的女兒鼠妞找個好丈夫，決定舉辦「綵球招親」。其實鼠妞與臺下的鼠郎早已情投意合，為後續劇情埋下伏筆。`,
+        note: `🎭 劇本小知識：劇本開頭用「時間、地點、角色」交代背景，「旁白」推進情節，「△」表示舞臺畫面與動作說明。`
+      },
+      {
+        id: `scene-2`,
+        act: `第一幕 · 片段 2`,
+        actClass: `is-act1`,
+        charType: `cat`,
+        title: `黑貓突然現身，招親泡湯`,
+        meta: `衝突發生：黑貓鬧場`,
+        clue: `一道黑影跳出來大喊：「哈哈！吃大餐時間到！喵！」眾鼠四散奔逃，發生了什麼事？`,
+        summary: `黑貓突然衝進招親會場追捕老鼠，鼠郎趕緊拉著鼠妞「快跑！快跑！」往外逃，不一會兒老鼠們全逃光，綵球招親也跟著「泡湯」了。`,
+        note: `✨ 修辭亮點：「快跑！快跑！」運用類疊修辭，加強遇到危險時的急迫感；「泡湯」比喻計畫落空、白費功夫。`
+      },
+      {
+        id: `scene-3`,
+        act: `第二幕 · 第一站`,
+        actClass: `is-act2`,
+        charType: `sun`,
+        title: `村外尋訪「太陽」`,
+        meta: `時間：幾天後的早上 ｜ 地點：村外`,
+        clue: `鼠爸心有餘悸想找最強女婿。鼠媽抹汗抬頭看烈日，認為太陽強到沒人擋得住，太陽卻怎麼說？`,
+        summary: `鼠爸和鼠媽出門找最強女婿，第一站問太陽是不是世上最強。太陽謙虛回答自己雖能帶來溫暖，但「烏雲一來，我就只能躲起來」。`,
+        note: `🔍 科學與人物觀察：烏雲雲層厚時會遮蔽陽光，所以太陽說只能躲起來；太陽只說專長與弱點，是四位對象中最謙虛的一位。`
+      },
+      {
+        id: `scene-4`,
+        act: `第二幕 · 第二站`,
+        actClass: `is-act2`,
+        charType: `cloud`,
+        title: `遇見遮住太陽的「烏雲」`,
+        meta: `相剋接力：太陽 → 烏雲`,
+        clue: `烏雲飛過來把太陽遮住，鼠爸驚訝大喊：「哇！太陽不見了！」烏雲正得意時，誰把他推走了？`,
+        summary: `烏雲自信地說可以把太陽遮住，但話才說完，聲音就變小，原來是「大風」輕輕把烏雲推出場外，連烏雲都招架不住。`,
+        note: `✨ 修辭亮點：「哇！太陽不見了！烏雲哪！」運用感嘆修辭，表露鼠爸看見太陽被遮住時的驚訝與讚嘆。`
+      },
+      {
+        id: `scene-5`,
+        act: `第二幕 · 第三站`,
+        actClass: `is-act2`,
+        charType: `wind`,
+        title: `請教吹散烏雲的「大風」`,
+        meta: `相剋接力：烏雲 → 大風`,
+        clue: `大風說只要一吹氣就「煙消雲散，草木彎腰」，那大風就是最強的嗎？他最怕遇見誰？`,
+        summary: `大風雖然連烏雲都能吹散，卻坦言「如果碰到牆，要去哪兒都別想」，接著熱心地吹氣送鼠爸和鼠媽轉了好幾圈，停在村裡的牆邊。`,
+        note: `📝 句型與短語：「如果碰到牆……」是假設複句；「轉了好幾圈」是「動詞＋了＋好＋副詞＋量詞」短語練習。`
+      },
+      {
+        id: `scene-6`,
+        act: `第二幕 · 第四站`,
+        actClass: `is-act2`,
+        charType: `lang`,
+        title: `牆邊悟出老鼠的本事`,
+        meta: `相剋接力：牆壁 → 老鼠`,
+        clue: `鼠爸問牆壁願不願意當女婿，牆壁忽然大喊「唉唷！誰又咬我的腳？」，從牆洞爬出來的是誰？`,
+        summary: `原來是鼠郎咬破牆壁爬出牆洞，自信說出「天下沒有老鼠穿不透的牆」。鼠爸拍頭大悟自己「捨近求遠」，竟然小看了老鼠打洞的本事！`,
+        note: `💡 核心轉折：老鼠夫婦繞了一大圈，終於意識到自己族類也有強大的專長，不再妄自菲薄。`
+      },
+      {
+        id: `scene-7`,
+        act: `第三幕 · 圓滿結局`,
+        actClass: `is-act3`,
+        charType: `dad`,
+        title: `正月初三，鼠妞嫁鼠郎`,
+        meta: `時間：正月初三 ｜ 地點：鼠家村`,
+        clue: `鼠爸再次在高臺舉辦綵球招親，這次鼠妞笑著把綵球拋給誰？大家在夜晚唱起什麼歡樂歌謠？`,
+        summary: `鼠爸肯定老鼠不比別人差，再次辦招親讓小女挑鼠丈夫。鼠妞微笑將球拋給鼠郎，鼠媽見兩人兩情相悅便獻上祝福。正月初三夜晚，鼠妞隨著花轎隊伍快樂出嫁！`,
+        note: `🏮 民俗與短語：「正月初三」夜晚傳說是老鼠結婚日；「既然你們兩情相悅，就祝福你們吧！」是因果複句。`
+      }
+    ];
+
+    // =========================================================
+    // Data: Module 1 (Dropdown Matching Exercise)
+    // =========================================================
+    const MATCHING_QUESTIONS = [
+      {
+        id: `m1`,
+        prompt: `1. 鼠家村的鼠爸為鼠妞舉辦「綵球招親」，卻因黑貓出現而泡湯，屬於全課的哪一個意義段？`,
+        answer: `cause`,
+        options: [
+          { value: ``, label: `請選擇對應意義段…` },
+          { value: `cause`, label: `起因（第一幕）：招親被黑貓打斷` },
+          { value: `process`, label: `經過（第二幕）：村外尋找最強女婿` },
+          { value: `result`, label: `結果（第三幕）：正月初三順利成親` }
+        ],
+        explanation: `第一幕交代為什麼鼠爸要出門找最強女婿——因為綵球招親被黑貓破壞泡湯，這正是故事的「起因」。`
+      },
+      {
+        id: `m2`,
+        prompt: `2. 鼠爸和鼠媽出門依序拜訪太陽、烏雲、大風和牆壁，最後恍然大悟，屬於全課的哪一個意義段？`,
+        answer: `process`,
+        options: [
+          { value: ``, label: `請選擇對應意義段…` },
+          { value: `cause`, label: `起因（第一幕）：招親被黑貓打斷` },
+          { value: `process`, label: `經過（第二幕）：尋找最強女婿的旅程` },
+          { value: `result`, label: `結果（第三幕）：正月初三順利成親` }
+        ],
+        explanation: `第二幕描寫鼠爸、鼠媽一連串拜訪與比較強弱的過程，是故事的「經過」。`
+      },
+      {
+        id: `m3`,
+        prompt: `3. 正月初三再辦招親，鼠妞把綵球拋給鼠郎並隨花轎隊伍出嫁，屬於全課的哪一個意義段？`,
+        answer: `result`,
+        options: [
+          { value: ``, label: `請選擇對應意義段…` },
+          { value: `cause`, label: `起因（第一幕）：招親被黑貓打斷` },
+          { value: `process`, label: `經過（第二幕）：村外尋找最強女婿` },
+          { value: `result`, label: `結果（第三幕）：兩情相悅快樂出嫁` }
+        ],
+        explanation: `第三幕在正月初三圓滿辦成婚禮、皆大歡喜，是故事的「結果」。`
+      },
+      {
+        id: `m4`,
+        prompt: `4. 請選出第二幕中，老鼠夫婦尋找「最強女婿」的正確拜訪與相剋順序：`,
+        answer: `order-correct`,
+        options: [
+          { value: ``, label: `請選擇正確順序…` },
+          { value: `order-wrong1`, label: `烏雲 → 太陽 → 大風 → 牆壁 → 老鼠` },
+          { value: `order-correct`, label: `太陽 → 烏雲 → 大風 → 牆壁 → 老鼠` },
+          { value: `order-wrong2`, label: `太陽 → 大風 → 烏雲 → 老鼠 → 牆壁` }
+        ],
+        explanation: `順序為：太陽被烏雲遮住 → 烏雲被大風吹散 → 大風被牆壁擋住 → 牆壁被老鼠咬穿。`
+      },
+      {
+        id: `m5`,
+        prompt: `5. 鼠郎從牆洞爬出來後，鼠爸驚呼「唉呀！我真是捨近求遠」，這代表他明白了什麼？`,
+        answer: `realize-mouse`,
+        options: [
+          { value: ``, label: `請選擇鼠爸的領悟…` },
+          { value: `realize-wall`, label: `牆壁太高太遠，以後不要靠近牆邊` },
+          { value: `realize-cat`, label: `應該去向黑貓拜師學藝` },
+          { value: `realize-mouse`, label: `老鼠打洞的本事就很強，不該小看自己` }
+        ],
+        explanation: `鼠爸跑到村外找強者，卻忽略近在身邊的鼠郎就有「穿牆打洞」的強大本領，因而領悟不該小看老鼠。`
+      },
+      {
+        id: `m6`,
+        prompt: `6. 統整全課三幕劇情，《老鼠嫁女兒》最核心的主旨是什麼？`,
+        answer: `theme-talent`,
+        options: [
+          { value: ``, label: `請選擇全課主旨…` },
+          { value: `theme-talent`, label: `天生我才必有用，每個人都有自己的長處` },
+          { value: `theme-run`, label: `遇到黑貓一定要跑得比太陽還快` },
+          { value: `theme-wedding`, label: `只要在正月初三辦喜事就一定不會下雨` }
+        ],
+        explanation: `故事從鼠爸尋求最強者到肯定老鼠自身能力，傳達「天生我才必有用，欣賞他人也肯定自己」的主旨。`
+      }
+    ];
+
+    // =========================================================
+    // Data: Module 2 (16 PIRLS Questions — 4 per level, 4 A / 4 B / 4 C / 4 D)
+    // =========================================================
+    const PIRLS_QUIZ = [
+      // Level 1: 提取訊息 (4題 -> B, C, A, D)
+      {
+        id: `q1`,
+        level: `1`,
+        levelName: `層次一：提取訊息`,
+        question: `第一幕「綵球招親」開始時，為什麼鼠爸和鼠妞一上臺，臺下就鬧哄哄？`,
+        options: [
+          `因為黑貓已經跳上高臺把桌子撞倒了`,
+          `因為鼠妞很漂亮，大家都來看熱鬧並希望接到綵球`,
+          `因為鼠郎在臺下大聲彈琴唱歌`,
+          `因為大家抱怨綵球太小顆看不清楚`
+        ],
+        correct: 1, // B
+        source: `第一幕（課文情節與提問）`,
+        explanation: `旁白提到鼠妞很漂亮，臺下擠滿了想接到綵球、前來看熱鬧的老鼠們，眾鼠還舉手喊著「給我！給我！」，所以臺下鬧哄哄。`
+      },
+      {
+        id: `q2`,
+        level: `1`,
+        levelName: `層次一：提取訊息`,
+        question: `在第二幕中，鼠爸和鼠媽到村外尋找「最強女婿」，依序遇到了哪些對象？`,
+        options: [
+          `烏雲 → 太陽 → 牆壁 → 大風 → 老鼠`,
+          `太陽 → 大風 → 烏雲 → 牆壁 → 老鼠`,
+          `太陽 → 烏雲 → 大風 → 牆壁 → 老鼠`,
+          `牆壁 → 大風 → 烏雲 → 太陽 → 老鼠`
+        ],
+        correct: 2, // C
+        source: `第二幕（全文順序）`,
+        explanation: `鼠爸和鼠媽先抬頭問太陽，接著遇到擋住太陽的烏雲、吹走烏雲的大風，大風再送他們回村裡問牆壁，最後遇見鑽出牆洞的鼠郎。`
+      },
+      {
+        id: `q3`,
+        level: `1`,
+        levelName: `層次一：提取訊息`,
+        question: `第三幕鼠爸再次舉辦「綵球招親」並把鼠妞嫁出去，課文寫明時間是在哪一天？`,
+        options: [
+          `正月初三`,
+          `除夕夜`,
+          `元宵節`,
+          `端午節`
+        ],
+        correct: 0, // A
+        source: `第三幕（時間標示與齊唱歌謠）`,
+        explanation: `第三幕開頭標示「時間：正月初三」，全體老鼠最後也齊唱「年初三，早上床，今晚鼠妞嫁鼠郎」。`
+      },
+      {
+        id: `q4`,
+        level: `1`,
+        levelName: `層次一：提取訊息`,
+        question: `在第一幕結尾，旁白用哪一個語詞形容第一次招親計畫落空、白費功夫？`,
+        options: [
+          `煙消雲散`,
+          `捨近求遠`,
+          `招架不住`,
+          `泡湯`
+        ],
+        correct: 3, // D
+        source: `第一幕（旁白）`,
+        explanation: `第一幕旁白說：「不一會兒，老鼠們全逃光了，招親也跟著泡湯了。」「泡湯」比喻計畫落空、白費功夫。`
+      },
+
+      // Level 2: 推論訊息 (4題 -> C, A, D, B)
+      {
+        id: `q5`,
+        level: `2`,
+        levelName: `層次二：推論訊息`,
+        question: `第一幕中黑貓突然跳出來時，為什麼大喊「哈哈！吃大餐時間到！喵！」？`,
+        options: [
+          `因為鼠家村的桌上擺滿了美味的起司與年糕`,
+          `因為黑貓想跟鼠妞結婚，準備留下來吃喜酒`,
+          `因為貓會抓老鼠，招親現場聚集很多老鼠，正好可以大吃一頓`,
+          `因為黑貓找不到回家的路，想來問太陽的方向`
+        ],
+        correct: 2, // C
+        source: `第一幕（課本推論提問）`,
+        explanation: `貓是老鼠的天敵，會抓捕老鼠；當時臺下聚集了許多前來搶綵球的老鼠，對黑貓來說就像一場「大餐」。`
+      },
+      {
+        id: `q6`,
+        level: `2`,
+        levelName: `層次二：推論訊息`,
+        question: `在第二幕裡，為什麼太陽會說「烏雲一來，我就只能躲起來」？`,
+        options: [
+          `因為烏雲雲層厚，飄到太陽與地面之間時會遮蔽陽光，看起來像太陽躲起來`,
+          `因為太陽個性膽小，只要看到黑色物體就會害怕`,
+          `因為烏雲會潑水把太陽身上的火澆熄`,
+          `因為太陽工作時間到了，必須準時回家睡覺`
+        ],
+        correct: 0, // A
+        source: `第二幕（課文賞析與對話）`,
+        explanation: `烏雲顏色偏黑、雲層厚，陽光較難透射過來；當烏雲介於太陽與觀測者視線中間時，太陽看起來就像被雲朵遮蔽躲起來了。`
+      },
+      {
+        id: `q7`,
+        level: `2`,
+        levelName: `層次二：推論訊息`,
+        question: `第三幕中，鼠媽是從哪裡推論出鼠妞和鼠郎早已經「兩情相悅」？`,
+        options: [
+          `因為鼠郎在第一幕還沒開始前就先送了聘禮`,
+          `因為牆壁偷偷告訴鼠媽他們經常一起打洞`,
+          `因為村裡的老鼠都拍手要求鼠妞一定要選鼠郎`,
+          `因為鼠妞微笑拋球喊「鼠郎，接球！」，鼠郎也立刻跳起喊「我來了！」並接住球`
+        ],
+        correct: 3, // D
+        source: `第三幕（課本推論提問）`,
+        explanation: `鼠妞拋球時開心微笑並直接點名鼠郎接球，而鼠郎立刻默契回應、跳起接球，兩人的互動展現彼此情投意合。`
+      },
+      {
+        id: `q8`,
+        level: `2`,
+        levelName: `層次二：推論訊息`,
+        question: `大風連烏雲都能吹散，為什麼卻認為自己比不上村裡的牆壁？`,
+        options: [
+          `因為牆壁在村子裡有很多鄰居幫忙`,
+          `因為大風一遇到堅固的牆壁阻擋，就無法穿過去，去哪兒都別想`,
+          `因為牆壁的聲音比大風的呼嘯聲還要大`,
+          `因為大風在白天沒有力氣吹倒牆壁`
+        ],
+        correct: 1, // B
+        source: `第二幕（大風對話）`,
+        explanation: `大風說：「我當然強！但如果碰到牆，要去哪兒都別想。」說明氣體流動遇到實體牆面阻擋就過不去。`
+      },
+
+      // Level 3: 詮釋整合 (4題 -> B, D, A, C)
+      {
+        id: `q9`,
+        level: `3`,
+        levelName: `層次三：詮釋整合`,
+        question: `鼠爸拍頭說：「唉呀！我真是捨近求遠！竟然小看了我們老鼠的本事。」他領悟了什麼？`,
+        options: [
+          `後悔沒帶地圖出門，在村外繞路繞得太遠`,
+          `發現自己捨棄近在眼前的老鼠專長去遠處找強者，其實最強大的女婿就在鼠家村裡`,
+          `認為太陽、烏雲、大風都不夠誠實，只有牆壁最老實`,
+          `決定把鼠家村搬到牆壁的另一邊，這樣就不用怕大風`
+        ],
+        correct: 1, // B
+        source: `第二幕結尾（課本詮釋提問）`,
+        explanation: `「捨近求遠」比喻捨棄近的而追求遠的。鼠爸看見鼠郎輕鬆穿透堅固牆壁，才明白老鼠的本事一點也不輸外面的強者。`
+      },
+      {
+        id: `q10`,
+        level: `3`,
+        levelName: `層次三：詮釋整合`,
+        question: `作者在第二幕結尾刻意安排「鼠郎從牆洞爬出來」，這段情節有什麼重要用意？`,
+        options: [
+          `證明鼠家村的牆壁年久失修，需要重新粉刷`,
+          `表現鼠郎很調皮，喜歡到處咬破別人的東西`,
+          `說明大風不小心把鼠爸和鼠媽吹到了錯誤的地點`,
+          `用具體行動證明老鼠有穿透牆壁的專長，讓鼠爸親眼肯定自己族類的能力`
+        ],
+        correct: 3, // D
+        source: `第二幕（課本詮釋提問與賞析）`,
+        explanation: `前面太陽、烏雲、大風都以說話說明強弱，最後安排鼠郎「實際咬穿牆洞爬出來」，最能讓鼠爸震撼並肯定老鼠的價值。`
+      },
+      {
+        id: `q11`,
+        level: `3`,
+        levelName: `層次三：詮釋整合`,
+        question: `第一、二幕的時間只寫「白天」、「幾天後的早上」，第三幕卻精確寫「正月初三」，原因為何？`,
+        options: [
+          `因為民間傳說「正月初三夜晚」正是老鼠結婚的日子，是呼應民俗文化的重要訊息`,
+          `因為劇本的最後一幕規定一定要寫出農曆的日期`,
+          `因為黑貓只有在正月初三這一天會去冬眠`,
+          `因為鼠妞的花轎只有在正月初三才借得到`
+        ],
+        correct: 0, // A
+        source: `第三幕（課本詮釋提問與賞析）`,
+        explanation: `臺灣民間傳說正月初三夜晚是老鼠娶親日，人們會提早上床、不點燈、撒米鹽，因此第三幕精確點出「正月初三」別具文化意義。`
+      },
+      {
+        id: `q12`,
+        level: `3`,
+        levelName: `層次三：詮釋整合`,
+        question: `統整一到三幕，鼠爸替女兒挑選女婿的想法發生了怎樣的轉變？`,
+        options: [
+          `從想舉辦綵球招親，變成覺得永遠不要把女兒嫁出去`,
+          `從討厭太陽和烏雲，變成非常崇拜牆壁的力量`,
+          `從想找村外最強女婿保護女兒，轉變為肯定老鼠自己的本事，尊重並祝福女兒挑選心儀的鼠丈夫`,
+          `從想把女兒嫁給黑貓求和，變成請大風把黑貓吹走`
+        ],
+        correct: 2, // C
+        source: `第一至三幕（全課結構與人物動機）`,
+        explanation: `鼠爸經歷尋找太陽、烏雲、大風、牆壁的過程後，從「向外求強者」轉為「肯定自我價值」，在第三幕尊重女兒心意辦妥婚事。`
+      },
+
+      // Level 4: 比較評估 (4題 -> B, D, A, C)
+      {
+        id: `q13`,
+        level: `4`,
+        levelName: `層次四：比較評估`,
+        question: `在老鼠夫婦拜訪的四位對象（太陽、烏雲、大風、牆壁）中，你認為誰最謙虛？為什麼？`,
+        options: [
+          `烏雲，因為他主動讓大風把自己推出場外`,
+          `太陽，因為他沒有自稱最強，只誠實介紹自己的專長與弱點`,
+          `牆壁，因為他被咬了腳之後還笑著跟鼠郎打招呼`,
+          `大風，因為他只吹了一下就把老鼠夫妻送回村裡`
+        ],
+        correct: 1, // B
+        source: `第二幕（課本詮釋／比較提問）`,
+        explanation: `烏雲說「當然，我可以把太陽遮住」，大風說「我當然強！」，唯有太陽被稱讚時先說明能帶來溫暖，再坦承怕烏雲，最顯謙虛。`
+      },
+      {
+        id: `q14`,
+        level: `4`,
+        levelName: `層次四：比較評估`,
+        question: `如果連結真實生活經驗，你對故事中「拋綵球招親」決定結婚對象的方式有什麼評價最合理？`,
+        options: [
+          `非常理想，因為只要誰跑得快、搶得到綵球就一定適合當丈夫`,
+          `很方便，因為父母完全不用認識對方的品格就能辦完婚禮`,
+          `只要請旁白幫忙看管綵球，就不會被壞人搶走`,
+          `不夠妥當，婚姻是人生大事，只靠隨機搶綵球萬一被壞人或不喜歡的人接到就糟了，應該選兩情相悅的對象`
+        ],
+        correct: 3, // D
+        source: `第一、三幕（課本比較評估提問）`,
+        explanation: `如課本提問討論所示，婚姻大事需要彼此喜歡與了解；在第三幕中，鼠妞其實也是看準心儀的鼠郎才拋出綵球呢！`
+      },
+      {
+        id: `q15`,
+        level: `4`,
+        levelName: `層次四：比較評估`,
+        question: `鼠郎爬出牆洞說「天下沒有老鼠穿不透的牆」時，搭配什麼表情與語氣最符合他的性格？`,
+        options: [
+          `充滿自信地微笑大聲說，因為他為老鼠打洞的本領感到自豪`,
+          `戰戰兢兢、低頭發抖地說，因為他害怕牆壁生氣找他算帳`,
+          `無奈嘆氣、皺著眉頭說，因為他覺得打洞工作非常辛苦無聊`,
+          `冷漠不耐煩地說，因為他不想理會鼠爸和鼠媽的提問`
+        ],
+        correct: 0, // A
+        source: `第二幕（課本比較評估提問）`,
+        explanation: `鼠郎前面還「嘿嘿，是我啦！」笑著登場，這句話展現他對自己與老鼠族群專長的滿滿自信。`
+      },
+      {
+        id: `q16`,
+        level: `4`,
+        levelName: `層次四：比較評估`,
+        question: `讀完整篇《老鼠嫁女兒》劇本，這則故事最想帶給我們什麼樣的人生啟發？`,
+        options: [
+          `無論遇到什麼困難，先逃跑就對了`,
+          `世界上一定有一位完美無缺、沒有任何弱點的人`,
+          `「天生我才必有用」，每個人都有自己的長處與弱點，要肯定自我也欣賞他人`,
+          `做決定前應該先問過太陽和大風的意見才不會出錯`
+        ],
+        correct: 2, // C
+        source: `全課主旨與習作「讀一讀，想一想」`,
+        explanation: `故事藉由日與風、雲和牆相剋，卻都比不過老鼠打洞的本領，告訴我們「天生我才必有用」，每個人都有獨特的長處。`
+      }
+    ];
+
+    // =========================================================
+    // Data: Module 3 (Interactive Lab Examples)
+    // =========================================================
+    const LAB_EXAMPLES = {
+      'rhetoric-repeat': {
+        title: `✨ 類疊修辭：「快跑！快跑！」／「給我！給我！」`,
+        rule: `定義：將同一個字、語詞或語句，以連接或隔離的方式重複使用，加強語氣並使文章更具節奏感。`,
+        textQuote: `課文原句：「鼠郎：鼠妞，快跑！快跑！（拉著鼠妞往外逃）」`,
+        analysis: `利用「快跑！」重複出現，強烈傳達黑貓突然現身時，鼠郎催促鼠妞趕緊逃命的急迫感！`
+      },
+      'rhetoric-exclaim': {
+        title: `😮 感嘆修辭：「哇！太陽不見了！烏雲哪！」`,
+        rule: `定義：用呼聲（如唉、哇、唉唷、唉呀）表露內心的驚訝、讚嘆或心有餘悸等情緒。`,
+        textQuote: `課文原句：「鼠爸：哇！太陽不見了！烏雲哪！所以你是世上最強的嗎？」`,
+        analysis: `開頭的「哇！」與句中的「哪！」生動表現鼠爸看見烏雲遮蔽太陽時，內心滿滿的驚訝與讚嘆。`
+      },
+      'sentence-if': {
+        title: `🤔 假設複句：「如果……」`,
+        rule: `句型說明：前一句提出假設的情況，後一句說明在這個假設實現下會產生的結果。`,
+        textQuote: `課文原句：「大風：我當然強！但如果碰到牆，要去哪兒都別想。」`,
+        analysis: `生活造句示範：「如果明天天氣晴朗，媽媽就要在陽臺晒棉被。」`
+      },
+      'sentence-since': {
+        title: `💡 因果複句：「既然……就……」`,
+        rule: `句型說明：「既然」後面放已經發生的事實或原因，「就」後面則是根據前句推論出的決定或結果。`,
+        textQuote: `課文原句：「鼠媽：好！既然你們兩情相悅，就祝福你們吧！」`,
+        analysis: `生活造句示範：「既然生病了，就應該請假，在家好好休息。」`
+      }
+    };
+
+    // =========================================================
+    // App State
+    // =========================================================
+    let appState = {
+      activeTab: `structure`,
+      openedScenes: [],
+      matchingAnswers: {},
+      matchingSubmitted: false,
+      quizAnswers: {},
+      quizFilter: `all`,
+      activeLab: `rhetoric-repeat`
+    };
+
+    // =========================================================
+    // Cute LEGO Character SVG Generator (uses CSS token classes only)
+    // =========================================================
+    function getLegoSvg(type) {
+      if (type === `niu`) {
+        return `<svg width="56" height="58" viewBox="0 0 72 80" aria-hidden="true">
+          <rect x="28" y="2" width="16" height="8" rx="3" class="lego-body-red"/>
+          <circle cx="16" cy="18" r="8" class="lego-ear"/>
+          <circle cx="56" cy="18" r="8" class="lego-ear"/>
+          <rect x="19" y="12" width="34" height="30" rx="8" class="lego-head"/>
+          <circle cx="29" cy="25" r="2.6" class="lego-eye"/>
+          <circle cx="43" cy="25" r="2.6" class="lego-eye"/>
+          <circle cx="26" cy="31" r="3" class="lego-blush"/>
+          <circle cx="46" cy="31" r="3" class="lego-blush"/>
+          <path d="M30 34 Q36 39 42 34" class="lego-smile"/>
+          <path d="M18 45 L54 45 L58 74 L14 74 Z" class="lego-body-red"/>
+          <circle cx="58" cy="54" r="7" class="lego-body-red"/>
+        </svg>`;
+      }
+      if (type === `cat`) {
+        return `<svg width="56" height="58" viewBox="0 0 64 78" aria-hidden="true">
+          <polygon points="16,14 22,2 29,12" class="lego-head-black"/>
+          <polygon points="48,14 42,2 35,12" class="lego-head-black"/>
+          <rect x="15" y="10" width="34" height="30" rx="8" class="lego-head-black"/>
+          <circle cx="25" cy="23" r="3" class="lego-eye-gold"/>
+          <circle cx="39" cy="23" r="3" class="lego-eye-gold"/>
+          <path d="M25 32 Q32 36 39 32" stroke="var(--lego-yellow)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M14 43 L50 43 L54 72 L10 72 Z" class="lego-body-black"/>
+        </svg>`;
+      }
+      if (type === `sun`) {
+        return `<svg width="56" height="58" viewBox="0 0 68 78" aria-hidden="true">
+          <circle cx="34" cy="26" r="21" fill="var(--lego-orange)" opacity="0.35"/>
+          <rect x="26" y="3" width="16" height="7" rx="3" class="lego-body-orange"/>
+          <rect x="17" y="10" width="34" height="30" rx="8" class="lego-head"/>
+          <circle cx="27" cy="23" r="2.6" class="lego-eye"/>
+          <circle cx="41" cy="23" r="2.6" class="lego-eye"/>
+          <path d="M27 31 Q34 36 41 31" class="lego-smile"/>
+          <path d="M16 43 L52 43 L56 72 L12 72 Z" class="lego-body-orange"/>
+        </svg>`;
+      }
+      if (type === `cloud`) {
+        return `<svg width="56" height="58" viewBox="0 0 68 78" aria-hidden="true">
+          <circle cx="24" cy="14" r="9" class="lego-body-purple"/>
+          <circle cx="35" cy="10" r="10" class="lego-body-purple"/>
+          <circle cx="46" cy="14" r="8" class="lego-body-purple"/>
+          <rect x="17" y="14" width="34" height="28" rx="8" class="lego-head"/>
+          <circle cx="27" cy="26" r="2.6" class="lego-eye"/>
+          <circle cx="41" cy="26" r="2.6" class="lego-eye"/>
+          <path d="M28 34 Q34 38 40 34" class="lego-smile"/>
+          <path d="M16 45 L52 45 L56 72 L12 72 Z" class="lego-body-purple"/>
+        </svg>`;
+      }
+      if (type === `wind`) {
+        return `<svg width="56" height="58" viewBox="0 0 68 78" aria-hidden="true">
+          <rect x="26" y="4" width="16" height="7" rx="3" class="lego-body-sky"/>
+          <rect x="17" y="11" width="34" height="30" rx="8" class="lego-head"/>
+          <circle cx="27" cy="24" r="2.6" class="lego-eye"/>
+          <circle cx="41" cy="24" r="2.6" class="lego-eye"/>
+          <circle cx="34" cy="33" r="3" class="lego-eye"/>
+          <path d="M16 44 L52 44 L56 72 L12 72 Z" class="lego-body-sky"/>
+        </svg>`;
+      }
+      if (type === `lang`) {
+        return `<svg width="56" height="58" viewBox="0 0 68 78" aria-hidden="true">
+          <rect x="26" y="3" width="16" height="7" rx="3" class="lego-head"/>
+          <circle cx="15" cy="17" r="8" class="lego-ear"/>
+          <circle cx="53" cy="17" r="8" class="lego-ear"/>
+          <rect x="17" y="11" width="34" height="30" rx="8" class="lego-head"/>
+          <circle cx="27" cy="24" r="2.6" class="lego-eye"/>
+          <circle cx="41" cy="24" r="2.6" class="lego-eye"/>
+          <path d="M27 32 Q34 38 41 32" class="lego-smile"/>
+          <path d="M16 44 L52 44 L56 72 L12 72 Z" class="lego-body-green"/>
+        </svg>`;
+      }
+      return `<svg width="56" height="58" viewBox="0 0 68 78" aria-hidden="true">
+        <rect x="26" y="3" width="16" height="7" rx="3" class="lego-head"/>
+        <circle cx="15" cy="17" r="8" class="lego-ear"/>
+        <circle cx="53" cy="17" r="8" class="lego-ear"/>
+        <rect x="17" y="11" width="34" height="30" rx="8" class="lego-head"/>
+        <circle cx="27" cy="24" r="2.6" class="lego-eye"/>
+        <circle cx="41" cy="24" r="2.6" class="lego-eye"/>
+        <path d="M27 32 Q34 38 41 32" class="lego-smile"/>
+        <path d="M16 44 L52 44 L56 72 L12 72 Z" class="lego-body-blue"/>
+      </svg>`;
+    }
+
+    // =========================================================
+    // Persistence Helpers (notebookAppApi)
+    // =========================================================
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore transient host errors safely
+        }
+      }
+    }
+
+    // =========================================================
+    // Navigation Tabs
+    // =========================================================
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      const tabs = [`structure`, `quiz`, `mindmap`];
+      tabs.forEach(function(name) {
+        const btn = document.getElementById(`tab-btn-${name}`);
+        const panel = document.getElementById(`tab-${name}`);
+        if (btn) btn.setAttribute(`aria-selected`, name === tabName ? `true` : `false`);
+        if (panel) {
+          if (name === tabName) panel.classList.add(`is-active`);
+          else panel.classList.remove(`is-active`);
+        }
+      });
+      saveState();
+    }
+
+    // =========================================================
+    // Module 1: Render Scenes & Matching
+    // =========================================================
+    function renderScenes() {
+      const container = document.getElementById(`scene-grid`);
+      if (!container) return;
+
+      container.innerHTML = SCENES_DATA.map(function(scene) {
+        const isOpen = appState.openedScenes.indexOf(scene.id) !== -1;
+        return `
+          <article class="scene-card ${isOpen ? `is-opened` : ``}" id="card-${scene.id}">
+            <div class="scene-card-top">
+              <span class="act-badge ${scene.actClass}">${scene.act}</span>
+              <span style="font-size: var(--label-size); font-weight: 700; color: var(--on-surface-variant);">${isOpen ? `✅ 已展開` : `🔒 點擊翻開`}</span>
+            </div>
+            <div class="scene-header-row">
+              <div class="scene-avatar">${getLegoSvg(scene.charType)}</div>
+              <div>
+                <h3 class="scene-title">${scene.title}</h3>
+                <p class="scene-meta">${scene.meta}</p>
+              </div>
+            </div>
+            <p class="scene-clue">${scene.clue}</p>
+            <div class="scene-answer">
+              <p class="scene-answer-label">📖 核心段落大意</p>
+              <p class="scene-answer-text">${scene.summary}</p>
+              <p class="scene-note">${scene.note}</p>
+            </div>
+            <button type="button" class="btn ${isOpen ? `btn-outline` : `btn-secondary`} flip-btn" onclick="toggleScene('${scene.id}')">
+              <span>${isOpen ? `收合大意卡片` : `翻開看大意與解析`}</span>
+            </button>
+          </article>
+        `;
+      }).join(``);
+
+      const toggleAllBtn = document.getElementById(`toggle-all-scenes-btn`);
+      if (toggleAllBtn) {
+        const allOpen = appState.openedScenes.length === SCENES_DATA.length;
+        toggleAllBtn.querySelector(`span`).textContent = allOpen ? `全部收合卡片` : `全部展開答案`;
+      }
+      updateTopStatus();
+    }
+
+    function toggleScene(sceneId) {
+      const idx = appState.openedScenes.indexOf(sceneId);
+      if (idx === -1) appState.openedScenes.push(sceneId);
+      else appState.openedScenes.splice(idx, 1);
+      renderScenes();
+      saveState();
+    }
+
+    function toggleAllScenes() {
+      if (appState.openedScenes.length === SCENES_DATA.length) {
+        appState.openedScenes = [];
+      } else {
+        appState.openedScenes = SCENES_DATA.map(function(s) { return s.id; });
+      }
+      renderScenes();
+      saveState();
+    }
+
+    function renderMatching() {
+      const container = document.getElementById(`matching-list`);
+      if (!container) return;
+
+      container.innerHTML = MATCHING_QUESTIONS.map(function(q) {
+        const chosen = appState.matchingAnswers[q.id] || ``;
+        let stateClass = ``;
+        let feedbackText = ``;
+
+        if (appState.matchingSubmitted) {
+          if (chosen === q.answer) {
+            stateClass = `is-correct`;
+            feedbackText = `✅ 答對了！${q.explanation}`;
+          } else {
+            stateClass = `is-wrong`;
+            const rightOpt = q.options.find(function(o) { return o.value === q.answer; });
+            const rightLabel = rightOpt ? rightOpt.label : ``;
+            feedbackText = `❌ 再想一想！正確答案是「${rightLabel}」。${q.explanation}`;
+          }
+        }
+
+        const optionsHtml = q.options.map(function(opt) {
+          return `<option value="${opt.value}" ${chosen === opt.value ? `selected` : ``}>${opt.label}</option>`;
+        }).join(``);
+
+        return `
+          <div class="matching-item ${stateClass}">
+            <p class="matching-prompt">${q.prompt}</p>
+            <div class="select-group">
+              <label class="select-label" for="select-${q.id}">選擇答案：</label>
+              <select class="brick-select" id="select-${q.id}" onchange="setMatchingAnswer('${q.id}', this.value)">
+                ${optionsHtml}
+              </select>
+            </div>
+            <p class="matching-feedback">${feedbackText}</p>
+          </div>
+        `;
+      }).join(``);
+
+      const summaryEl = document.getElementById(`matching-summary`);
+      if (summaryEl) {
+        if (appState.matchingSubmitted) {
+          let rightCount = 0;
+          MATCHING_QUESTIONS.forEach(function(q) {
+            if (appState.matchingAnswers[q.id] === q.answer) rightCount += 1;
+          });
+          summaryEl.classList.add(`is-visible`);
+          summaryEl.textContent = `配對結果：答對 ${rightCount} / ${MATCHING_QUESTIONS.length} 題！${rightCount === MATCHING_QUESTIONS.length ? `太棒了，全課架構完全通透！` : `看看下方紅色提示再練習一次吧！`}`;
+        } else {
+          summaryEl.classList.remove(`is-visible`);
+          summaryEl.textContent = ``;
+        }
+      }
+    }
+
+    function setMatchingAnswer(qId, value) {
+      appState.matchingAnswers[qId] = value;
+      if (appState.matchingSubmitted) {
+        appState.matchingSubmitted = false;
+        renderMatching();
+      }
+      saveState();
+    }
+
+    function gradeMatching() {
+      appState.matchingSubmitted = true;
+      renderMatching();
+      saveState();
+    }
+
+    function resetMatching() {
+      appState.matchingAnswers = {};
+      appState.matchingSubmitted = false;
+      renderMatching();
+      saveState();
+    }
+
+    // =========================================================
+    // Module 2: PIRLS Quiz
+    // =========================================================
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-list`);
+      if (!container) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      container.innerHTML = PIRLS_QUIZ.map(function(item, index) {
+        const chosen = appState.quizAnswers[item.id];
+        const hasAnswered = typeof chosen === `number`;
+        const isCorrect = hasAnswered && chosen === item.correct;
+        const isHidden = appState.quizFilter !== `all` && appState.quizFilter !== item.level;
+
+        let cardStateClass = ``;
+        if (hasAnswered) cardStateClass = isCorrect ? `is-answered-correct` : `is-answered-wrong`;
+        if (isHidden) cardStateClass += ` is-hidden`;
+
+        const optionsHtml = item.options.map(function(optText, optIdx) {
+          let btnClass = `option-btn`;
+          if (hasAnswered) {
+            if (optIdx === item.correct) btnClass += ` is-correct-choice`;
+            else if (optIdx === chosen && chosen !== item.correct) btnClass += ` is-wrong-choice`;
+          }
+          return `
+            <button type="button" class="${btnClass}" ${hasAnswered ? `disabled` : ``} onclick="answerQuiz('${item.id}', ${optIdx})">
+              <span class="option-letter">${letters[optIdx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const expClass = hasAnswered
+          ? `quiz-explanation is-visible ${isCorrect ? `is-right` : `is-wrong`}`
+          : `quiz-explanation`;
+
+        const expTitle = hasAnswered
+          ? (isCorrect ? `✅ 答對了！（正解：${letters[item.correct]}）` : `❌ 答錯了，正確答案是 ${letters[item.correct]}`)
+          : ``;
+
+        return `
+          <article class="quiz-card ${cardStateClass}" id="quiz-card-${item.id}">
+            <div class="quiz-meta-row">
+              <span class="pirls-badge lvl-${item.level}">${item.levelName}</span>
+              <span class="quiz-q-num">第 ${index + 1} 題 / 共 16 題</span>
+            </div>
+            <h3 class="quiz-question">${index + 1}. ${item.question}</h3>
+            <div class="quiz-options">${optionsHtml}</div>
+            <div class="${expClass}">
+              <p class="quiz-exp-title">${expTitle}</p>
+              <p class="quiz-exp-body">${item.explanation}</p>
+              <p class="quiz-exp-source">📍 對應課文出處：${item.source}</p>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      // Update filter chips active state
+      const chips = document.querySelectorAll(`.pirls-filter-row .filter-chip`);
+      chips.forEach(function(chip) {
+        const lvl = chip.getAttribute(`data-level`);
+        if (lvl === appState.quizFilter) chip.classList.add(`is-active`);
+        else chip.classList.remove(`is-active`);
+      });
+
+      updateQuizScoreboard();
+      updateTopStatus();
+    }
+
+    function answerQuiz(qId, optIdx) {
+      if (typeof appState.quizAnswers[qId] === `number`) return;
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function filterQuiz(level) {
+      appState.quizFilter = level;
+      renderQuiz();
+      saveState();
+    }
+
+    function updateQuizScoreboard() {
+      let answeredCount = 0;
+      let correctCount = 0;
+      PIRLS_QUIZ.forEach(function(item) {
+        const ans = appState.quizAnswers[item.id];
+        if (typeof ans === `number`) {
+          answeredCount += 1;
+          if (ans === item.correct) correctCount += 1;
+        }
+      });
+
+      const score = Math.round((correctCount / PIRLS_QUIZ.length) * 100);
+      const progressFill = document.getElementById(`quiz-progress-fill`);
+      if (progressFill) {
+        progressFill.style.width = `${Math.round((answeredCount / PIRLS_QUIZ.length) * 100)}%`;
+      }
+
+      const scoreTextEl = document.getElementById(`final-score-text`);
+      const medalTitleEl = document.getElementById(`medal-title`);
+      const medalDescEl = document.getElementById(`medal-desc`);
+      const medalVisualEl = document.getElementById(`medal-visual`);
+
+      if (scoreTextEl) scoreTextEl.textContent = `${score} 分`;
+
+      let badgeTitle = `準備挑戰：積木小新手`;
+      let badgeDesc = `目前已完成 ${answeredCount} / 16 題（答對 ${correctCount} 題），答題後會即時計算總分並頒發樂高勳章稱號！`;
+      let medalIcon = `🧱`;
+      let medalSub = `未完成挑戰`;
+
+      if (answeredCount > 0) {
+        if (score >= 90) {
+          badgeTitle = `🏆 黃金積木建築大師`;
+          medalIcon = `🏆`;
+          medalSub = `金級稱號`;
+          badgeDesc = `已完成 ${answeredCount} / 16 題（答對 ${correctCount} 題）！你對《老鼠嫁女兒》的細節、推論與主旨都掌握得超精準！`;
+        } else if (score >= 75) {
+          badgeTitle = `🥈 銀色鑽牆探險家`;
+          medalIcon = `🥈`;
+          medalSub = `銀級稱號`;
+          badgeDesc = `已完成 ${answeredCount} / 16 題（答對 ${correctCount} 題）！理解力很棒，再回頭看看錯題解析就能衝上 90 分！`;
+        } else if (score >= 60) {
+          badgeTitle = `🥉 銅色綵球小騎士`;
+          medalIcon = `🥉`;
+          medalSub = `銅級稱號`;
+          badgeDesc = `已完成 ${answeredCount} / 16 題（答對 ${correctCount} 題）！已經掌握基本情節囉，多閱讀解析會更得心應手！`;
+        } else {
+          badgeTitle = `🧱 潛力積木小工匠`;
+          medalIcon = `🧱`;
+          medalSub = `努力加油`;
+          badgeDesc = `已完成 ${answeredCount} / 16 題（答對 ${correctCount} 題）。別氣餒，就像鼠郎努力打洞一樣，回到模組一複習後再戰一次！`;
+        }
+      }
+
+      if (medalTitleEl) medalTitleEl.textContent = badgeTitle;
+      if (medalDescEl) medalDescEl.textContent = badgeDesc;
+      if (medalVisualEl) {
+        medalVisualEl.innerHTML = `
+          <div style="font-size: 2.5rem; line-height: 1.2;">${medalIcon}</div>
+          <div style="font-weight: 900; font-size: var(--label-size); color: var(--on-tertiary-container);">${medalSub}</div>
+          <div style="font-weight: 700; font-size: var(--label-size); color: var(--on-surface-variant);">${correctCount} / 16 題</div>
+        `;
+      }
+
+      // Disarm reset buttons cleanly when quiz resets
+      const topReset = document.getElementById(`reset-quiz-top-btn`);
+      const botReset = document.getElementById(`reset-quiz-bottom-btn`);
+      [topReset, botReset].forEach(function(btn) {
+        if (btn && answeredCount === 0) {
+          btn.dataset.armed = `false`;
+          const span = btn.querySelector(`span`);
+          if (span) span.textContent = `重新測驗`;
+        }
+      });
+    }
+
+    function resetQuiz(btn) {
+      const hasAnswers = Object.keys(appState.quizAnswers).length > 0;
+      if (hasAnswers && btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `確定重測？再按一次清除`;
+        return;
+      }
+      appState.quizAnswers = {};
+      if (btn) {
+        btn.dataset.armed = `false`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `重新測驗`;
+      }
+      renderQuiz();
+      saveState();
+    }
+
+    // =========================================================
+    // Module 3: Grammar & Rhetoric Lab
+    // =========================================================
+    function showLabExample(key) {
+      appState.activeLab = key;
+      const data = LAB_EXAMPLES[key];
+      const output = document.getElementById(`lab-output`);
+      if (output && data) {
+        output.innerHTML = `
+          <h4 style="margin: 0; font-size: var(--subhead-size); font-weight: 900; color: var(--on-secondary-container);">${data.title}</h4>
+          <p style="margin: 0; font-weight: 700;">${data.rule}</p>
+          <p style="margin: 0; padding: var(--space-sm) var(--space-md); background: var(--surface-container-low); border-radius: var(--rounded); font-weight: 800;">${data.textQuote}</p>
+          <p style="margin: 0; color: var(--on-surface-variant); font-weight: 700;">💡 ${data.analysis}</p>
+        `;
+      }
+
+      const chips = document.querySelectorAll(`.lab-tabs .filter-chip`);
+      chips.forEach(function(chip) {
+        if (chip.getAttribute(`data-lab`) === key) chip.classList.add(`is-active`);
+        else chip.classList.remove(`is-active`);
+      });
+      saveState();
+    }
+
+    // =========================================================
+    // Top Status Bar Sync
+    // =========================================================
+    function updateTopStatus() {
+      const scenesEl = document.getElementById(`stat-scenes`);
+      const quizEl = document.getElementById(`stat-quiz`);
+      const scoreEl = document.getElementById(`stat-score`);
+
+      if (scenesEl) scenesEl.textContent = `${appState.openedScenes.length} / ${SCENES_DATA.length}`;
+
+      let answered = 0;
+      let correct = 0;
+      PIRLS_QUIZ.forEach(function(item) {
+        const ans = appState.quizAnswers[item.id];
+        if (typeof ans === `number`) {
+          answered += 1;
+          if (ans === item.correct) correct += 1;
+        }
+      });
+
+      if (quizEl) quizEl.textContent = `${answered} / ${PIRLS_QUIZ.length}`;
+      if (scoreEl) scoreEl.textContent = `${Math.round((correct / PIRLS_QUIZ.length) * 100)} 分`;
+    }
+
+    // =========================================================
+    // App Initialization
+    // =========================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.activeTab) appState.activeTab = saved.activeTab;
+            if (Array.isArray(saved.openedScenes)) appState.openedScenes = saved.openedScenes;
+            if (saved.matchingAnswers && typeof saved.matchingAnswers === `object`) appState.matchingAnswers = saved.matchingAnswers;
+            if (typeof saved.matchingSubmitted === `boolean`) appState.matchingSubmitted = saved.matchingSubmitted;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (saved.quizFilter) appState.quizFilter = saved.quizFilter;
+            if (saved.activeLab && LAB_EXAMPLES[saved.activeLab]) appState.activeLab = saved.activeLab;
+          }
+        } catch (err) {
+          // Use defaults on load error
+        }
+      }
+
+      renderScenes();
+      renderMatching();
+      renderQuiz();
+      showLabExample(appState.activeLab);
+      switchTab(appState.activeTab);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>

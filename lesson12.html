@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>第十二課《戴斗笠的地藏》｜3D樂高互動學習網頁</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Sticker style base tokens adapted to 3D LEGO warm eye-care palette */
+      --background: #FDFBF7;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #F7F2E7;
+      --surface-container-high: #EFE7D6;
+
+      /* Ink (WCAG AA >= 4.5:1 verified) */
+      --on-surface: #231F20;
+      --on-surface-variant: #524B45;
+
+      /* Rules */
+      --outline: #8A7F72;
+      --outline-variant: #DDD3C2;
+
+      /* LEGO Primary & Accent Palette */
+      --lego-yellow: #FFD13B;
+      --lego-yellow-lip: #C79B00;
+      --lego-yellow-tint: #FFF6D6;
+
+      --lego-red: #E3000B;
+      --lego-red-lip: #9E0007;
+      --lego-red-tint: #FFE8EA;
+
+      --lego-blue: #006CB7;
+      --lego-blue-lip: #00477A;
+      --lego-blue-tint: #E5F3FC;
+
+      --lego-green: #4B9B47;
+      --lego-green-deep: #2B6E28;
+      --lego-green-lip: #1D4D1B;
+      --lego-green-tint: #E8F6E7;
+
+      /* Style role mappings */
+      --primary: var(--lego-blue);
+      --on-primary: #FFFFFF;
+      --primary-container: var(--lego-yellow);
+      --on-primary-container: #231F20;
+      --secondary: var(--lego-red);
+      --on-secondary: #FFFFFF;
+      --tertiary: var(--lego-green);
+      --error: var(--lego-red);
+      --on-error: #FFFFFF;
+
+      /* Data series */
+      --data-1: var(--lego-blue);
+      --data-2: var(--lego-red);
+      --data-3: var(--lego-green-deep);
+      --data-4: var(--lego-yellow-lip);
+      --data-context: #D4CBB8;
+
+      /* Shared semantic tokens */
+      --positive: var(--lego-green-deep);
+      --warning: var(--lego-yellow-lip);
+      --focus: var(--lego-blue);
+
+      /* Offline system font stacks (zero external dependencies) */
+      --font-headline: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Heiti TC", system-ui, sans-serif;
+      --font-body: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Heiti TC", system-ui, sans-serif;
+      --font-label: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, monospace;
+
+      /* Type scale (Focused Learning Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.4rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.65vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.08rem);
+      --label-size: 0.8125rem;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 1.5rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+
+      /* 3D LEGO Brick Shadows & Tinted Sticker Glows */
+      --shadow-brick-neutral: 0 6px 0 var(--outline-variant), 0 10px 20px rgba(35, 31, 32, 0.08);
+      --shadow-brick-yellow: 0 6px 0 var(--lego-yellow-lip), 0 10px 20px rgba(199, 155, 0, 0.18);
+      --shadow-brick-red: 0 6px 0 var(--lego-red-lip), 0 10px 20px rgba(227, 0, 11, 0.18);
+      --shadow-brick-blue: 0 6px 0 var(--lego-blue-lip), 0 10px 20px rgba(0, 108, 183, 0.18);
+      --shadow-brick-green: 0 6px 0 var(--lego-green-lip), 0 10px 20px rgba(43, 110, 40, 0.18);
+      --shadow-brick-pressed: 0 2px 0 var(--outline-variant), 0 4px 8px rgba(35, 31, 32, 0.08);
+      --stud-highlight: rgba(255, 255, 255, 0.45);
+      --stud-shade: rgba(0, 0, 0, 0.16);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Grid */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Navigation Bar with Return Button */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .lego-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      background-color: var(--lego-red);
+      color: var(--on-secondary);
+      font-weight: 800;
+      font-size: var(--body-size);
+      text-decoration: none;
+      border-radius: var(--rounded);
+      box-shadow: 0 6px 0 var(--lego-red-lip), 0 8px 16px rgba(227, 0, 11, 0.22);
+      position: relative;
+      transition: transform var(--dur-micro) var(--ease-bounce), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .lego-back-btn::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 16px;
+      width: 18px;
+      height: 6px;
+      border-radius: 4px 4px 0 0;
+      background-color: var(--lego-red);
+      box-shadow: 26px 0 0 var(--lego-red);
+    }
+    .lego-back-btn:hover {
+      transform: translateY(-2px);
+    }
+    .lego-back-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--lego-red-lip);
+    }
+
+    .save-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* LEGO Hero Brick Banner */
+    .hero-brick {
+      position: relative;
+      background-color: var(--lego-yellow);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-xl) var(--space-lg);
+      box-shadow: var(--shadow-brick-yellow);
+      border: 3px solid var(--lego-yellow-lip);
+      margin-top: var(--space-sm);
+    }
+
+    .stud-row {
+      position: absolute;
+      top: -11px;
+      left: var(--space-lg);
+      right: var(--space-lg);
+      display: flex;
+      gap: var(--space-md);
+      pointer-events: none;
+      overflow: hidden;
+      height: 11px;
+    }
+    .stud {
+      flex: 0 0 28px;
+      height: 11px;
+      border-radius: 5px 5px 0 0;
+      background: linear-gradient(180deg, var(--stud-highlight), transparent 65%), var(--lego-yellow);
+      border: 2px solid var(--lego-yellow-lip);
+      border-bottom: none;
+    }
+    .stud-blue {
+      background: linear-gradient(180deg, var(--stud-highlight), transparent 65%), var(--lego-blue);
+      border-color: var(--lego-blue-lip);
+    }
+    .stud-red {
+      background: linear-gradient(180deg, var(--stud-highlight), transparent 65%), var(--lego-red);
+      border-color: var(--lego-red-lip);
+    }
+    .stud-green {
+      background: linear-gradient(180deg, var(--stud-highlight), transparent 65%), var(--lego-green);
+      border-color: var(--lego-green-lip);
+    }
+    .stud-cream {
+      background: linear-gradient(180deg, var(--stud-highlight), transparent 65%), var(--surface-container-low);
+      border-color: var(--outline-variant);
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 800;
+      border: 2px solid var(--lego-yellow-lip);
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-title {
+      margin: 0 0 var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .hero-title .accent-word {
+      color: var(--lego-red);
+    }
+
+    .hero-quote {
+      margin: 0 0 var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--lego-yellow-tint);
+      border-left: 5px solid var(--lego-red);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-weight: 700;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .hero-tag {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      border: 2px solid var(--outline-variant);
+    }
+
+    .hero-progress-card {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 2px solid var(--lego-yellow-lip);
+      box-shadow: 0 4px 0 var(--lego-yellow-lip);
+    }
+    .hero-progress-title {
+      margin: 0 0 var(--space-sm);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+    .progress-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .stat-mini {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+      border: 2px solid var(--outline-variant);
+    }
+    .stat-mini-num {
+      display: block;
+      font-weight: 900;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--lego-blue);
+    }
+    .stat-mini-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .lego-progress-track {
+      width: 100%;
+      height: 18px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      overflow: hidden;
+    }
+    .lego-progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--lego-green-deep);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-caption {
+      margin: var(--space-xs) 0 0;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Tab Navigation Bricks */
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+
+    .tab-brick {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 58px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--outline-variant);
+      transition: transform var(--dur-micro) var(--ease-bounce), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      text-align: center;
+    }
+    .tab-brick::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: 18px;
+      width: 20px;
+      height: 7px;
+      border-radius: 4px 4px 0 0;
+      background-color: inherit;
+      border: 2px solid var(--outline);
+      border-bottom: none;
+      box-shadow: 28px 0 0 0 var(--surface-container-low);
+      opacity: 0;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .tab-brick:hover {
+      transform: translateY(-2px);
+    }
+    .tab-brick:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--outline-variant);
+    }
+
+    .tab-brick.is-active[data-color="blue"] {
+      background-color: var(--lego-blue);
+      color: var(--on-primary);
+      border-color: var(--lego-blue-lip);
+      box-shadow: var(--shadow-brick-blue);
+    }
+    .tab-brick.is-active[data-color="red"] {
+      background-color: var(--lego-red);
+      color: var(--on-secondary);
+      border-color: var(--lego-red-lip);
+      box-shadow: var(--shadow-brick-red);
+    }
+    .tab-brick.is-active[data-color="green"] {
+      background-color: var(--lego-green-deep);
+      color: var(--on-primary);
+      border-color: var(--lego-green-lip);
+      box-shadow: var(--shadow-brick-green);
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      gap: var(--space-xl);
+      animation: brickFadeIn var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.is-active {
+      display: grid;
+    }
+
+    @keyframes brickFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Header Bar */
+    .section-brick-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 3px dashed var(--outline-variant);
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+    .section-subtitle {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      max-width: 65ch;
+    }
+
+    /* Standard 3D LEGO Buttons */
+    .lego-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-size: var(--body-size);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-bounce), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .lego-btn:hover { transform: translateY(-2px); }
+    .lego-btn:active { transform: translateY(4px); }
+
+    .lego-btn-blue {
+      background-color: var(--lego-blue);
+      color: var(--on-primary);
+      border-color: var(--lego-blue-lip);
+      box-shadow: 0 5px 0 var(--lego-blue-lip);
+    }
+    .lego-btn-blue:active { box-shadow: 0 1px 0 var(--lego-blue-lip); }
+
+    .lego-btn-yellow {
+      background-color: var(--lego-yellow);
+      color: var(--on-surface);
+      border-color: var(--lego-yellow-lip);
+      box-shadow: 0 5px 0 var(--lego-yellow-lip);
+    }
+    .lego-btn-yellow:active { box-shadow: 0 1px 0 var(--lego-yellow-lip); }
+
+    .lego-btn-red {
+      background-color: var(--lego-red);
+      color: var(--on-secondary);
+      border-color: var(--lego-red-lip);
+      box-shadow: 0 5px 0 var(--lego-red-lip);
+    }
+    .lego-btn-red:active { box-shadow: 0 1px 0 var(--lego-red-lip); }
+
+    .lego-btn-green {
+      background-color: var(--lego-green-deep);
+      color: var(--on-primary);
+      border-color: var(--lego-green-lip);
+      box-shadow: 0 5px 0 var(--lego-green-lip);
+    }
+    .lego-btn-green:active { box-shadow: 0 1px 0 var(--lego-green-lip); }
+
+    .lego-btn-neutral {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+      box-shadow: 0 5px 0 var(--outline-variant);
+    }
+    .lego-btn-neutral:active { box-shadow: 0 1px 0 var(--outline-variant); }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Module 1: 9 Natural Paragraphs LEGO Flip Cards */
+    .paragraph-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .para-brick {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 3px solid var(--outline-variant);
+      box-shadow: var(--shadow-brick-neutral);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+      margin-top: 8px;
+    }
+    .para-brick:hover {
+      transform: translateY(-3px);
+    }
+    .para-brick:active {
+      transform: translateY(3px);
+    }
+
+    .para-brick[data-stage="cause"] {
+      border-color: var(--lego-yellow-lip);
+      box-shadow: var(--shadow-brick-yellow);
+    }
+    .para-brick[data-stage="process"] {
+      border-color: var(--lego-blue-lip);
+      box-shadow: var(--shadow-brick-blue);
+    }
+    .para-brick[data-stage="turning"] {
+      border-color: var(--lego-red-lip);
+      box-shadow: var(--shadow-brick-red);
+    }
+    .para-brick[data-stage="result"] {
+      border-color: var(--lego-green-lip);
+      box-shadow: var(--shadow-brick-green);
+    }
+
+    .para-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .para-num-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+    .badge-cause {
+      background-color: var(--lego-yellow);
+      color: var(--on-surface);
+      border: 2px solid var(--lego-yellow-lip);
+    }
+    .badge-process {
+      background-color: var(--lego-blue);
+      color: var(--on-primary);
+      border: 2px solid var(--lego-blue-lip);
+    }
+    .badge-turning {
+      background-color: var(--lego-red);
+      color: var(--on-secondary);
+      border: 2px solid var(--lego-red-lip);
+    }
+    .badge-result {
+      background-color: var(--lego-green-deep);
+      color: var(--on-primary);
+      border: 2px solid var(--lego-green-lip);
+    }
+
+    .para-toggle-hint {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    .para-clue {
+      margin: 0;
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    .para-answer-drawer {
+      display: none;
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 2px dashed var(--outline-variant);
+    }
+    .para-brick.is-open .para-answer-drawer {
+      display: block;
+      animation: brickFadeIn var(--dur-short) var(--ease-out);
+    }
+    .para-summary {
+      margin: 0 0 var(--space-sm);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .para-excerpt {
+      margin: 0;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      border-left: 4px solid var(--outline);
+    }
+
+    /* Meaning Segment Overview Cards */
+    .meaning-overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .meaning-card {
+      position: relative;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 3px solid var(--outline-variant);
+      margin-top: 8px;
+    }
+    .meaning-card.card-cause {
+      background-color: var(--lego-yellow-tint);
+      border-color: var(--lego-yellow-lip);
+      box-shadow: var(--shadow-brick-yellow);
+    }
+    .meaning-card.card-process {
+      background-color: var(--lego-blue-tint);
+      border-color: var(--lego-blue-lip);
+      box-shadow: var(--shadow-brick-blue);
+    }
+    .meaning-card.card-result {
+      background-color: var(--lego-green-tint);
+      border-color: var(--lego-green-lip);
+      box-shadow: var(--shadow-brick-green);
+    }
+    .meaning-card h3 {
+      margin: 0 0 var(--space-sm);
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+    .meaning-card p {
+      margin: 0;
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Interactive Matching Box */
+    .matching-box {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: 3px solid var(--lego-blue-lip);
+      box-shadow: var(--shadow-brick-blue);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .matching-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+    }
+    .matching-prompt {
+      margin: 0;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .matching-range-tag {
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+      padding: 2px var(--space-sm);
+      background-color: var(--lego-yellow);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 800;
+      border: 1px solid var(--lego-yellow-lip);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+    }
+    .lego-select {
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-full);
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lego-select:focus-visible {
+      border-color: var(--lego-blue);
+    }
+
+    .matching-feedback {
+      grid-column: 1 / -1;
+      display: none;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 700;
+    }
+    .matching-feedback.is-visible { display: block; }
+    .matching-feedback.is-correct {
+      background-color: var(--lego-green-tint);
+      color: var(--lego-green-lip);
+      border: 2px solid var(--lego-green-deep);
+    }
+    .matching-feedback.is-wrong {
+      background-color: var(--lego-red-tint);
+      color: var(--lego-red-lip);
+      border: 2px solid var(--lego-red);
+    }
+
+    .matching-summary-banner {
+      display: none;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      background-color: var(--lego-yellow-tint);
+      border: 2px solid var(--lego-yellow-lip);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .matching-summary-banner.is-visible { display: block; }
+
+    /* Module 2: PIRLS Quiz */
+    .pirls-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+    }
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .filter-chip:hover { transform: translateY(-1px); }
+    .filter-chip.is-active {
+      background-color: var(--lego-blue);
+      color: var(--on-primary);
+      border-color: var(--lego-blue-lip);
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      position: relative;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 3px solid var(--outline-variant);
+      box-shadow: var(--shadow-brick-neutral);
+      margin-top: 8px;
+    }
+    .quiz-card.is-hidden { display: none; }
+
+    .quiz-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .pirls-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+    .level-extract {
+      background-color: var(--lego-yellow);
+      color: var(--on-surface);
+      border: 2px solid var(--lego-yellow-lip);
+    }
+    .level-infer {
+      background-color: var(--lego-blue);
+      color: var(--on-primary);
+      border: 2px solid var(--lego-blue-lip);
+    }
+    .level-interpret {
+      background-color: var(--lego-green-deep);
+      color: var(--on-primary);
+      border: 2px solid var(--lego-green-lip);
+    }
+    .level-evaluate {
+      background-color: var(--lego-red);
+      color: var(--on-secondary);
+      border: 2px solid var(--lego-red-lip);
+    }
+
+    .quiz-q-title {
+      margin: 0 0 var(--space-md);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 52px;
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--outline-variant);
+      transition: transform var(--dur-micro) var(--ease-bounce), background-color var(--dur-short) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background-color: var(--lego-yellow-tint);
+      border-color: var(--lego-yellow-lip);
+    }
+    .quiz-opt-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+    .quiz-opt-btn:disabled { cursor: default; }
+
+    .opt-letter {
+      flex: 0 0 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      font-size: var(--label-size);
+      font-weight: 900;
+    }
+
+    .quiz-opt-btn.is-correct {
+      background-color: var(--lego-green-tint);
+      border-color: var(--lego-green-deep);
+      box-shadow: 0 4px 0 var(--lego-green-lip);
+      color: var(--lego-green-lip);
+    }
+    .quiz-opt-btn.is-correct .opt-letter {
+      background-color: var(--lego-green-deep);
+      color: var(--on-primary);
+      border-color: var(--lego-green-lip);
+    }
+    .quiz-opt-btn.is-wrong {
+      background-color: var(--lego-red-tint);
+      border-color: var(--lego-red);
+      box-shadow: 0 4px 0 var(--lego-red-lip);
+      color: var(--lego-red-lip);
+    }
+    .quiz-opt-btn.is-wrong .opt-letter {
+      background-color: var(--lego-red);
+      color: var(--on-secondary);
+      border-color: var(--lego-red-lip);
+    }
+
+    .quiz-explanation {
+      display: none;
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 700;
+    }
+    .quiz-explanation.is-visible {
+      display: block;
+      animation: brickFadeIn var(--dur-short) var(--ease-out);
+    }
+    .quiz-explanation.is-correct {
+      background-color: var(--lego-green-tint);
+      border: 2px solid var(--lego-green-deep);
+      color: var(--lego-green-lip);
+    }
+    .quiz-explanation.is-wrong {
+      background-color: var(--lego-red-tint);
+      border: 2px solid var(--lego-red);
+      color: var(--lego-red-lip);
+    }
+
+    /* Scoreboard & LEGO Medal Box */
+    .scoreboard-brick {
+      background-color: var(--lego-yellow-tint);
+      border: 3px solid var(--lego-yellow-lip);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-brick-yellow);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .scoreboard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .score-result-panel {
+      display: none;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 2px solid var(--outline-variant);
+      gap: var(--space-md);
+    }
+    .score-result-panel.is-visible {
+      display: grid;
+      animation: brickFadeIn var(--dur-short) var(--ease-out);
+    }
+    .score-hero-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+    .score-big-badge {
+      background-color: var(--lego-blue);
+      color: var(--on-primary);
+      padding: var(--space-md) var(--space-xl);
+      border-radius: var(--rounded);
+      box-shadow: 0 5px 0 var(--lego-blue-lip);
+      text-align: center;
+    }
+    .score-big-num {
+      display: block;
+      font-size: 2.25rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .score-medal-title {
+      margin: 0 0 var(--space-xs);
+      font-size: var(--headline-size);
+      font-weight: 900;
+      color: var(--lego-red);
+    }
+    .score-breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .breakdown-tile {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid var(--outline-variant);
+    }
+    .lollipop-track {
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .lollipop-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background-color: var(--lego-blue);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .inline-msg {
+      margin: 0;
+      font-weight: 800;
+      color: var(--lego-red-lip);
+    }
+
+    /* Module 3: 3D LEGO Staircase & Mind Map Tree */
+    .staircase-wrapper {
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: 3px solid var(--lego-green-lip);
+      box-shadow: var(--shadow-brick-green);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .staircase-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .stair-step-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 3px solid var(--outline);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .stair-step-btn:hover { transform: translateY(-4px); }
+    .stair-step-btn.step-1 {
+      min-height: 135px;
+      background-color: var(--lego-yellow);
+      color: var(--on-surface);
+      border-color: var(--lego-yellow-lip);
+      box-shadow: var(--shadow-brick-yellow);
+    }
+    .stair-step-btn.step-2 {
+      min-height: 165px;
+      background-color: var(--lego-blue);
+      color: var(--on-primary);
+      border-color: var(--lego-blue-lip);
+      box-shadow: var(--shadow-brick-blue);
+    }
+    .stair-step-btn.step-3 {
+      min-height: 195px;
+      background-color: var(--lego-red);
+      color: var(--on-secondary);
+      border-color: var(--lego-red-lip);
+      box-shadow: var(--shadow-brick-red);
+    }
+    .stair-step-btn.step-4 {
+      min-height: 225px;
+      background-color: var(--lego-green-deep);
+      color: var(--on-primary);
+      border-color: var(--lego-green-lip);
+      box-shadow: var(--shadow-brick-green);
+    }
+    .stair-step-btn.is-selected {
+      outline: 4px solid var(--on-surface);
+      outline-offset: 3px;
+    }
+    .stair-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+      opacity: 0.92;
+    }
+    .stair-heading {
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      margin: 0;
+    }
+
+    .stair-detail-card {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 2px solid var(--outline-variant);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .stair-illustration {
+      width: 88px;
+      height: 88px;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mind Map Tree Grid */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .tree-card {
+      position: relative;
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      border: 3px solid var(--outline-variant);
+      box-shadow: var(--shadow-brick-neutral);
+      margin-top: 8px;
+    }
+    .tree-card.tree-yellow {
+      border-color: var(--lego-yellow-lip);
+      box-shadow: var(--shadow-brick-yellow);
+    }
+    .tree-card.tree-blue {
+      border-color: var(--lego-blue-lip);
+      box-shadow: var(--shadow-brick-blue);
+    }
+    .tree-card.tree-red {
+      border-color: var(--lego-red-lip);
+      box-shadow: var(--shadow-brick-red);
+    }
+    .tree-card.tree-green {
+      border-color: var(--lego-green-lip);
+      box-shadow: var(--shadow-brick-green);
+    }
+    .tree-card h3 {
+      margin: 0 0 var(--space-md);
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .tree-branch-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .tree-branch-item {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 5px solid var(--lego-blue);
+    }
+    .tree-branch-item strong {
+      display: block;
+      color: var(--on-surface);
+      margin-bottom: 2px;
+    }
+    .tree-branch-item span {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    /* Interactive Idiom Bricks */
+    .idiom-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .idiom-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--lego-yellow-lip);
+      background-color: var(--lego-yellow);
+      color: var(--on-surface);
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--lego-yellow-lip);
+      transition: transform var(--dur-micro) var(--ease-bounce);
+    }
+    .idiom-chip:hover { transform: translateY(-2px); }
+    .idiom-chip.is-active {
+      background-color: var(--lego-red);
+      color: var(--on-secondary);
+      border-color: var(--lego-red-lip);
+      box-shadow: 0 3px 0 var(--lego-red-lip);
+    }
+    .idiom-detail-box {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px solid var(--outline-variant);
+    }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      padding: var(--space-lg) 0 var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Container query for adaptive card internals */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .quiz-options { grid-template-columns: 1fr; }
+      .matching-item { grid-template-columns: 1fr; }
+      .stair-detail-card { grid-template-columns: 1fr; text-align: left; }
+    }
+
+    /* Responsive mobile layout */
+    @media (max-width: 820px) {
+      .hero-layout { grid-template-columns: 1fr; }
+      .meaning-overview-grid { grid-template-columns: 1fr; }
+      .staircase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stair-step-btn.step-1,
+      .stair-step-btn.step-2,
+      .stair-step-btn.step-3,
+      .stair-step-btn.step-4 { min-height: 130px; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .tab-nav { grid-template-columns: 1fr; }
+      .quiz-options { grid-template-columns: 1fr; }
+      .matching-item { grid-template-columns: 1fr; }
+      .staircase-grid { grid-template-columns: 1fr; }
+      .hero-brick { padding: var(--space-lg) var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Left Return Button -->
+    <div class="top-bar">
+      <a href="index.html" class="lego-back-btn">🏠 返回課程目錄</a>
+      <span class="save-status-pill" id="save-status-pill" aria-live="polite">🧱 離線樂高學習模式・準備就緒</span>
+    </div>
+
+    <!-- Hero Brick Banner -->
+    <header class="hero-brick">
+      <div class="stud-row" aria-hidden="true">
+        <span class="stud"></span><span class="stud"></span><span class="stud"></span>
+        <span class="stud"></span><span class="stud"></span><span class="stud"></span>
+        <span class="stud"></span><span class="stud"></span><span class="stud"></span>
+        <span class="stud"></span><span class="stud"></span><span class="stud"></span>
+      </div>
+      <div class="hero-layout">
+        <div>
+          <span class="hero-kicker">📖 國語預習與複習｜日本民間故事改編記敘文</span>
+          <h1 class="hero-title">第十二課《<span class="accent-word">戴斗笠</span>的地藏》</h1>
+          <p class="hero-quote">「從前，在日本的深山裡，住著一對貧苦的老夫妻。」</p>
+          <div class="hero-tags">
+            <span class="hero-tag">🧱 全課 9 自然段</span>
+            <span class="hero-tag">🔗 3 大意義段與轉折</span>
+            <span class="hero-tag">🎯 PIRLS 四層次 16 題</span>
+            <span class="hero-tag">🗺️ 心智圖與修辭句型</span>
+          </div>
+        </div>
+        <aside class="hero-progress-card" aria-label="學習進度統計">
+          <h2 class="hero-progress-title">🏆 我的樂高學習進度</h2>
+          <div class="progress-stats-row">
+            <div class="stat-mini">
+              <span class="stat-mini-num" id="stat-para-count">0/9</span>
+              <span class="stat-mini-label">自然段翻卡</span>
+            </div>
+            <div class="stat-mini">
+              <span class="stat-mini-num" id="stat-match-count">0/4</span>
+              <span class="stat-mini-label">意義段配對</span>
+            </div>
+            <div class="stat-mini">
+              <span class="stat-mini-num" id="stat-quiz-count">0/16</span>
+              <span class="stat-mini-label">PIRLS 作答</span>
+            </div>
+          </div>
+          <div class="lego-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-bar">
+            <div class="lego-progress-fill" id="overall-progress-fill"></div>
+          </div>
+          <p class="progress-caption" id="overall-progress-text">完成度 0% — 點擊下方分頁開始拼砌學習積木！</p>
+        </aside>
+      </div>
+    </header>
+
+    <!-- Three Navigation Tab Modules -->
+    <nav class="tab-nav" role="tablist" aria-label="課程學習模組導覽">
+      <button type="button" role="tab" class="tab-brick is-active" id="tab-btn-structure" data-tab="structure" data-color="blue" aria-selected="true" aria-controls="panel-structure" onclick="switchTab('structure')">
+        🧱 模組一：段落大意與結構釐清
+      </button>
+      <button type="button" role="tab" class="tab-brick" id="tab-btn-quiz" data-tab="quiz" data-color="red" aria-selected="false" aria-controls="panel-quiz" onclick="switchTab('quiz')">
+        🎯 模組二：PIRLS 閱讀理解測驗
+      </button>
+      <button type="button" role="tab" class="tab-brick" id="tab-btn-mindmap" data-tab="mindmap" data-color="green" aria-selected="false" aria-controls="panel-mindmap" onclick="switchTab('mindmap')">
+        🗺️ 模組三：課文重點心智圖總表
+      </button>
+    </nav>
+
+    <main>
+      <!-- MODULE 1: 段落大意與結構釐清 -->
+      <section id="panel-structure" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-structure">
+        <div class="section-brick-header">
+          <div>
+            <h2 class="section-title">1. 自然段積木翻翻卡（全課 9 自然段）</h2>
+            <p class="section-subtitle">先看線索想一想，再點擊每塊 3D 樂高積木卡片，翻看該段大意與課文關鍵句！</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="lego-btn lego-btn-blue" onclick="toggleAllParagraphs(true)">📖 全部展開</button>
+            <button type="button" class="lego-btn lego-btn-neutral" onclick="toggleAllParagraphs(false)">🧱 全部蓋上</button>
+          </div>
+        </div>
+
+        <div class="paragraph-grid" id="paragraph-cards-container"></div>
+
+        <div class="section-brick-header">
+          <div>
+            <h2 class="section-title">2. 意義段歸納（自然段 ➔ 起因、經過、結果）</h2>
+            <p class="section-subtitle">把 9 個自然段組合成 3 大意義段，快速掌握故事起承轉合的結構脈絡。</p>
+          </div>
+        </div>
+
+        <div class="meaning-overview-grid">
+          <article class="meaning-card card-cause">
+            <div class="stud-row" aria-hidden="true">
+              <span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span>
+            </div>
+            <h3>🌟 起因（第 1～3 段）</h3>
+            <p>深山老夫妻生活貧困，靠耕作與做斗笠維生；新年將至，老婆婆想吃年糕，老爺爺便冒著大雪下山賣斗笠。</p>
+          </article>
+          <article class="meaning-card card-process">
+            <div class="stud-row" aria-hidden="true">
+              <span class="stud stud-blue"></span><span class="stud stud-blue"></span><span class="stud stud-blue"></span><span class="stud stud-blue"></span>
+            </div>
+            <h3>❄️ 經過與轉折（第 4～6 段）</h3>
+            <p>老爺爺沿街賣斗笠與換年糕都失敗，卻在回家途中發現六座地藏頭上積雪，動了惻隱之心，將五頂斗笠與自己的頭巾戴在地藏頭上禦寒。</p>
+          </article>
+          <article class="meaning-card card-result">
+            <div class="stud-row" aria-hidden="true">
+              <span class="stud stud-green"></span><span class="stud stud-green"></span><span class="stud stud-green"></span><span class="stud stud-green"></span>
+            </div>
+            <h3>🎁 結果（第 7～9 段）</h3>
+            <p>老婆婆稱讚老爺爺做了好事。除夕半夜，地藏唱著歌來報恩，在門外送來白米、青菜、魚和年糕，讓老夫妻過個好年。</p>
+          </article>
+        </div>
+
+        <div class="matching-box card-wrapper">
+          <div>
+            <h3 class="section-title">🧩 意義段互動配對挑戰</h3>
+            <p class="section-subtitle">請為下列情節選擇正確的意義段結構定位，系統會即時批改並顯示詳細解析！</p>
+          </div>
+
+          <div id="matching-items-container"></div>
+
+          <div class="btn-row">
+            <button type="button" class="lego-btn lego-btn-green" onclick="checkAllMatching()">✅ 檢查全部配對</button>
+            <button type="button" class="lego-btn lego-btn-neutral" onclick="resetMatching()">🔄 清除重選</button>
+          </div>
+          <div class="matching-summary-banner" id="matching-summary-banner" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- MODULE 2: PIRLS 閱讀理解四層次測驗 -->
+      <section id="panel-quiz" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-quiz">
+        <div class="section-brick-header">
+          <div>
+            <h2 class="section-title">PIRLS 閱讀理解四層次測驗（共 16 題）</h2>
+            <p class="section-subtitle">包含「提取訊息、推論訊息、詮釋整合、比較評估」各 4 題，點擊選項立即顯示對錯與出自第幾自然段解析！</p>
+          </div>
+        </div>
+
+        <div class="pirls-filter-bar">
+          <div class="filter-chips" role="group" aria-label="篩選閱讀理解層次">
+            <button type="button" class="filter-chip is-active" data-level="all" onclick="filterQuizLevel('all')">🧱 全部 16 題</button>
+            <button type="button" class="filter-chip" data-level="extract" onclick="filterQuizLevel('extract')">🔍 提取訊息 (1–4)</button>
+            <button type="button" class="filter-chip" data-level="infer" onclick="filterQuizLevel('infer')">💡 推論訊息 (5–8)</button>
+            <button type="button" class="filter-chip" data-level="interpret" onclick="filterQuizLevel('interpret')">🔗 詮釋整合 (9–12)</button>
+            <button type="button" class="filter-chip" data-level="evaluate" onclick="filterQuizLevel('evaluate')">⚖️ 比較評估 (13–16)</button>
+          </div>
+          <span class="save-status-pill" id="quiz-progress-pill">已作答 0 / 16 題</span>
+        </div>
+
+        <div class="quiz-list card-wrapper" id="quiz-cards-container"></div>
+
+        <div class="scoreboard-brick">
+          <div class="scoreboard-actions">
+            <button type="button" class="lego-btn lego-btn-yellow" onclick="calculateTotalScore()">🏆 計算總分與樂高勳章</button>
+            <button type="button" class="lego-btn lego-btn-red" id="reset-quiz-btn" onclick="handleResetQuiz(this)">🔄 重新測驗</button>
+            <p class="inline-msg" id="quiz-status-msg" aria-live="polite"></p>
+          </div>
+
+          <div class="score-result-panel" id="score-result-panel" aria-live="polite">
+            <div class="score-hero-row">
+              <div class="score-big-badge">
+                <span class="score-big-num" id="score-total-num">0 分</span>
+                <span>滿分 100 分</span>
+              </div>
+              <div>
+                <h3 class="score-medal-title" id="score-medal-title">樂高勳章稱號</h3>
+                <p id="score-medal-desc" class="section-subtitle"></p>
+              </div>
+            </div>
+            <div class="score-breakdown-grid" id="score-breakdown-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 3: 課文重點心智圖／結構總表 -->
+      <section id="panel-mindmap" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-mindmap">
+        <div class="section-brick-header">
+          <div>
+            <h2 class="section-title">1. 3D 樂高故事階梯圖（起因 ➔ 經過 ➔ 轉折 ➔ 結果）</h2>
+            <p class="section-subtitle">點擊每一階樂高積木，看看故事如何一步步堆疊，並發現改變結局的「故事大轉彎」！</p>
+          </div>
+        </div>
+
+        <div class="staircase-wrapper card-wrapper">
+          <div class="staircase-grid" role="group" aria-label="故事結構階梯圖">
+            <button type="button" class="stair-step-btn step-1 is-selected" data-step="0" onclick="selectStairStep(0)">
+              <span class="stair-label">第 1 階｜第 1～3 段</span>
+              <h3 class="stair-heading">🌟 起因：心願與啟程</h3>
+              <span>貧苦夫妻・想吃年糕・冒雪下山</span>
+            </button>
+            <button type="button" class="stair-step-btn step-2" data-step="1" onclick="selectStairStep(1)">
+              <span class="stair-label">第 2 階｜第 4～5 段</span>
+              <h3 class="stair-heading">❄️ 經過：叫賣受挫</h3>
+              <span>祈求好運・無人聞問・換糕失敗</span>
+            </button>
+            <button type="button" class="stair-step-btn step-3" data-step="2" onclick="selectStairStep(2)">
+              <span class="stair-label">第 3 階｜第 6 段</span>
+              <h3 class="stair-heading">💛 轉折：雪夜贈笠</h3>
+              <span>見地藏積雪・五笠一頭巾禦寒</span>
+            </button>
+            <button type="button" class="stair-step-btn step-4" data-step="3" onclick="selectStairStep(3)">
+              <span class="stair-label">第 4 階｜第 7～9 段</span>
+              <h3 class="stair-heading">🎁 結果：善心報恩</h3>
+              <span>妻讚善舉・歌聲報喜・滿屋食物</span>
+            </button>
+          </div>
+
+          <div class="stair-detail-card" id="stair-detail-card" aria-live="polite"></div>
+        </div>
+
+        <div class="section-brick-header">
+          <div>
+            <h2 class="section-title">2. 課文重點樹狀心智圖與寫作修辭寶庫</h2>
+            <p class="section-subtitle">一次掌握本課的文體、核心主旨、感官摹寫、三大複句句型、短語結構與延伸成語。</p>
+          </div>
+        </div>
+
+        <div class="mindmap-grid">
+          <!-- Card 1: 文體與主旨 -->
+          <article class="tree-card tree-yellow">
+            <div class="stud-row" aria-hidden="true">
+              <span class="stud"></span><span class="stud"></span><span class="stud"></span><span class="stud"></span>
+            </div>
+            <h3>📚 文體、結構與主旨</h3>
+            <ul class="tree-branch-list">
+              <li class="tree-branch-item">
+                <strong>文本表述與出處</strong>
+                <span>記敘文本（故事），改寫自日本民間故事，以「起因 ➔ 經過 ➔ 轉折 ➔ 結果」順敘鋪排。</span>
+              </li>
+              <li class="tree-branch-item">
+                <strong>故事背景與人物</strong>
+                <span>發生在日本深山裡。老爺爺善良體貼、推己及人；老婆婆知足樂天、寬容體諒。</span>
+              </li>
+              <li class="tree-branch-item">
+                <strong>核心主旨</strong>
+                <span>心存善念，樂於助人，自然能夠得到好的結局；凡事多為他人著想，不以善小而不為。</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Card 2: 感官摹寫修辭 -->
+          <article class="tree-card tree-blue">
+            <div class="stud-row" aria-hidden="true">
+              <span class="stud stud-blue"></span><span class="stud stud-blue"></span><span class="stud stud-blue"></span><span class="stud stud-blue"></span>
+            </div>
+            <h3>🎨 寫作手法：感官摹寫</h3>
+            <ul class="tree-branch-list">
+              <li class="tree-branch-item">
+                <strong>👀 視覺摹寫</strong>
+                <span>「消失在白茫茫的風雪中」、「六座大小不一的地藏菩薩石像」、「屋外堆滿白米、青菜和魚」。</span>
+              </li>
+              <li class="tree-branch-item">
+                <strong>👃 嗅覺摹寫</strong>
+                <span>「街角的年糕店擺著應景的年糕，店裡飄出陣陣年糕湯的香氣。」（襯托老爺爺更想買年糕的心意）</span>
+              </li>
+              <li class="tree-branch-item">
+                <strong>👂 聽覺摹寫</strong>
+                <span>「被奇怪的歌聲驚醒，隱約聽到有人說著……」、「歌聲越來越遠」。</span>
+              </li>
+              <li class="tree-branch-item">
+                <strong>🤲 觸覺摹寫</strong>
+                <span>「託老爺爺的福，我們頭頂一暖，全身暖和，可以過個好年了！」</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Card 3: 關鍵句型（複句） -->
+          <article class="tree-card tree-red">
+            <div class="stud-row" aria-hidden="true">
+              <span class="stud stud-red"></span><span class="stud stud-red"></span><span class="stud stud-red"></span><span class="stud stud-red"></span>
+            </div>
+            <h3>🔗 必考複句句型對照</h3>
+            <ul class="tree-branch-list">
+              <li class="tree-branch-item">
+                <strong>條件複句：只有……才……</strong>
+                <span>課文：「只有賣了斗笠，才有錢買年糕。」（前分句提出必要條件，後分句說明結果）</span>
+              </li>
+              <li class="tree-branch-item">
+                <strong>遞進複句：不但……反而……</strong>
+                <span>課文：「沒想到老婆婆不但沒有怪他，反而認為他做了好事。」（從反面說起，再向相反肯定方向推進一步）</span>
+              </li>
+              <li class="tree-branch-item">
+                <strong>連貫複句：……就……</strong>
+                <span>對比：「老婆婆聽了這件事，就怪罪老爺爺。」（先後承接）vs「不但沒有怪老爺爺，反而認為他做了好事。」（連接詞不同，語意大不同！）</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Card 4: 短語練習 & 生字延伸成語 -->
+          <article class="tree-card tree-green">
+            <div class="stud-row" aria-hidden="true">
+              <span class="stud stud-green"></span><span class="stud stud-green"></span><span class="stud stud-green"></span><span class="stud stud-green"></span>
+            </div>
+            <h3>✨ 短語結構與延伸成語</h3>
+            <ul class="tree-branch-list" style="margin-bottom: var(--space-md);">
+              <li class="tree-branch-item">
+                <strong>動詞＋在＋疊字(ABB)＋的＋名詞</strong>
+                <span>「消失在白茫茫的風雪中」➔ 例：奔跑在綠油油的稻田裡</span>
+              </li>
+              <li class="tree-branch-item">
+                <strong>形容詞＋又＋形容詞＋的＋名詞</strong>
+                <span>「便宜又耐用的斗笠」➔ 例：美味又好看的蛋糕</span>
+              </li>
+              <li class="tree-branch-item">
+                <strong>名詞＋邊＋動詞＋誰＋的＋名詞</strong>
+                <span>「耳邊響起老婆婆的心願」➔ 例：口中唱起故鄉的歌謠</span>
+              </li>
+              <li class="tree-branch-item">
+                <strong>被＋形容詞＋的＋名詞＋動詞</strong>
+                <span>「被奇怪的歌聲驚醒」➔ 例：被精采的表演感動</span>
+              </li>
+            </ul>
+
+            <p class="control-label" style="margin: 0 0 var(--space-xs);">點擊積木看生字延伸成語解析：</p>
+            <div class="idiom-grid" id="idiom-chips-container"></div>
+            <div class="idiom-detail-box" id="idiom-detail-box" aria-live="polite"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      資料依據：國語第十二課《戴斗笠的地藏》課文與教師手冊教材內容製作｜純離線原生 HTML／CSS／JS 互動學習網頁
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // === Lesson Data (Grounded 100% in lesson12.pdf) ===
+    const PARAGRAPHS_DATA = [
+      {
+        num: 1,
+        stage: `cause`,
+        stageLabel: `起因｜第1段`,
+        clue: `故事開頭：住在哪裡的一對老夫妻？平時做什麼工作？`,
+        summary: `深山裏住著貧苦的老夫妻，除了下田耕作，還編織斗笠拿到山下賣。`,
+        excerpt: `「從前，在日本的深山裡，住著一對貧苦的老夫妻。他們除了下田耕作，還做斗笠到山下賣。」`
+      },
+      {
+        num: 2,
+        stage: `cause`,
+        stageLabel: `起因｜第2段`,
+        clue: `新年快到了！老婆婆有什麼心願？老爺爺決定怎麼做？`,
+        summary: `新年將至，老婆婆想嘗嘗年糕的味道；老爺爺心想只有賣了斗笠才有錢買年糕，便背起斗笠出門。`,
+        excerpt: `「明天就是新年了！我好想嘗嘗年糕的味道！」老爺爺心想：「只有賣了斗笠，才有錢買年糕。」`
+      },
+      {
+        num: 3,
+        stage: `cause`,
+        stageLabel: `起因｜第3段`,
+        clue: `外頭的天氣如何？老爺爺的身影怎麼了？`,
+        summary: `屋外正飄著大雪，老爺爺冒雪趕路，身影漸漸消失在白茫茫的風雪中。`,
+        excerpt: `「屋外正飄著大雪，他的身影消失在白茫茫的風雪中。」`
+      },
+      {
+        num: 4,
+        stage: `process`,
+        stageLabel: `經過｜第4段`,
+        clue: `下山走到半路時，老爺爺遇見了誰？向祂們祈求什麼？`,
+        summary: `老爺爺打算到山腳下的村子碰運氣，半路看見路旁並排著六座大小不一的地藏菩薩石像，便向地藏祈求好運。`,
+        excerpt: `「走到半路，看見路旁並排著六座大小不一的地藏菩薩石像，他便向地藏祈求好運。接著，又繼續趕路。」`
+      },
+      {
+        num: 5,
+        stage: `process`,
+        stageLabel: `經過｜第5段`,
+        clue: `老爺爺沿街叫賣與想換年糕的結果怎麼樣了？`,
+        summary: `老爺爺大聲叫賣斗笠卻無人聞問，想用斗笠交換年糕也失敗，直到傍晚一頂都沒賣出，只好失望離開。`,
+        excerpt: `「老爺爺想用斗笠交換年糕，但失敗了。老爺爺失望的離開……直到傍晚，都沒賣出一頂斗笠。」`
+      },
+      {
+        num: 6,
+        stage: `turning`,
+        stageLabel: `關鍵轉折｜第6段`,
+        clue: `回家路上發生了什麼意外發現？老爺爺最後做了什麼決定？`,
+        summary: `回家路上因雪塊掉落，驚覺六座地藏頭上積滿白雪，老爺爺怕祂們凍壞，便把五頂斗笠與解下的頭巾戴在六座地藏頭上禦寒。`,
+        excerpt: `「他決定幫地藏戴上斗笠，但是少了一頂，便解下自己的頭巾，為小地藏菩薩戴上。」`
+      },
+      {
+        num: 7,
+        stage: `result`,
+        stageLabel: `結果｜第7段`,
+        clue: `回家後老爺爺告訴老婆婆經過，老婆婆有怪罪他嗎？`,
+        summary: `老爺爺原以為老婆婆會失望，沒想到老婆婆不但沒有怪他，反而認為他做了好事。`,
+        excerpt: `「原以為她會很失望，沒想到老婆婆不但沒有怪他，反而認為他做了好事。」`
+      },
+      {
+        num: 8,
+        stage: `result`,
+        stageLabel: `結果｜第8段`,
+        clue: `除夕夜半夜，老夫妻被什麼聲音驚醒？聽到門外說了什麼？`,
+        summary: `除夕夜裡，老夫妻被奇怪的歌聲驚醒，隱約聽到感謝聲：「託老爺爺的福，我們頭頂一暖，全身暖和，可以過個好年了！門外這些東西請笑納。」`,
+        excerpt: `「託老爺爺的福，我們頭頂一暖，全身暖和，可以過個好年了！我們沒有錢，門外這些東西請笑納。」`
+      },
+      {
+        num: 9,
+        stage: `result`,
+        stageLabel: `結果｜第9段`,
+        clue: `老爺爺開門一看發現了什麼？遠處漸漸消失的是誰的身影？`,
+        summary: `開門發現屋外堆滿白米、青菜、魚和老婆婆想吃的年糕，遠處漸漸消失的身影，像極了那些戴斗笠的地藏。`,
+        excerpt: `「驚喜的發現屋外堆滿白米、青菜和魚，還有老婆婆想吃的年糕。……遠處漸漸消失的身影，像極了那些戴斗笠的地藏。」`
+      }
+    ];
+
+    const MATCHING_ITEMS = [
+      {
+        id: `m1`,
+        range: `第 1～3 段`,
+        prompt: `深山老夫妻生活貧困，新年將至老婆婆想嘗年糕，老爺爺冒雪下山賣斗笠。`,
+        answer: `cause`,
+        explain: `這是故事的「起因」（第1～3段），交代人物背景與老爺爺冒雪下山賣斗笠的原因。`
+      },
+      {
+        id: `m2`,
+        range: `第 4～5 段`,
+        prompt: `老爺爺半路向六座地藏祈求好運，但在村裡叫賣與想換年糕皆失敗，直到傍晚沒賣出一頂。`,
+        answer: `process_hard`,
+        explain: `這是故事「經過」中的挫折（第4～5段），呈現老爺爺努力卻無法賣出斗笠的遺憾。`
+      },
+      {
+        id: `m3`,
+        range: `第 6 段`,
+        prompt: `返家途中發現六座地藏頭上積滿白雪，老爺爺替祂們戴上五頂斗笠與自己的頭巾禦寒。`,
+        answer: `process_turn`,
+        explain: `這是「經過」中最重要的「關鍵轉折點」（第6段），老爺爺的善舉完全翻轉了原本失望的結局！`
+      },
+      {
+        id: `m4`,
+        range: `第 7～9 段`,
+        prompt: `老婆婆不但不怪罪反而讚許善舉；除夕半夜地藏唱歌道謝，並送來白米、青菜、魚與年糕。`,
+        answer: `result`,
+        explain: `這是故事的「結果」（第7～9段），展現善有善報、讓老夫妻度過豐足除夕夜的美好結局。`
+      }
+    ];
+
+    const MATCHING_OPTIONS = [
+      { value: ``, label: `請選擇對應的意義段…` },
+      { value: `cause`, label: `起因（故事背景與動機）` },
+      { value: `process_hard`, label: `經過（遭遇困難挫折）` },
+      { value: `process_turn`, label: `經過（改變結局的關鍵轉折）` },
+      { value: `result`, label: `結果（善行獲得溫暖回報）` }
+    ];
+
+    // 16 PIRLS Questions: 4 per level; Correct answers strictly balanced: A=4, B=4, C=4, D=4
+    const PIRLS_QUESTIONS = [
+      // Level 1: 提取訊息 (Q1-Q4)
+      {
+        id: 1,
+        level: `extract`,
+        levelName: `提取訊息`,
+        question: `Q1. 老爺爺在過年前一天，為什麼要冒著大雪下山賣斗笠？`,
+        options: [
+          `因為新年到了，老婆婆想嘗年糕的味道，但家裡沒有錢，只有賣了斗笠才有錢買年糕`,
+          `因為山腳下的村子正在舉辦一年一度的竹斗笠大賽`,
+          `因為家裡的斗笠堆得太滿，想趁過年前全部便宜送給村民`,
+          `因為地藏菩薩託夢請老爺爺下山幫忙清掃石像上的積雪`
+        ],
+        correct: 0, // A
+        explanation: `【出自第 2 自然段】老婆婆說想嘗嘗年糕的味道，老爺爺心想：「只有賣了斗笠，才有錢買年糕。」因此冒雪下山賣斗笠。`
+      },
+      {
+        id: 2,
+        level: `extract`,
+        levelName: `提取訊息`,
+        question: `Q2. 老爺爺下山走到半路，看見六座大小不一的地藏菩薩石像時，向祂們做了什麼事？`,
+        options: [
+          `先幫每座地藏菩薩拍掉衣服上的灰塵`,
+          `把一塊剛做好的熱年糕放在石像前面`,
+          `向地藏菩薩祈求好運，接著繼續趕路`,
+          `坐在石像旁邊休息，順便整理背上的斗笠`
+        ],
+        correct: 2, // C
+        explanation: `【出自第 4 自然段】老爺爺走到半路，看見路旁並排著六座大小不一的地藏菩薩石像，「他便向地藏祈求好運。接著，又繼續趕路。」`
+      },
+      {
+        id: 3,
+        level: `extract`,
+        levelName: `提取訊息`,
+        question: `Q3. 回家路上，老爺爺發現六座地藏頭上積滿白雪，最後幫祂們戴上了什麼物品？`,
+        options: [
+          `六頂全新的竹斗笠和一條圍巾`,
+          `五頂斗笠和自己解下的一條頭巾`,
+          `四頂斗笠和兩條保暖的厚毛巾`,
+          `五頂斗笠和自己手上拿著的竹傘`
+        ],
+        correct: 1, // B
+        explanation: `【出自第 6 自然段】老爺爺想幫六座地藏戴斗笠，但斗笠少了一頂，於是「解下自己的頭巾，為小地藏菩薩戴上」，也就是五頂斗笠與一條頭巾。`
+      },
+      {
+        id: 4,
+        level: `extract`,
+        levelName: `提取訊息`,
+        question: `Q4. 除夕夜裡，老爺爺開門一看，屋外除了老婆婆想吃的年糕之外，還堆滿了哪些食物？`,
+        options: [
+          `紅豆、麵條和新鮮的蘋果`,
+          `糖果、豆腐和香噴噴的烤雞`,
+          `橘子、湯圓和一袋乾香菇`,
+          `白米、青菜和魚`
+        ],
+        correct: 3, // D
+        explanation: `【出自第 9 自然段】老爺爺開門一看，「驚喜的發現屋外堆滿白米、青菜和魚，還有老婆婆想吃的年糕。」`
+      },
+
+      // Level 2: 推論訊息 (Q5-Q8)
+      {
+        id: 5,
+        level: `infer`,
+        levelName: `推論訊息`,
+        question: `Q5. 老爺爺下山前向地藏菩薩「祈求好運」，根據上下文推論，他最希望發生什麼事？`,
+        options: [
+          `希望在路上撿到別人遺落的大塊年糕`,
+          `希望能順利賣出斗笠，好有錢買年糕回去給老婆婆吃`,
+          `希望大雪快點融化，好讓自己早點下田耕作`,
+          `希望年糕店老闆剛好也住在他家的深山裡`
+        ],
+        correct: 1, // B
+        explanation: `【出自第 2、4、5 自然段】老爺爺下山的目的就是賣斗笠換錢買年糕，而且明知年底大家忙著過年仍去「碰運氣」，因此向地藏祈求好運就是希望能賣出斗笠。`
+      },
+      {
+        id: 6,
+        level: `infer`,
+        levelName: `推論訊息`,
+        question: `Q6. 老爺爺賣的斗笠「便宜又耐用」，為什麼直到傍晚卻一頂都賣不出去？`,
+        options: [
+          `因為那天的天氣其實很晴朗，完全沒有下雪`,
+          `因為村子裡的每個人自己都會編織竹斗笠`,
+          `因為老爺爺叫賣的聲音太小，街上的鄰居沒聽見`,
+          `因為新年即將到來，家家戶戶忙著準備團聚過年，很少人會在這時候出來買斗笠`
+        ],
+        correct: 3, // D
+        explanation: `【出自第 4、5 自然段】過年前一天的晚上家家戶戶忙著團聚過年，老爺爺其實是去「碰運氣」，所以即使斗笠便宜又耐用，仍無人聞問。`
+      },
+      {
+        id: 7,
+        level: `infer`,
+        levelName: `推論訊息`,
+        question: `Q7. 斗笠少了一頂時，老爺爺毫不猶豫解下自己的頭巾幫小地藏戴上，這表現出他什麼樣的性格？`,
+        options: [
+          `具有同理心與無私關懷，能感同身受、不忍他人受寒`,
+          `個性比較粗心大意，出門前忘了數清楚帶了幾頂斗笠`,
+          `覺得頭巾被雪弄濕了很不舒服，想順手拿下來`,
+          `以為只要把頭巾綁在石像上就能當作下山的記號`
+        ],
+        correct: 0, // A
+        explanation: `【出自第 6 自然段】老爺爺心想「沒戴斗笠，地藏菩薩的頭都凍壞了吧？」，寧願自己頂著風雪也要解下頭巾給小地藏，展現了感同身受、將心比心的善良胸懷。`
+      },
+      {
+        id: 8,
+        level: `infer`,
+        levelName: `推論訊息`,
+        question: `Q8. 歌聲中說「託老爺爺的福，我們頭頂一暖，全身暖和」，「頭頂一暖」代表什麼意思？`,
+        options: [
+          `村裡的人半夜在石像旁邊生了一堆溫暖的營火`,
+          `地藏石像因為受到屋內熱氣吹拂而變暖`,
+          `感謝老爺爺為地藏戴上斗笠或頭巾，隔絕了冰雪的寒冷`,
+          `老爺爺在除夕夜請地藏菩薩喝了熱騰騰的年糕湯`
+        ],
+        correct: 2, // C
+        explanation: `【出自第 6、8 自然段】因為老爺爺替六座地藏戴上斗笠與頭巾遮雪禦寒，所以地藏們頭頂不再受冰雪凍傷，才在歌聲中說「頭頂一暖，全身暖和」。`
+      },
+
+      // Level 3: 詮釋整合 (Q9-Q12)
+      {
+        id: 9,
+        level: `interpret`,
+        levelName: `詮釋整合`,
+        question: `Q9. 整篇課文中，扭轉老夫妻貧苦無年糕可吃命運的「最關鍵轉折點」是哪一件事？`,
+        options: [
+          `老爺爺下山時在村莊街角聞到年糕湯的香氣`,
+          `老婆婆在過年前一天說出想嘗年糕的心願`,
+          `老爺爺回家途中，替頭上積滿白雪的地藏菩薩戴上斗笠或頭巾`,
+          `除夕夜裡老夫妻被門外傳來的奇怪歌聲驚醒`
+        ],
+        correct: 2, // C
+        explanation: `【出自第 6 自然段】雖然老爺爺沒賣出斗笠也沒換到年糕，但他在第 6 段發善心替地藏戴斗笠與頭巾，這項善舉成就了後續地藏報恩的結果，是全課關鍵轉折！`
+      },
+      {
+        id: 10,
+        level: `interpret`,
+        levelName: `詮釋整合`,
+        question: `Q10. 老婆婆得知沒賣出斗笠，還把斗笠全送給地藏菩薩後，她的態度如何？這對老爺爺有何意義？`,
+        options: [
+          `十分生氣地責備老爺爺，讓他心裡更加自責`,
+          `不但沒有怪他，反而認為他做了好事，讓原本懊惱的老爺爺鬆了一口氣`,
+          `雖然嘴上沒說話，但立刻請老爺爺再回山路把斗笠拿回來`,
+          `覺得非常可惜，決定明年不要再做斗笠去賣了`
+        ],
+        correct: 1, // B
+        explanation: `【出自第 7 自然段】老婆婆「不但沒有怪他，反而認為他做了好事」，展現出夫妻同心、寬容樂天的態度，也安慰了原本失望懊惱的老爺爺。`
+      },
+      {
+        id: 11,
+        level: `interpret`,
+        levelName: `詮釋整合`,
+        question: `Q11. 文章結尾寫道：「老夫妻只見遠處漸漸消失的身影，像極了那些戴斗笠的地藏。」作者這樣寫有什麼作用？`,
+        options: [
+          `交代老夫妻因為天黑看不清楚來拜年的親戚長相`,
+          `暗示老爺爺的視力不好，把風雪中的大樹看成石像`,
+          `強調深山裡下著大雪，鄰居們匆忙趕回家的樣子`,
+          `與前文贈笠情節前後呼應，印證是地藏顯靈報恩，增添溫馨與奇幻美感`
+        ],
+        correct: 3, // D
+        explanation: `【出自第 8、9 自然段】前面只聽到歌聲與「頭頂一暖」，結尾再用漸漸消失的「戴斗笠的地藏」身影與前文呼應，讓讀者確定送禮物報恩的正是那六座地藏，餘韻無窮。`
+      },
+      {
+        id: 12,
+        level: `interpret`,
+        levelName: `詮釋整合`,
+        question: `Q12. 綜合全課來看，《戴斗笠的地藏》屬於哪一種文體與敘事結構？`,
+        options: [
+          `改寫自日本民間故事的記敘文，依照「起因 ➔ 經過 ➔ 結果」的順敘結構鋪排`,
+          `介紹日本農夫與漁民傳統服飾的說明文，採「總說 ➔ 分說」結構`,
+          `記錄老爺爺一天做生意心得的應用文，採書信格式書寫`,
+          `專門討論如何做好事獲得金錢回報的議論文，採正反論證結構`
+        ],
+        correct: 0, // A
+        explanation: `【出自第 1～9 自然段】本課改寫自日本民間故事，屬於記敘文本，明確按照「起因（1–3段）➔ 經過與轉折（4–6段）➔ 結果（7–9段）」的時間先後順敘寫成。`
+      },
+
+      // Level 4: 比較評估 (Q13-Q16)
+      {
+        id: 13,
+        level: `evaluate`,
+        levelName: `比較評估`,
+        question: `Q13. 讀完《戴斗笠的地藏》，這個故事最主要想告訴我們什麼核心道理？`,
+        options: [
+          `做買賣之前一定要先調查市場，才不會白跑一趟`,
+          `心存善念、樂於助人，不以善小而不為，自然能得到美好的結局`,
+          `只要把東西送給神像，即使不工作也能享受豐富大餐`,
+          `除夕夜裡聽到外面有奇怪歌聲時，應該馬上開門查看`
+        ],
+        correct: 1, // B
+        explanation: `【綜合全課（第 6～9 段）】本課以老爺爺替雪地裡的地藏戴斗笠為例，說明即使在自己也困苦的時候，仍能推己及人、付出善意，善的回力鏢終會帶來溫暖與好的結局。`
+      },
+      {
+        id: 14,
+        level: `evaluate`,
+        levelName: `比較評估`,
+        question: `Q14. 想想看，如果老爺爺當初沒有動惻隱之心，把斗笠與頭巾戴在地藏菩薩頭上，故事的結局可能會如何？`,
+        options: [
+          `年糕店的老闆還是會親自把年糕送到深山給他們`,
+          `老婆婆會因為沒吃到年糕而決定搬離深山`,
+          `地藏菩薩依然會在半夜送來白米、青菜、魚和年糕`,
+          `老夫妻會和以往一樣貧苦的過年，老婆婆也嘗不到心心念念的年糕`
+        ],
+        correct: 3, // D
+        explanation: `【依據第 5～9 段故事大轉彎分析】第 6 段為改變結局的關鍵轉折。如果沒有替地藏戴斗笠的善舉，老夫妻就只能帶著沒賣出斗笠的遺憾，繼續貧苦地度過新年。`
+      },
+      {
+        id: 15,
+        level: `evaluate`,
+        levelName: `比較評估`,
+        question: `Q15. 比較老爺爺與老婆婆在故事中的言行，這對老夫妻展現了哪些共同的優良品質？`,
+        options: [
+          `精明能幹，很懂得在過年前夕提高商品價格`,
+          `勇敢無畏，喜歡在暴風雪裡進行長途冒險`,
+          `知足樂天、彼此體貼，而且都擁有一顆善良的心`,
+          `嚴肅安靜，平時從不向對方說出心裡的願望`
+        ],
+        correct: 2, // C
+        explanation: `【依據第 1、2、6、7 自然段】老夫妻貧苦卻勤奮自力更生（第1段）；老爺爺為達成老伴心願冒雪下山並關懷地藏（第2、6段）；老婆婆不但不責怪還讚美老爺爺做了好事（第7段），處處展現知足樂天、互相關愛與善良的品格。`
+      },
+      {
+        id: 16,
+        level: `evaluate`,
+        levelName: `比較評估`,
+        question: `Q16. 評估課本選用「地藏菩薩報恩」這則日本民間故事作為教材，對學生最重要的教育意義是什麼？`,
+        options: [
+          `引導學生覺察「多為他人著想、體貼關愛旁人」的價值，即便沒有立即回報也能從善行中獲得喜樂`,
+          `讓學生認識日本傳統石像的雕刻藝術與雪地建築技巧`,
+          `教導學生學習在寒冬裡沿街叫賣斗笠與以物易物的商業技巧`,
+          `告訴學生除夕夜吃年糕是全世界唯一能帶來好運的習俗`
+        ],
+        correct: 0, // A
+        explanation: `【綜合教材分析與第 6～9 段】選用本故事旨在培養學生體貼關愛旁人、與人為善的信念：就算當下沒有立即的利益回饋，行善也能讓人心裡感到喜樂與滿足，並體會「善有善報」的溫暖力量。`
+      }
+    ];
+
+    const STAIR_STEPS = [
+      {
+        title: `第 1 階｜起因（第 1～3 段）：心願與冒雪啟程`,
+        summary: `住在日本深山的貧苦老夫妻勤奮耕作並做斗笠賣。新年將至，老婆婆想嘗年糕的味道，老爺爺為了實現她的願望，心想「只有賣了斗笠，才有錢買年糕」，便冒著白茫茫的風雪下山。`,
+        counterfactual: `💡 寫作鋪陳：交代老夫妻的貧困與互相疼愛，讓後面的「想吃年糕卻沒錢」合情合理。`,
+        svg: `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+          <polygon points="32,10 6,42 58,42" fill="var(--lego-yellow)" stroke="var(--lego-yellow-lip)" stroke-width="3" stroke-linejoin="round"/>
+          <line x1="18" y1="28" x2="46" y2="28" stroke="var(--lego-yellow-lip)" stroke-width="2.5"/>
+          <circle cx="16" cy="52" r="3" fill="var(--lego-blue)"/>
+          <circle cx="32" cy="54" r="3" fill="var(--lego-blue)"/>
+          <circle cx="48" cy="51" r="3" fill="var(--lego-blue)"/>
+        </svg>`
+      },
+      {
+        title: `第 2 階｜經過（第 4～5 段）：祈求好運卻叫賣受挫`,
+        summary: `老爺爺半路向六座大小不一的地藏菩薩祈求好運，到村裡大聲叫賣「便宜又耐用的斗笠」卻無人聞問。聞到年糕湯香氣、耳邊響起老婆婆的心願，想用斗笠換年糕也失敗，直到傍晚一頂都沒賣出。`,
+        counterfactual: `💡 情節推進：把失望感推到最低點，凸顯「過年前家家忙著團聚」的現實困境，為下一個轉折蓄力。`,
+        svg: `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="10" y="20" width="44" height="28" rx="6" fill="var(--lego-blue)" stroke="var(--lego-blue-lip)" stroke-width="3"/>
+          <circle cx="22" cy="16" r="4" fill="var(--lego-blue)"/>
+          <circle cx="42" cy="16" r="4" fill="var(--lego-blue)"/>
+          <path d="M24 38 Q32 30 40 38" fill="none" stroke="var(--surface-container-low)" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        title: `第 3 階｜關鍵轉折（第 6 段）：故事大轉彎！雪夜贈笠`,
+        summary: `回家路上雪塊掉落，老爺爺驚覺六座地藏頭上積滿白雪，不忍祂們凍壞，便把五頂斗笠戴在五座地藏頭上，還解下自己的頭巾為最後一座小地藏菩薩戴上。`,
+        counterfactual: `⚠️ 如果沒有這一步：老夫妻只會失望回家，繼續貧苦過年，老婆婆也吃不到心心念念的年糕！這就是改變結局的「故事大轉彎」。`,
+        svg: `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="20" y="28" width="24" height="26" rx="8" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="3"/>
+          <circle cx="32" cy="24" r="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+          <polygon points="32,6 14,20 50,20" fill="var(--lego-red)" stroke="var(--lego-red-lip)" stroke-width="3" stroke-linejoin="round"/>
+        </svg>`
+      },
+      {
+        title: `第 4 階｜結果（第 7～9 段）：善心獲得溫暖報恩`,
+        summary: `老婆婆不但沒怪老爺爺，反而認為他做了好事。除夕半夜，六座戴著斗笠的地藏唱著歌來道謝「頭頂一暖，全身暖和」，並在門外留下白米、青菜、魚和年糕！`,
+        counterfactual: `💡 主旨升華：善的回力鏢回到善良的老夫妻身邊，達成「心存善念，善有善報」的圓滿結局。`,
+        svg: `<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="12" y="24" width="40" height="28" rx="6" fill="var(--lego-green-deep)" stroke="var(--lego-green-lip)" stroke-width="3"/>
+          <rect x="10" y="18" width="44" height="10" rx="4" fill="var(--lego-yellow)" stroke="var(--lego-yellow-lip)" stroke-width="3"/>
+          <line x1="32" y1="18" x2="32" y2="52" stroke="var(--lego-red)" stroke-width="4"/>
+        </svg>`
+      }
+    ];
+
+    const IDIOMS_DATA = [
+      {
+        idiom: `一貧如洗`,
+        charNote: `生字「貧」（貝部）`,
+        meaning: `形容非常貧窮，一無所有。`,
+        example: `例句：王叔叔以前一貧如洗，如今他靠著踏實努力的態度，創造屬於自己的商業王國。`
+      },
+      {
+        idiom: `神機妙算`,
+        charNote: `生字「算」（竹部）`,
+        meaning: `形容計策高明、預料準確。`,
+        example: `例句：多虧軍師的神機妙算，敵人果真掉入我軍事先安排的陷阱。`
+      },
+      {
+        idiom: `夜以繼日`,
+        charNote: `生字「繼」（糸部）`,
+        meaning: `夜晚接著白天，一直不歇息。形容工作勤奮。`,
+        example: `例句：為了這次的項目，大家夜以繼日的工作，希望能呈現最好的一面。`
+      },
+      {
+        idiom: `流離失所`,
+        charNote: `生字「離」（隹部）`,
+        meaning: `形容轉徙離散，沒有安身的處所。`,
+        example: `例句：殘酷的戰爭，讓許多人民流離失所，無家可歸。`
+      },
+      {
+        idiom: `漸入佳境`,
+        charNote: `生字「漸」（水部）`,
+        meaning: `比喻境況逐漸進展至美好的境界。`,
+        example: `例句：隨著每天不斷的練習，弟弟已漸入佳境，相信這次的比賽一定能獲得佳績。`
+      }
+    ];
+
+    // === App State ===
+    let appState = {
+      activeTab: `structure`,
+      openedParagraphs: [],
+      matchingAnswers: {},
+      matchingChecked: false,
+      quizAnswers: {},
+      quizFilter: `all`,
+      quizScoreCalculated: false,
+      activeStair: 0,
+      activeIdiom: 0
+    };
+
+    // === Persistence Helpers ===
+    async function persistState() {
+      const pill = document.getElementById(`save-status-pill`);
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+          if (pill) pill.textContent = `💾 進度已自動儲存`;
+        }
+      } catch (err) {
+        if (pill) pill.textContent = `🧱 離線樂高學習模式`;
+      }
+      updateOverallProgress();
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (err) {
+        // Fallback cleanly to default state
+      }
+    }
+
+    // === Overall Progress ===
+    function updateOverallProgress() {
+      const paraCount = appState.openedParagraphs.length;
+      let matchCorrectCount = 0;
+      MATCHING_ITEMS.forEach((item) => {
+        if (appState.matchingAnswers[item.id] === item.answer) {
+          matchCorrectCount += 1;
+        }
+      });
+      const quizCount = Object.keys(appState.quizAnswers).length;
+
+      const elPara = document.getElementById(`stat-para-count`);
+      const elMatch = document.getElementById(`stat-match-count`);
+      const elQuiz = document.getElementById(`stat-quiz-count`);
+      if (elPara) elPara.textContent = `${paraCount}/9`;
+      if (elMatch) elMatch.textContent = `${matchCorrectCount}/4`;
+      if (elQuiz) elQuiz.textContent = `${quizCount}/16`;
+
+      const totalTasks = 9 + 4 + 16;
+      const doneTasks = paraCount + matchCorrectCount + quizCount;
+      const pct = Math.round((doneTasks / totalTasks) * 100);
+
+      const bar = document.getElementById(`overall-progress-bar`);
+      const fill = document.getElementById(`overall-progress-fill`);
+      const txt = document.getElementById(`overall-progress-text`);
+      if (bar) bar.setAttribute(`aria-valuenow`, String(pct));
+      if (fill) fill.style.width = `${pct}%`;
+      if (txt) {
+        if (pct === 100) {
+          txt.textContent = `完成度 100% — 太棒了！你已拼完所有樂高學習積木！`;
+        } else if (pct > 0) {
+          txt.textContent = `完成度 ${pct}% — 繼續努力，收集更多樂高學習積木！`;
+        } else {
+          txt.textContent = `完成度 0% — 點擊下方分頁開始拼砌學習積木！`;
+        }
+      }
+    }
+
+    // === Tab Switching ===
+    function switchTab(tabKey) {
+      appState.activeTab = tabKey;
+      const tabs = [`structure`, `quiz`, `mindmap`];
+      tabs.forEach((key) => {
+        const btn = document.getElementById(`tab-btn-${key}`);
+        const panel = document.getElementById(`panel-${key}`);
+        const isCurrent = key === tabKey;
+        if (btn) {
+          btn.classList.toggle(`is-active`, isCurrent);
+          btn.setAttribute(`aria-selected`, isCurrent ? `true` : `false`);
+        }
+        if (panel) {
+          panel.classList.toggle(`is-active`, isCurrent);
+        }
+      });
+      persistState();
+    }
+
+    // === Module 1: Natural Paragraphs ===
+    function renderParagraphCards() {
+      const container = document.getElementById(`paragraph-cards-container`);
+      if (!container) return;
+
+      const stageBadgeMap = {
+        cause: `badge-cause`,
+        process: `badge-process`,
+        turning: `badge-turning`,
+        result: `badge-result`
+      };
+      const studClassMap = {
+        cause: `stud`,
+        process: `stud stud-blue`,
+        turning: `stud stud-red`,
+        result: `stud stud-green`
+      };
+
+      container.innerHTML = PARAGRAPHS_DATA.map((p) => {
+        const isOpen = appState.openedParagraphs.indexOf(p.num) !== -1;
+        const badgeCls = stageBadgeMap[p.stage] || `badge-cause`;
+        const studCls = studClassMap[p.stage] || `stud`;
+        return `
+          <button type="button" class="para-brick ${isOpen ? `is-open` : ``}" data-stage="${p.stage}" aria-expanded="${isOpen ? `true` : `false`}" onclick="toggleParagraphCard(${p.num})">
+            <div class="stud-row" aria-hidden="true">
+              <span class="${studCls}"></span><span class="${studCls}"></span><span class="${studCls}"></span><span class="${studCls}"></span>
+            </div>
+            <div class="para-header">
+              <span class="para-num-badge ${badgeCls}">${p.stageLabel}</span>
+              <span class="para-toggle-hint">${isOpen ? `▲ 收合答案` : `▼ 點擊對答案`}</span>
+            </div>
+            <p class="para-clue">${p.clue}</p>
+            <div class="para-answer-drawer">
+              <p class="para-summary"><strong>段落大意：</strong>${p.summary}</p>
+              <p class="para-excerpt">${p.excerpt}</p>
+            </div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function toggleParagraphCard(num) {
+      const idx = appState.openedParagraphs.indexOf(num);
+      if (idx === -1) {
+        appState.openedParagraphs.push(num);
+      } else {
+        appState.openedParagraphs.splice(idx, 1);
+      }
+      renderParagraphCards();
+      persistState();
+    }
+
+    function toggleAllParagraphs(openAll) {
+      if (openAll) {
+        appState.openedParagraphs = PARAGRAPHS_DATA.map((p) => p.num);
+      } else {
+        appState.openedParagraphs = [];
+      }
+      renderParagraphCards();
+      persistState();
+    }
+
+    // === Module 1: Matching Exercise ===
+    function renderMatchingItems() {
+      const container = document.getElementById(`matching-items-container`);
+      if (!container) return;
+
+      container.innerHTML = MATCHING_ITEMS.map((item, idx) => {
+        const selectedVal = appState.matchingAnswers[item.id] || ``;
+        const showFeedback = selectedVal !== `` || appState.matchingChecked;
+        const isCorrect = selectedVal === item.answer;
+        let feedbackClass = ``;
+        let feedbackText = ``;
+
+        if (showFeedback) {
+          if (selectedVal === ``) {
+            feedbackClass = `is-visible is-wrong`;
+            feedbackText = `⚠️ 這一題還沒有選擇答案喔！請從下拉選單挑一個意義段定位。`;
+          } else if (isCorrect) {
+            feedbackClass = `is-visible is-correct`;
+            feedbackText = `✅ 答對了！${item.explain}`;
+          } else {
+            feedbackClass = `is-visible is-wrong`;
+            feedbackText = `❌ 再想一想喔！提示：看看「${item.range}」在故事裡扮演什麼角色？`;
+          }
+        }
+
+        const optionsHtml = MATCHING_OPTIONS.map((opt) => {
+          const sel = opt.value === selectedVal ? `selected` : ``;
+          return `<option value="${opt.value}" ${sel}>${opt.label}</option>`;
+        }).join(``);
+
+        return `
+          <div class="matching-item">
+            <div>
+              <span class="matching-range-tag">${item.range}</span>
+              <p class="matching-prompt">${idx + 1}. ${item.prompt}</p>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="select-${item.id}">選擇意義段定位</label>
+              <select id="select-${item.id}" class="lego-select" onchange="handleMatchChange('${item.id}', this.value)">
+                ${optionsHtml}
+              </select>
+            </div>
+            <div class="matching-feedback ${feedbackClass}" aria-live="polite">${feedbackText}</div>
+          </div>
+        `;
+      }).join(``);
+
+      updateMatchingSummaryBanner();
+    }
+
+    function handleMatchChange(itemId, value) {
+      appState.matchingAnswers[itemId] = value;
+      renderMatchingItems();
+      persistState();
+    }
+
+    function checkAllMatching() {
+      appState.matchingChecked = true;
+      renderMatchingItems();
+      persistState();
+    }
+
+    function updateMatchingSummaryBanner() {
+      const banner = document.getElementById(`matching-summary-banner`);
+      if (!banner) return;
+      const answeredCount = MATCHING_ITEMS.filter((i) => appState.matchingAnswers[i.id]).length;
+      if (!appState.matchingChecked && answeredCount < MATCHING_ITEMS.length) {
+        banner.classList.remove(`is-visible`);
+        return;
+      }
+      const correctCount = MATCHING_ITEMS.filter((i) => appState.matchingAnswers[i.id] === i.answer).length;
+      banner.classList.add(`is-visible`);
+      if (correctCount === MATCHING_ITEMS.length) {
+        banner.textContent = `🎉 太厲害了！4 題意義段結構配對全部答對（4/4），你已經完全掌握故事的起因、經過、轉折與結果！`;
+      } else {
+        banner.textContent = `📊 目前配對答對 ${correctCount} / ${MATCHING_ITEMS.length} 題，看看上方的紅色提示再調整看看！`;
+      }
+    }
+
+    function resetMatching() {
+      appState.matchingAnswers = {};
+      appState.matchingChecked = false;
+      renderMatchingItems();
+      persistState();
+    }
+
+    // === Module 2: PIRLS 16-Question Quiz ===
+    function renderQuizCards() {
+      const container = document.getElementById(`quiz-cards-container`);
+      if (!container) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      const levelBadgeMap = {
+        extract: `level-extract`,
+        infer: `level-infer`,
+        interpret: `level-interpret`,
+        evaluate: `level-evaluate`
+      };
+
+      container.innerHTML = PIRLS_QUESTIONS.map((q) => {
+        const userChoice = appState.quizAnswers[q.id];
+        const hasAnswered = typeof userChoice === `number`;
+        const isCorrect = userChoice === q.correct;
+        const isHidden = appState.quizFilter !== `all` && appState.quizFilter !== q.level;
+        const badgeCls = levelBadgeMap[q.level] || `level-extract`;
+
+        const optionsHtml = q.options.map((optText, idx) => {
+          let stateCls = ``;
+          if (hasAnswered) {
+            if (idx === q.correct) {
+              stateCls = `is-correct`;
+            } else if (idx === userChoice) {
+              stateCls = `is-wrong`;
+            }
+          }
+          return `
+            <button type="button" class="quiz-opt-btn ${stateCls}" ${hasAnswered ? `disabled` : ``} onclick="answerQuiz(${q.id}, ${idx})">
+              <span class="opt-letter">${letters[idx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const expClass = hasAnswered ? (isCorrect ? `is-visible is-correct` : `is-visible is-wrong`) : ``;
+        const expHeading = isCorrect ? `✅ 答對了！` : `❌ 答錯囉！正確答案是（${letters[q.correct]}）`;
+
+        return `
+          <article class="quiz-card ${isHidden ? `is-hidden` : ``}" data-level="${q.level}">
+            <div class="stud-row" aria-hidden="true">
+              <span class="stud stud-cream"></span><span class="stud stud-cream"></span><span class="stud stud-cream"></span><span class="stud stud-cream"></span>
+            </div>
+            <div class="quiz-card-top">
+              <span class="pirls-badge ${badgeCls}">${q.levelName}</span>
+              <span class="para-toggle-hint">第 ${q.id} / 16 題</span>
+            </div>
+            <h3 class="quiz-q-title">${q.question}</h3>
+            <div class="quiz-options">
+              ${optionsHtml}
+            </div>
+            <div class="quiz-explanation ${expClass}" aria-live="polite">
+              <strong>${expHeading}</strong> ${q.explanation}
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      updateQuizProgressPill();
+      if (appState.quizScoreCalculated) {
+        renderScorePanel();
+      }
+    }
+
+    function updateQuizProgressPill() {
+      const pill = document.getElementById(`quiz-progress-pill`);
+      if (!pill) return;
+      const count = Object.keys(appState.quizAnswers).length;
+      pill.textContent = `已作答 ${count} / 16 題`;
+    }
+
+    function filterQuizLevel(level) {
+      appState.quizFilter = level;
+      const chips = document.querySelectorAll(`.filter-chip`);
+      chips.forEach((chip) => {
+        chip.classList.toggle(`is-active`, chip.dataset.level === level);
+      });
+      renderQuizCards();
+      persistState();
+    }
+
+    function answerQuiz(qId, optIdx) {
+      if (typeof appState.quizAnswers[qId] === `number`) return;
+      appState.quizAnswers[qId] = optIdx;
+      const statusMsg = document.getElementById(`quiz-status-msg`);
+      if (statusMsg) statusMsg.textContent = ``;
+      renderQuizCards();
+      persistState();
+    }
+
+    function calculateTotalScore() {
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      const statusMsg = document.getElementById(`quiz-status-msg`);
+      if (answeredCount < PIRLS_QUESTIONS.length) {
+        const remaining = PIRLS_QUESTIONS.length - answeredCount;
+        if (statusMsg) {
+          statusMsg.textContent = `還有 ${remaining} 題尚未作答，請完成全部 16 題後再計算總分！`;
+        }
+        if (appState.quizFilter !== `all`) {
+          filterQuizLevel(`all`);
+        }
+        return;
+      }
+      if (statusMsg) statusMsg.textContent = ``;
+      appState.quizScoreCalculated = true;
+      renderScorePanel();
+      persistState();
+    }
+
+    function renderScorePanel() {
+      const panel = document.getElementById(`score-result-panel`);
+      const totalEl = document.getElementById(`score-total-num`);
+      const medalTitleEl = document.getElementById(`score-medal-title`);
+      const medalDescEl = document.getElementById(`score-medal-desc`);
+      const gridEl = document.getElementById(`score-breakdown-grid`);
+      if (!panel || !totalEl || !medalTitleEl || !medalDescEl || !gridEl) return;
+
+      let totalCorrect = 0;
+      const levels = [
+        { key: `extract`, name: `🔍 提取訊息`, correct: 0, total: 4 },
+        { key: `infer`, name: `💡 推論訊息`, correct: 0, total: 4 },
+        { key: `interpret`, name: `🔗 詮釋整合`, correct: 0, total: 4 },
+        { key: `evaluate`, name: `⚖️ 比較評估`, correct: 0, total: 4 }
+      ];
+
+      PIRLS_QUESTIONS.forEach((q) => {
+        if (appState.quizAnswers[q.id] === q.correct) {
+          totalCorrect += 1;
+          const lv = levels.find((item) => item.key === q.level);
+          if (lv) lv.correct += 1;
+        }
+      });
+
+      const score = Math.round((totalCorrect / PIRLS_QUESTIONS.length) * 100);
+      totalEl.textContent = `${score} 分`;
+
+      if (score >= 90) {
+        medalTitleEl.textContent = `👑 金色地藏守護神・樂高閱讀大師`;
+        medalDescEl.textContent = `答對 ${totalCorrect} / 16 題！你對《戴斗笠的地藏》故事細節、深層推論與核心主旨完全精通！`;
+      } else if (score >= 75) {
+        medalTitleEl.textContent = `🧱 藍色積木建築師・故事結構達人`;
+        medalDescEl.textContent = `答對 ${totalCorrect} / 16 題！表現非常優秀，回顧答錯題目的自然段解析就能拿滿分囉！`;
+      } else if (score >= 60) {
+        medalTitleEl.textContent = `🌟 綠色草地探險家・暖心小讀者`;
+        medalDescEl.textContent = `答對 ${totalCorrect} / 16 題！已掌握基本情節，建議再到模組一複習自然段翻卡，實力會更上一層樓！`;
+      } else {
+        medalTitleEl.textContent = `🌱 黃色積木見習生・再讀一次更厲害`;
+        medalDescEl.textContent = `答對 ${totalCorrect} / 16 題！別氣餒，先到「模組一」翻開 9 個自然段積木重讀故事，再回來挑戰吧！`;
+      }
+
+      gridEl.innerHTML = levels.map((lv) => {
+        const pct = Math.round((lv.correct / lv.total) * 100);
+        return `
+          <div class="breakdown-tile">
+            <strong>${lv.name}：${lv.correct} / ${lv.total} 題</strong>
+            <div class="lollipop-track">
+              <div class="lollipop-fill" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      panel.classList.add(`is-visible`);
+    }
+
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `⚠️ 再點一次確認重新測驗`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `🔄 重新測驗`;
+      appState.quizAnswers = {};
+      appState.quizScoreCalculated = false;
+
+      const panel = document.getElementById(`score-result-panel`);
+      const statusMsg = document.getElementById(`quiz-status-msg`);
+      if (panel) panel.classList.remove(`is-visible`);
+      if (statusMsg) statusMsg.textContent = ``;
+
+      renderQuizCards();
+      persistState();
+    }
+
+    // === Module 3: Staircase & Idioms ===
+    function selectStairStep(idx) {
+      appState.activeStair = idx;
+      const btns = document.querySelectorAll(`.stair-step-btn`);
+      btns.forEach((b, i) => {
+        b.classList.toggle(`is-selected`, i === idx);
+      });
+      renderStairDetail();
+      persistState();
+    }
+
+    function renderStairDetail() {
+      const box = document.getElementById(`stair-detail-card`);
+      if (!box) return;
+      const data = STAIR_STEPS[appState.activeStair] || STAIR_STEPS[0];
+      box.innerHTML = `
+        <div class="stair-illustration">${data.svg}</div>
+        <div>
+          <h3 class="stair-heading" style="margin-bottom: var(--space-xs);">${data.title}</h3>
+          <p style="margin: 0 0 var(--space-sm); font-weight: 600;">${data.summary}</p>
+          <p style="margin: 0; font-weight: 800; color: var(--lego-blue);">${data.counterfactual}</p>
+        </div>
+      `;
+    }
+
+    function renderIdiomWidgets() {
+      const chipsEl = document.getElementById(`idiom-chips-container`);
+      const detailEl = document.getElementById(`idiom-detail-box`);
+      if (!chipsEl || !detailEl) return;
+
+      chipsEl.innerHTML = IDIOMS_DATA.map((item, idx) => {
+        const isActive = idx === appState.activeIdiom;
+        return `<button type="button" class="idiom-chip ${isActive ? `is-active` : ``}" onclick="selectIdiom(${idx})">${item.idiom}</button>`;
+      }).join(``);
+
+      const current = IDIOMS_DATA[appState.activeIdiom] || IDIOMS_DATA[0];
+      detailEl.innerHTML = `
+        <strong style="display: block; font-size: var(--subhead-size); margin-bottom: var(--space-xs);">${current.idiom}（${current.charNote}）</strong>
+        <p style="margin: 0 0 var(--space-xs); font-weight: 700;">釋義：${current.meaning}</p>
+        <p style="margin: 0; color: var(--on-surface-variant); font-weight: 600;">${current.example}</p>
+      `;
+    }
+
+    function selectIdiom(idx) {
+      appState.activeIdiom = idx;
+      renderIdiomWidgets();
+      persistState();
+    }
+
+    // === App Initialization ===
+    async function initApp() {
+      await loadPersistedState();
+      renderParagraphCards();
+      renderMatchingItems();
+      renderQuizCards();
+      selectStairStep(appState.activeStair || 0);
+      renderIdiomWidgets();
+      switchTab(appState.activeTab || `structure`);
+      updateOverallProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

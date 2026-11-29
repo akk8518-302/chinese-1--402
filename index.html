@@ -1,250 +1,300 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-TW">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>國小402班國語科 AI 智慧互動學習網站</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>402國語互動學習網</title>
+    <!-- 引入圓潤可愛的繁體中文字體 -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- 引入輕量級灑花特效套件 canvas-confetti -->
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        :root {
+            --bg-color: #F7F5F0;   /* 莫蘭迪燕麥奶底色 */
+            --dot-color: #E2DDD5;  /* 莫蘭迪暖灰點點 */
+        }
+
+        body {
+            font-family: "Zen Maru Gothic", "Microsoft JhengHei", "微軟正黑體", sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(var(--dot-color) 2px, transparent 2px);
+            background-size: 28px 28px;
+            color: #4A4A4A;
+            margin: 0;
+            padding: 40px 20px 60px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* 標題區塊：莫蘭迪溫柔貼紙質感 */
+        .header-box {
+            background: #FFFFFF;
+            border: 4px dashed #C89B8B; /* 莫蘭迪陶土粉 */
+            border-radius: 30px;
+            padding: 28px 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 0 #E5D4CE;
+            position: relative;
+        }
+
+        h1 {
+            color: #6B7B8C; /* 莫蘭迪霧霾藍灰 */
+            font-size: 2.3em;
+            margin: 0 0 14px 0;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .title-icon {
+            font-size: 1.3em;
+            filter: drop-shadow(0 3px 2px rgba(0,0,0,0.1));
+        }
+
+        p.subtitle {
+            font-size: 1.15em;
+            font-weight: 700;
+            margin: 0;
+            background: #EAEFE9; /* 莫蘭迪極淺鼠尾草綠 */
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 22px;
+            border-radius: 50px;
+            color: #5F7A6A; /* 莫蘭迪深鼠尾草綠 */
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 24px;
+        }
+
+        /* 基礎卡片樣式：立體按鈕風格 */
+        .lesson-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-width: 3px;
+            border-style: solid;
+            border-radius: 24px;
+            padding: 26px 18px;
+            text-decoration: none;
+            font-size: 1.3em;
+            font-weight: 900;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* 懸停時的彈跳效果 */
+        .lesson-card:hover {
+            transform: translateY(-8px) scale(1.03);
+        }
+
+        .lesson-card:active {
+            transform: translateY(2px);
+        }
+
+        /* 放大版課程專屬 Emoji 圖示 */
+        .lesson-emoji {
+            font-size: 3em;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: drop-shadow(0 4px 4px rgba(0,0,0,0.08));
+        }
+
+        .lesson-card:hover .lesson-emoji {
+            transform: scale(1.18) rotate(-6deg);
+        }
+
+        .lesson-num {
+            font-size: 0.7em;
+            color: #FFFFFF;
+            padding: 4px 16px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 0 rgba(0,0,0,0.08);
+        }
+
+        /* =========================================
+           6種「莫蘭迪高級質感色系」循環套用
+           ========================================= */
+
+        /* 色系 1：莫蘭迪煙燻粉 (Dusty Rose) */
+        .lesson-card:nth-child(6n+1) {
+            border-color: #D4A3A8;
+            color: #7A4B51;
+            background-color: #F7EFEF;
+            box-shadow: 0 6px 0 #D4A3A8;
+        }
+        .lesson-card:nth-child(6n+1) .lesson-num { background: #B87D84; }
+        .lesson-card:nth-child(6n+1):hover { background-color: #F1E2E3; }
+
+        /* 色系 2：莫蘭迪霧霾藍 (Haze Blue) */
+        .lesson-card:nth-child(6n+2) {
+            border-color: #9BB2C4;
+            color: #465E70;
+            background-color: #EEF3F6;
+            box-shadow: 0 6px 0 #9BB2C4;
+        }
+        .lesson-card:nth-child(6n+2) .lesson-num { background: #7692A8; }
+        .lesson-card:nth-child(6n+2):hover { background-color: #E0E9EF; }
+
+        /* 色系 3：莫蘭迪鼠尾草綠 (Sage Green) */
+        .lesson-card:nth-child(6n+3) {
+            border-color: #A3B8A8;
+            color: #496150;
+            background-color: #EFF4F0;
+            box-shadow: 0 6px 0 #A3B8A8;
+        }
+        .lesson-card:nth-child(6n+3) .lesson-num { background: #7D9984; }
+        .lesson-card:nth-child(6n+3):hover { background-color: #E2ECE4; }
+
+        /* 色系 4：莫蘭迪暖杏薑黃 (Muted Mustard) */
+        .lesson-card:nth-child(6n+4) {
+            border-color: #D6BC8B;
+            color: #786035;
+            background-color: #F8F3EA;
+            box-shadow: 0 6px 0 #D6BC8B;
+        }
+        .lesson-card:nth-child(6n+4) .lesson-num { background: #BA9B65; }
+        .lesson-card:nth-child(6n+4):hover { background-color: #F1E8D7; }
+
+        /* 色系 5：莫蘭迪香芋灰紫 (Muted Lavender) */
+        .lesson-card:nth-child(6n+5) {
+            border-color: #B6A8C4;
+            color: #5A4B69;
+            background-color: #F3F0F6;
+            box-shadow: 0 6px 0 #B6A8C4;
+        }
+        .lesson-card:nth-child(6n+5) .lesson-num { background: #9381A6; }
+        .lesson-card:nth-child(6n+5):hover { background-color: #E7E1EE; }
+
+        /* 色系 6：莫蘭迪焦糖奶茶 (Terracotta Milk Tea) */
+        .lesson-card:nth-child(6n+6) {
+            border-color: #CCA593;
+            color: #734E3E;
+            background-color: #F7F0EC;
+            box-shadow: 0 6px 0 #CCA593;
+        }
+        .lesson-card:nth-child(6n+6) .lesson-num { background: #B0826D; }
+        .lesson-card:nth-child(6n+6):hover { background-color: #EFE2DC; }
+
+        /* 卡片右上角可愛小星星裝飾 */
+        .lesson-card::after {
+            content: "✨";
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            font-size: 0.9em;
+            opacity: 0.55;
+            transition: transform 0.3s ease;
+        }
+
+        .lesson-card:hover::after {
+            transform: rotate(25deg) scale(1.3);
+            opacity: 1;
+        }
+
+        /* 手機版微調 */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.75em; }
+            p.subtitle { font-size: 0.98em; }
+            .grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+            .lesson-card { padding: 20px 12px; font-size: 1.15em; }
+            .lesson-emoji { font-size: 2.5em; }
+        }
+    </style>
 </head>
 <body>
-  <!-- 動態莫蘭迪積木背景裝飾 -->
-  <div class="bg-decorations" aria-hidden="true">
-    <div class="floating-brick brick-1"></div>
-    <div class="floating-brick brick-2"></div>
-    <div class="floating-brick brick-3"></div>
-    <div class="floating-brick brick-4"></div>
-  </div>
-
-  <!-- 慶祝特效畫布 -->
-  <div id="celebration-layer" class="celebration-layer" aria-hidden="true"></div>
-
-  <!-- 頂部導覽列 -->
-  <header class="top-nav">
-    <div class="nav-inner">
-      <button id="btn-home" class="brand-btn" type="button" aria-label="回到首頁">
-        <span class="lego-stud-badge">402</span>
-        <span class="brand-text">
-          <strong id="nav-site-title">國小402班國語科 AI 智慧互動學習網站</strong>
-          <small id="nav-semester">114學年度 下學期</small>
-        </span>
-      </button>
-
-      <div class="nav-actions">
-        <div class="star-pill" title="累積學習星星">
-          <span class="star-icon">⭐</span>
-          <span id="nav-total-stars">0</span>
+    <div class="container">
+        <div class="header-box">
+            <h1>
+                <span class="title-icon">🎨</span>
+                402國語科課文互動學習網
+                <span class="title-icon">📚</span>
+            </h1>
+            <p class="subtitle">
+                <span style="font-size: 1.3em;">🚀</span>
+                請點選下方課次，開始進行段落結構釐清與四層次閱讀測驗！
+            </p>
         </div>
 
-        <button id="btn-wrong-review" class="btn-lego btn-yellow btn-sm" type="button">
-          📝 錯題複習 <span id="nav-wrong-count" class="count-chip">0</span>
-        </button>
-
-        <button id="btn-toggle-motion" class="btn-lego btn-soft btn-sm" type="button" aria-pressed="false">
-          ✨ 動畫：開
-        </button>
-
-        <button id="btn-clear-data" class="btn-lego btn-danger-outline btn-sm" type="button">
-          🗑️ 清除資料
-        </button>
-      </div>
+        <div class="grid">
+            <a href="lesson1.html" class="lesson-card">
+                <span class="lesson-emoji">📖</span>
+                <span class="lesson-num">第一課</span>
+                請修改為第一課課名
+            </a>
+            <a href="lesson2.html" class="lesson-card">
+                <span class="lesson-emoji">✏️</span>
+                <span class="lesson-num">第二課</span>
+                請修改為第二課課名
+            </a>
+            <a href="lesson3.html" class="lesson-card">
+                <span class="lesson-emoji">🌱</span>
+                <span class="lesson-num">第三課</span>
+                請修改為第三課課名
+            </a>
+            <a href="lesson4.html" class="lesson-card">
+                <span class="lesson-emoji">🌈</span>
+                <span class="lesson-num">第四課</span>
+                請修改為第四課課名
+            </a>
+            <a href="lesson5.html" class="lesson-card">
+                <span class="lesson-emoji">🎈</span>
+                <span class="lesson-num">第五課</span>
+                請修改為第五課課名
+            </a>
+            <a href="lesson6.html" class="lesson-card">
+                <span class="lesson-emoji">🧭</span>
+                <span class="lesson-num">第六課</span>
+                請修改為第六課課名
+            </a>
+            <a href="lesson7.html" class="lesson-card">
+                <span class="lesson-emoji">🧩</span>
+                <span class="lesson-num">第七課</span>
+                請修改為第七課課名
+            </a>
+            <a href="lesson8.html" class="lesson-card">
+                <span class="lesson-emoji">🦉</span>
+                <span class="lesson-num">第八課</span>
+                請修改為第八課課名
+            </a>
+            <a href="lesson9.html" class="lesson-card">
+                <span class="lesson-emoji">🌟</span>
+                <span class="lesson-num">第九課</span>
+               阿白觀察記
+            </a>
+            <a href="lesson10.html" class="lesson-card">
+                <span class="lesson-emoji">🐭</span>
+                <span class="lesson-num">第十課</span>
+                老鼠嫁女兒
+            </a>
+            <a href="lesson11.html" class="lesson-card">
+                <span class="lesson-emoji">🥣</span>
+                <span class="lesson-num">第十一課</span>
+                豆粥婆婆
+            </a>
+            <a href="lesson12.html" class="lesson-card">
+                <span class="lesson-emoji">👒</span>
+                <span class="lesson-num">第十二課</span>
+                戴斗笠的地藏
+            </a>
+        </div>
     </div>
-  </header>
 
-  <!-- 主要內容區 -->
-  <main id="app-main" class="app-main">
-    <!-- 首頁視圖 -->
-    <section id="home-view" class="view-section active">
-      <!-- 歡迎橫幅與學習引導角色 -->
-      <div class="hero-card lego-card">
-        <div class="lego-studs-top" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span>
-        </div>
-        <div class="hero-content">
-          <div class="hero-text">
-            <span class="semester-tag" id="hero-semester-tag">114學年度 下學期 · 402班專屬</span>
-            <h1 id="hero-title">國語積木智慧學習樂園</h1>
-            <p id="hero-welcome">歡迎來到 402 班國語積木樂園！跟著樂樂、文文和奇奇一起讀課文、玩闖關、收集星星和徽章吧！</p>
-            <div class="mascot-speech" id="mascot-speech-box">
-              <strong id="mascot-speaker">積木小博士 樂樂：</strong>
-              <span id="mascot-quote">點選下方的課程積木，就能開始六大學習單元喔！</span>
-            </div>
-          </div>
-
-          <div class="mascots-row" aria-label="學習引導角色">
-            <button class="mascot-btn" type="button" data-mascot="lele" title="點點樂樂">
-              <img src="assets/images/mascot-lele.svg" alt="積木小博士 樂樂" />
-              <span>樂樂</span>
-            </button>
-            <button class="mascot-btn" type="button" data-mascot="wenwen" title="點點文文">
-              <img src="assets/images/mascot-wenwen.svg" alt="閱讀小精靈 文文" />
-              <span>文文</span>
-            </button>
-            <button class="mascot-btn" type="button" data-mascot="qiqi" title="點點奇奇">
-              <img src="assets/images/mascot-qiqi.svg" alt="闖關小勇士 奇奇" />
-              <span>奇奇</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 學期學習進度儀表板 -->
-      <div class="dashboard-grid">
-        <div class="stat-card lego-card">
-          <div class="stat-icon">🌟</div>
-          <div class="stat-info">
-            <span class="stat-label">學習星星總數</span>
-            <strong class="stat-value" id="dash-stars">0</strong>
-          </div>
-        </div>
-
-        <div class="stat-card lego-card">
-          <div class="stat-icon">🏅</div>
-          <div class="stat-info">
-            <span class="stat-label">已獲得徽章</span>
-            <strong class="stat-value" id="dash-badges-count">0 個</strong>
-          </div>
-        </div>
-
-        <div class="stat-card lego-card">
-          <div class="stat-icon">📊</div>
-          <div class="stat-info">
-            <span class="stat-label">學期總學習進度</span>
-            <strong class="stat-value" id="dash-progress-text">0%</strong>
-            <div class="progress-track">
-              <div class="progress-fill" id="dash-progress-bar" style="width: 0%"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="stat-card lego-card recent-card" id="recent-lesson-card">
-          <div class="stat-icon">🚀</div>
-          <div class="stat-info">
-            <span class="stat-label">最近學習課程</span>
-            <strong class="stat-value recent-title" id="dash-recent-title">尚未開始</strong>
-            <button id="btn-resume-recent" class="btn-lego btn-blue btn-xs hidden" type="button">繼續學習</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 已獲得徽章展示區 -->
-      <div class="badges-panel lego-card">
-        <div class="section-header">
-          <h2>🏆 我的學習徽章牆</h2>
-          <span class="hint-text">完成各課單元與綜合闖關即可收集徽章！（資料儲存在本機瀏覽器）</span>
-        </div>
-        <div id="badges-list" class="badges-list"></div>
-      </div>
-
-      <!-- 本學期課程地圖與課程卡片 -->
-      <div class="course-map-section">
-        <div class="section-header">
-          <h2>🗺️ 本學期國語課程地圖</h2>
-          <span class="hint-text">依照課程進度逐課解鎖，點選積木卡片進入學習</span>
-        </div>
-        <div id="course-map-grid" class="course-map-grid"></div>
-      </div>
-    </section>
-
-    <!-- 課程學習視圖（六大學習單元） -->
-    <section id="lesson-view" class="view-section hidden">
-      <div class="lesson-topbar lego-card">
-        <button id="btn-back-home" class="btn-lego btn-soft btn-sm" type="button">
-          ← 回到課程地圖
-        </button>
-        <div class="lesson-header-info">
-          <span class="lesson-badge-num" id="lesson-num-badge">第 1 課</span>
-          <h2 id="lesson-main-title">課文標題</h2>
-        </div>
-        <div class="lesson-stars-chip">
-          本課星星：<strong id="lesson-stars-earned">0</strong> ⭐
-        </div>
-      </div>
-
-      <!-- 六大單元切換列 -->
-      <nav class="unit-tabs" id="unit-tabs" aria-label="六大學習單元">
-        <button class="unit-tab active" data-unit="1" type="button">
-          <span class="unit-num">1</span>
-          <span class="unit-name">課文導讀</span>
-          <span class="unit-check" id="tab-check-1"></span>
-        </button>
-        <button class="unit-tab" data-unit="2" type="button">
-          <span class="unit-num">2</span>
-          <span class="unit-name">意義段探索</span>
-          <span class="unit-check" id="tab-check-2"></span>
-        </button>
-        <button class="unit-tab" data-unit="3" type="button">
-          <span class="unit-num">3</span>
-          <span class="unit-name">深層文意挑戰</span>
-          <span class="unit-check" id="tab-check-3"></span>
-        </button>
-        <button class="unit-tab" data-unit="4" type="button">
-          <span class="unit-num">4</span>
-          <span class="unit-name">文義摘要配對</span>
-          <span class="unit-check" id="tab-check-4"></span>
-        </button>
-        <button class="unit-tab" data-unit="5" type="button">
-          <span class="unit-num">5</span>
-          <span class="unit-name">綜合闖關</span>
-          <span class="unit-check" id="tab-check-5"></span>
-        </button>
-        <button class="unit-tab" data-unit="6" type="button">
-          <span class="unit-num">6</span>
-          <span class="unit-name">學習成果</span>
-          <span class="unit-check" id="tab-check-6"></span>
-        </button>
-      </nav>
-
-      <!-- 單元內容容器 -->
-      <div id="unit-content" class="unit-content"></div>
-    </section>
-
-    <!-- 錯誤訊息容器（JSON 載入或欄位驗證失敗時顯示） -->
-    <div id="error-banner" class="error-banner lego-card hidden" role="alert">
-      <h3>⚠️ 教材資料載入提醒</h3>
-      <p id="error-message"></p>
-      <button id="btn-error-home" class="btn-lego btn-blue btn-sm" type="button">返回首頁</button>
-    </div>
-  </main>
-
-  <!-- 錯題複習 Modal -->
-  <div id="wrong-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="wrong-modal-title">
-    <div class="modal-box lego-card">
-      <div class="modal-header">
-        <h2 id="wrong-modal-title">📝 我的錯題複習本</h2>
-        <button id="btn-close-wrong" class="btn-lego btn-soft btn-sm" type="button">關閉 ✕</button>
-      </div>
-      <div id="wrong-modal-body" class="modal-body"></div>
-    </div>
-  </div>
-
-  <!-- 清除學習資料確認 Modal -->
-  <div id="clear-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="clear-modal-title">
-    <div class="modal-box lego-card modal-sm">
-      <div class="modal-header">
-        <h2 id="clear-modal-title">⚠️ 確定要清除學習資料嗎？</h2>
-      </div>
-      <div class="modal-body">
-        <p>這將會清除這台裝置瀏覽器中的所有星星、徽章、答題紀錄與錯題本，且無法復原喔！</p>
-        <p class="note-sub">提醒：本網站使用瀏覽器本機儲存（localStorage），不會同步到其他裝置。</p>
-      </div>
-      <div class="modal-footer">
-        <button id="btn-cancel-clear" class="btn-lego btn-soft" type="button">取消</button>
-        <button id="btn-confirm-clear" class="btn-lego btn-red" type="button">確定清除</button>
-      </div>
-    </div>
-  </div>
-
-  <footer class="app-footer">
-    <p>國小402班國語科 AI 智慧互動學習網站 · 3D積木教育版 · 本機瀏覽器進度保存</p>
-  </footer>
-
-  <script src="assets/js/progress.js"></script>
-  <script src="assets/js/quizEngine.js"></script>
-  <script src="assets/js/matchingEngine.js"></script>
-  <script src="assets/js/lessonEngine.js"></script>
-  <script src="assets/js/app.js"></script>
-</body>
-</html>
+    <script>
+        // 為所有課程卡片綁定點擊灑花特效

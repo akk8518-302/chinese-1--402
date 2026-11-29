@@ -1,0 +1,2841 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>第九課《阿白觀察記》互動繪本學習手帳</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy warm earth-strata base + Eye-care picture-book notebook palette */
+      --background: #faf5e8;               /* 護眼暖米黃繪本紙張底色 */
+      --surface-container-low: #fffdf7;    /* 手帳卡片柔白暖色 */
+      --surface-container: #f1e8d6;        /* 暖麥色次級區塊與筆記底紋 */
+      --surface-container-high: #e5d8c0;   /* 較深牛皮紙感與懸停填色 */
+
+      /* Ink */
+      --on-surface: #2d261e;               /* 暖深棕墨色（高對比護眼文字） */
+      --on-surface-variant: #5b5043;       /* 暖褐色副標與說明文字 */
+
+      /* Lines & Notebook Ruling */
+      --outline: #8f7e68;                  /* 手帳線條與控制元件邊框 */
+      --outline-variant: #dcd0b9;          /* 柔麥分隔線與筆記格線 */
+
+      /* Accents: Canopy + LEGO Toy Brick Palette (accessible contrast) */
+      --primary: #2e6b47;                  /* 森林綠（樂高草地綠） */
+      --primary-edge: #1b472d;             /* 樂高深綠立體底邊 */
+      --on-primary: #ffffff;
+      --primary-container: #d9efe1;        /* 嫩葉淺綠 */
+      --on-primary-container: #1b472d;
+
+      --secondary: #b84b27;                /* 暖陶橘（樂高磚橘紅） */
+      --secondary-edge: #843115;           /* 樂高磚橘立體底邊 */
+      --on-secondary: #ffffff;
+
+      --tertiary: #8f5818;                 /* 收穫琥珀棕（文字用） */
+      --tertiary-container: #f9dfb0;       /* 暖蛋黃奶油色 */
+      --on-tertiary-container: #5c3608;
+
+      --lego-yellow: #f4b728;              /* 樂高經典積木黃（底色，配深棕字） */
+      --lego-yellow-edge: #c4880b;         /* 樂高黃立體底邊 */
+      --lego-yellow-light: #ffe38e;        /* 樂高圓鈕反光面 */
+
+      --lego-blue: #23649e;                /* 樂高天空藍（按鈕與層次標籤） */
+      --lego-blue-edge: #15436e;           /* 樂高藍立體底邊 */
+      --lego-blue-soft: #dcecf8;           /* 淺藍底框 */
+      --on-lego-blue-soft: #15436e;
+
+      --lego-purple: #6b4c8c;              /* 樂高葡萄紫（修辭標籤） */
+      --lego-purple-soft: #efe7f7;
+      --on-lego-purple-soft: #482e63;
+
+      --error: #b82925;                    /* 樂高紅（錯誤提示） */
+      --error-edge: #841916;
+      --error-soft: #fde5e3;
+      --on-error: #ffffff;
+
+      /* Shared Semantic Tokens */
+      --positive: #276e43;
+      --positive-soft: #daf2e3;
+      --warning: #9e5c0a;
+      --warning-soft: #fdf0d5;
+      --focus: #23649e;
+
+      /* Bird & Minifig SVG Palette Tokens */
+      --bird-head-cap: #fffdf7;
+      --bird-body-grey: #8d9296;
+      --bird-wing-olive: #677d56;
+      --bird-beak: #3d352e;
+      --bird-cheek: #eb8b78;
+      --egg-shell: #f5ebd9;
+      --egg-spot: #5c3a21;
+      --plastic-strip: #4a9ad4;
+      --minifig-skin: #f7c93b;
+      --minifig-hat: #2e6b47;
+      --minifig-shirt: #b84b27;
+      --minifig-pants: #23649e;
+
+      /* Typography */
+      --font-headline: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      --font-body: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      --font-label: 'Noto Sans TC', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Type Scale (Tool / Interactive Workbook) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.65vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: 0.8125rem;
+
+      /* Shape */
+      --rounded-sm: 0.5rem;
+      --rounded: 0.875rem;
+      --rounded-lg: 1.375rem;
+      --rounded-full: 9999px;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Effects */
+      --shadow-notebook: 0 6px 20px rgb(45 38 30 / 0.07);
+      --shadow-notebook-hover: 0 10px 26px rgb(45 38 30 / 0.12);
+      --shadow-lego-stud: inset 0 -2px 0 rgb(45 38 30 / 0.18), 0 2px 4px rgb(45 38 30 / 0.12);
+      --border-notebook: 2px solid var(--outline-variant);
+      --border-card-ink: 2px solid var(--outline);
+      --focus-ring: 0 0 0 3px rgb(35 100 158 / 0.35);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Warm subtle notebook dot-grid background */
+    body {
+      background-image: radial-gradient(var(--outline-variant) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+      min-height: 100vh;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Grid Shell */
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .page-shell * {
+      min-width: 0;
+    }
+
+    /* Top Bar with Home Button */
+    .top-utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Required 3D LEGO Home Button */
+    .lego-btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 48px;
+      padding: 0.625rem 1.25rem;
+      background-color: var(--lego-yellow);
+      color: var(--on-surface);
+      font-weight: 900;
+      font-size: 1.05rem;
+      text-decoration: none;
+      border-radius: var(--rounded);
+      border: 2px solid var(--on-surface);
+      box-shadow: 0 5px 0 var(--lego-yellow-edge), 0 8px 14px rgb(45 38 30 / 0.14);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      cursor: pointer;
+    }
+
+    .lego-btn-home:hover {
+      background-color: var(--lego-yellow-light);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--lego-yellow-edge), 0 12px 18px rgb(45 38 30 / 0.16);
+    }
+
+    .lego-btn-home:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--lego-yellow-edge), 0 3px 6px rgb(45 38 30 / 0.12);
+    }
+
+    .lesson-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--border-notebook);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      box-shadow: var(--shadow-notebook);
+    }
+
+    .stud-dot {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: var(--shadow-lego-stud);
+      flex-shrink: 0;
+    }
+
+    .stud-dot.is-yellow { background: var(--lego-yellow); }
+    .stud-dot.is-orange { background: var(--secondary); }
+    .stud-dot.is-blue { background: var(--lego-blue); }
+
+    /* Hero Notebook Cover Banner */
+    .hero-storybook {
+      position: relative;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-xl) var(--space-lg);
+      box-shadow: 0 6px 0 var(--outline-variant), var(--shadow-notebook);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.9fr);
+      gap: var(--space-lg);
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* LEGO Top Stud Strip on Hero Card */
+    .lego-stud-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 14px;
+      background: var(--primary);
+      border-bottom: 2px solid var(--primary-edge);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: 0 var(--space-lg);
+    }
+
+    .lego-stud-strip::before {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 6px;
+      background-image: radial-gradient(circle, var(--primary-container) 3px, transparent 3.5px);
+      background-size: 28px 6px;
+      opacity: 0.7;
+    }
+
+    .hero-text-col {
+      padding-top: var(--space-sm);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: fit-content;
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.18;
+      color: var(--on-surface);
+    }
+
+    .hero-title span {
+      color: var(--secondary);
+    }
+
+    .hero-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      font-size: var(--body-size);
+    }
+
+    /* Progress Meter in Hero */
+    .hero-progress-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+      padding-top: var(--space-sm);
+      border-top: 2px dashed var(--outline-variant);
+    }
+
+    .progress-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .progress-chip strong {
+      font-family: var(--font-mono);
+      color: var(--primary);
+    }
+
+    /* Cute Mascot Stage */
+    .hero-mascot-stage {
+      background: var(--primary-container);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+      text-align: center;
+      box-shadow: inset 0 -4px 0 rgb(27 71 45 / 0.12);
+    }
+
+    .mascot-svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+    }
+
+    .bird-call-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-primary-container);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--primary-edge);
+      transition: transform var(--dur-micro) var(--ease-bounce), box-shadow var(--dur-micro) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .bird-call-btn:hover {
+      transform: translateY(-1px);
+      background: var(--tertiary-container);
+    }
+
+    .bird-call-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--primary-edge);
+    }
+
+    /* Navigation Tabs (LEGO Brick Tabs) */
+    .lego-tablist {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .lego-tab-btn {
+      min-height: 58px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      box-shadow: 0 5px 0 var(--outline);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      position: relative;
+      text-align: center;
+    }
+
+    .lego-tab-btn:hover {
+      background: var(--surface-container);
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--outline);
+    }
+
+    .lego-tab-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--outline);
+    }
+
+    .lego-tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary-edge);
+      box-shadow: 0 5px 0 var(--primary-edge);
+    }
+
+    .lego-tab-btn[aria-selected="true"] .tab-stud {
+      background: var(--lego-yellow);
+    }
+
+    .tab-stud {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--outline-variant);
+      box-shadow: var(--shadow-lego-stud);
+      flex-shrink: 0;
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      gap: var(--space-xl);
+      animation: fadeSlideUp var(--dur-long) var(--ease-out);
+    }
+
+    .tab-panel.is-active {
+      display: grid;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Section Block Headers */
+    .section-card {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-notebook);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 2px dashed var(--outline-variant);
+    }
+
+    .section-title-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 900;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .section-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.98rem;
+    }
+
+    /* Tactile 3D Buttons */
+    .lego-btn {
+      min-height: 46px;
+      padding: 0.55rem 1.2rem;
+      border-radius: var(--rounded);
+      border: 2px solid var(--on-surface);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .lego-btn:active {
+      transform: translateY(3px);
+    }
+
+    .lego-btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary-edge);
+      box-shadow: 0 4px 0 var(--primary-edge);
+    }
+
+    .lego-btn-primary:hover {
+      background: var(--positive);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 var(--primary-edge);
+    }
+
+    .lego-btn-primary:active {
+      box-shadow: 0 1px 0 var(--primary-edge);
+    }
+
+    .lego-btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary-edge);
+      box-shadow: 0 4px 0 var(--secondary-edge);
+    }
+
+    .lego-btn-secondary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 var(--secondary-edge);
+    }
+
+    .lego-btn-secondary:active {
+      box-shadow: 0 1px 0 var(--secondary-edge);
+    }
+
+    .lego-btn-neutral {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+      box-shadow: 0 4px 0 var(--outline);
+    }
+
+    .lego-btn-neutral:hover {
+      background: var(--surface-container-high);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 var(--outline);
+    }
+
+    .lego-btn-neutral:active {
+      box-shadow: 0 1px 0 var(--outline);
+    }
+
+    .lego-btn-blue {
+      background: var(--lego-blue);
+      color: var(--on-primary);
+      border-color: var(--lego-blue-edge);
+      box-shadow: 0 4px 0 var(--lego-blue-edge);
+    }
+
+    .lego-btn-blue:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 var(--lego-blue-edge);
+    }
+
+    .lego-btn-blue:active {
+      box-shadow: 0 1px 0 var(--lego-blue-edge);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* MODULE 1: Paragraph Cards Grid */
+    .para-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .para-card {
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      cursor: pointer;
+      text-align: left;
+      position: relative;
+      box-shadow: 0 5px 0 var(--outline-variant);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+      width: 100%;
+    }
+
+    .para-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 0 var(--outline-variant);
+      border-color: var(--primary);
+    }
+
+    .para-card[aria-expanded="true"] {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+      box-shadow: 0 5px 0 var(--primary-container);
+    }
+
+    .para-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .para-brick-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--lego-yellow);
+      color: var(--on-surface);
+      border: 2px solid var(--on-surface);
+      border-radius: var(--rounded-sm);
+      padding: 0.2rem 0.65rem;
+      font-weight: 900;
+      font-size: 0.9375rem;
+      box-shadow: 0 2px 0 var(--lego-yellow-edge);
+    }
+
+    .para-stage-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .para-stage-tag.is-cause {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .para-stage-tag.is-process {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .para-stage-tag.is-result {
+      background: var(--lego-blue-soft);
+      color: var(--on-lego-blue-soft);
+    }
+
+    .para-prompt-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .para-hint-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: var(--space-xs);
+    }
+
+    .para-answer-box {
+      display: none;
+      margin-top: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-sm);
+      border-left: 5px solid var(--primary);
+      font-size: 1rem;
+      line-height: 1.65;
+      animation: fadeSlideUp var(--dur-short) var(--ease-out);
+    }
+
+    .para-card[aria-expanded="true"] .para-answer-box {
+      display: block;
+    }
+
+    .para-card[aria-expanded="true"] .para-hint-cue {
+      color: var(--on-surface-variant);
+    }
+
+    .para-keyword-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    .kw-chip {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--primary);
+    }
+
+    /* MODULE 1: Structure Matching Quiz */
+    .matching-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .matching-row {
+      background: var(--background);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(140px, 0.7fr) minmax(0, 1fr) minmax(0, 1.8fr);
+      gap: var(--space-md);
+      align-items: end;
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .matching-row.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+
+    .matching-row.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+
+    .stage-brick-label {
+      display: grid;
+      gap: var(--space-xs);
+      align-self: center;
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      width: fit-content;
+      padding: 0.45rem 1rem;
+      border-radius: var(--rounded);
+      font-size: 1.15rem;
+      font-weight: 900;
+      border: 2px solid var(--on-surface);
+      box-shadow: 0 3px 0 var(--outline);
+    }
+
+    .stage-pill.cause { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .stage-pill.process { background: var(--primary-container); color: var(--on-primary-container); }
+    .stage-pill.result { background: var(--lego-blue-soft); color: var(--on-lego-blue-soft); }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .lego-select {
+      min-height: 46px;
+      width: 100%;
+      padding: 0.5rem 2.25rem 0.5rem 0.85rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-sm);
+      cursor: pointer;
+    }
+
+    .matching-feedback {
+      grid-column: 1 / -1;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .matching-feedback.is-visible {
+      display: block;
+    }
+
+    .matching-feedback.ok {
+      background: var(--surface-container-low);
+      color: var(--positive);
+      border: 1px solid var(--positive);
+    }
+
+    .matching-feedback.bad {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+
+    .matching-summary-banner {
+      display: none;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      border: 2px solid var(--outline);
+    }
+
+    .matching-summary-banner.is-visible {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .matching-summary-banner.all-ok {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .matching-summary-banner.has-err {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    /* MODULE 2: PIRLS 4-Level Quiz */
+    .quiz-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .filter-pill-btn {
+      min-height: 44px;
+      padding: 0.4rem 1rem;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-pill-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .filter-pill-btn[aria-pressed="true"] {
+      background: var(--lego-blue);
+      color: var(--on-primary);
+      border-color: var(--lego-blue-edge);
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-notebook);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-card.is-hidden {
+      display: none;
+    }
+
+    .quiz-card.answered-right {
+      border-color: var(--positive);
+    }
+
+    .quiz-card.answered-wrong {
+      border-color: var(--error);
+    }
+
+    .quiz-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .quiz-num-badge {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: var(--lego-yellow);
+      color: var(--on-surface);
+      border: 2px solid var(--on-surface);
+      padding: 0.2rem 0.7rem;
+      border-radius: var(--rounded-sm);
+    }
+
+    .pirls-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.25rem 0.8rem;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .pirls-1 { background: var(--primary-container); color: var(--on-primary-container); }
+    .pirls-2 { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .pirls-3 { background: var(--lego-blue-soft); color: var(--on-lego-blue-soft); }
+    .pirls-4 { background: var(--lego-purple-soft); color: var(--on-lego-purple-soft); }
+
+    .quiz-question-text {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .quiz-opt-btn {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 1rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      box-shadow: 0 3px 0 var(--outline-variant);
+      transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      line-height: 1.5;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+      transform: translateY(-1px);
+    }
+
+    .quiz-opt-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.875rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .quiz-opt-btn.is-correct-choice {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-primary-container);
+      box-shadow: 0 3px 0 var(--positive);
+      font-weight: 700;
+    }
+
+    .quiz-opt-btn.is-correct-choice .opt-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    .quiz-opt-btn.is-wrong-choice {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+      box-shadow: 0 3px 0 var(--error);
+    }
+
+    .quiz-opt-btn.is-wrong-choice .opt-letter {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .quiz-opt-btn:disabled {
+      cursor: default;
+    }
+
+    .quiz-explanation {
+      display: none;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      animation: fadeSlideUp var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-explanation.is-visible {
+      display: block;
+    }
+
+    .quiz-explanation.is-right {
+      background: var(--positive-soft);
+      border-left: 5px solid var(--positive);
+      color: var(--on-primary-container);
+    }
+
+    .quiz-explanation.is-wrong {
+      background: var(--error-soft);
+      border-left: 5px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Quiz Scoreboard Footer */
+    .quiz-scoreboard {
+      background: var(--surface-container-low);
+      border: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: 0 6px 0 var(--primary-container), var(--shadow-notebook);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .scoreboard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .score-result-box {
+      display: none;
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      gap: var(--space-lg);
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      animation: fadeSlideUp var(--dur-long) var(--ease-out);
+    }
+
+    .score-result-box.is-visible {
+      display: grid;
+    }
+
+    .score-medal-badge {
+      background: var(--lego-yellow);
+      border: 3px solid var(--on-surface);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      text-align: center;
+      box-shadow: 0 5px 0 var(--lego-yellow-edge);
+      min-width: 150px;
+    }
+
+    .score-number-big {
+      font-family: var(--font-mono);
+      font-size: 2.5rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .score-unit-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .score-detail-col {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .lego-rank-title {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .level-breakdown-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .level-stat-pill {
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* MODULE 3: Mind Map & Structure Overview */
+    .mindmap-tree {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .mindmap-root-node {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 3px solid var(--primary-edge);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: 0 6px 0 var(--primary-edge);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .mindmap-root-title {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 900;
+    }
+
+    .mindmap-root-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .root-meta-tag {
+      background: var(--lego-yellow);
+      color: var(--on-surface);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 900;
+      border: 2px solid var(--on-surface);
+    }
+
+    /* Stepped Branches */
+    .mindmap-branches {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    .branch-card {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: 0 5px 0 var(--outline-variant);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+
+    .branch-card.is-wide {
+      grid-column: 1 / -1;
+    }
+
+    .branch-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+
+    .branch-brick-num {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-sm);
+      background: var(--secondary);
+      color: var(--on-secondary);
+      font-family: var(--font-mono);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid var(--on-surface);
+    }
+
+    .branch-brick-num.is-green { background: var(--primary); }
+    .branch-brick-num.is-blue { background: var(--lego-blue); }
+    .branch-brick-num.is-purple { background: var(--lego-purple); }
+
+    .branch-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+
+    /* Stepped Cause-Process-Result Flow */
+    .stepped-flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .step-brick {
+      background: var(--background);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      position: relative;
+    }
+
+    .step-brick.step-1 { border-top: 6px solid var(--lego-yellow-edge); background: var(--warning-soft); }
+    .step-brick.step-2 { border-top: 6px solid var(--primary); background: var(--primary-container); }
+    .step-brick.step-3 { border-top: 6px solid var(--lego-blue); background: var(--lego-blue-soft); }
+
+    .step-brick-heading {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+
+    .step-brick-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Writing Techniques Cards */
+    .technique-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .tech-tile {
+      background: var(--background);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .tech-badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: 0.15rem 0.65rem;
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--lego-purple-soft);
+      color: var(--on-lego-purple-soft);
+    }
+
+    .tech-badge.is-green {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .tech-badge.is-amber {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .tech-quote {
+      margin: 0;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--secondary);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Interactive Sound & Static/Dynamic Switcher in Module 3 */
+    .sound-timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .sound-brick {
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      text-align: center;
+    }
+
+    .sound-onomatopoeia {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--secondary);
+    }
+
+    .compare-toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .compare-panel {
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      padding: var(--space-md) 0;
+      border-top: 2px dashed var(--outline-variant);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .hero-storybook {
+        grid-template-columns: 1fr;
+      }
+
+      .matching-row {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+
+      .mindmap-branches {
+        grid-template-columns: 1fr;
+      }
+
+      .stepped-flow {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-sm) var(--space-md) var(--space-xl);
+      }
+
+      .hero-storybook {
+        padding: var(--space-lg) var(--space-md) var(--space-md);
+      }
+
+      .section-card, .quiz-card, .quiz-scoreboard {
+        padding: var(--space-md);
+      }
+
+      .lego-tablist {
+        grid-template-columns: 1fr;
+      }
+
+      .quiz-options-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .score-result-box {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Utility Bar with Explicit Home Button -->
+    <div class="top-utility-bar">
+      <a href="index.html" class="lego-btn-home">🏠 返回課程目錄</a>
+      <div class="lesson-meta-pill">
+        <span class="stud-dot is-yellow" aria-hidden="true"></span>
+        <span>國語第九課｜記敘文本・因果結構</span>
+      </div>
+    </div>
+
+    <!-- Hero Storybook & LEGO Mascot Header -->
+    <header class="hero-storybook">
+      <div class="lego-stud-strip" aria-hidden="true"></div>
+      <div class="hero-text-col">
+        <div class="hero-kicker">
+          <span class="stud-dot is-orange" aria-hidden="true"></span>
+          <span>積木觀察家手帳・護眼繪本版</span>
+        </div>
+        <h1 class="hero-title">第九課《<span>阿白觀察記</span>》互動學習屋</h1>
+        <p class="hero-desc">
+          跟著戴望遠鏡的樂高小小觀察家，一起在陽臺上悄悄認識「都市三俠」白頭翁阿白！透過段落大意翻牌、結構配對、PIRLS 四層次闖關與心智圖總整理，學會觀察自然與尊重生命。
+        </p>
+        <div class="hero-progress-row" aria-live="polite">
+          <div class="progress-chip">
+            <span>段落翻牌進度：</span>
+            <strong id="hud-cards-count">0 / 7</strong>
+          </div>
+          <div class="progress-chip">
+            <span>閱讀測驗作答：</span>
+            <strong id="hud-quiz-count">0 / 16</strong>
+          </div>
+          <div class="progress-chip">
+            <span>結構配對狀態：</span>
+            <strong id="hud-match-status">尚未檢查</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cute Cartoon LEGO Minifigure + Brick Bulbul "Abai" SVG Illustration -->
+      <div class="hero-mascot-stage">
+        <svg class="mascot-svg" viewBox="0 0 280 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="樂高小小觀察家拿著望遠鏡觀察戴白毛帽的白頭翁阿白">
+          <!-- Branch -->
+          <rect x="135" y="136" width="132" height="14" rx="7" fill="var(--outline)" />
+          <rect x="216" y="118" width="26" height="10" rx="5" fill="var(--primary)" />
+          <circle cx="229" cy="117" r="4" fill="var(--primary-container)" />
+
+          <!-- Cute LEGO Minifigure Observer (Left) -->
+          <!-- Legs -->
+          <rect x="44" y="138" width="20" height="28" rx="3" fill="var(--minifig-pants)" stroke="var(--on-surface)" stroke-width="2.5" />
+          <rect x="66" y="138" width="20" height="28" rx="3" fill="var(--minifig-pants)" stroke="var(--on-surface)" stroke-width="2.5" />
+          <rect x="42" y="160" width="22" height="8" rx="2" fill="var(--on-surface)" />
+          <rect x="66" y="160" width="22" height="8" rx="2" fill="var(--on-surface)" />
+          <!-- Torso -->
+          <path d="M40 94 L90 94 L86 138 L44 138 Z" fill="var(--minifig-shirt)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round" />
+          <!-- Pocket & Notebook detail -->
+          <rect x="52" y="106" width="18" height="20" rx="2" fill="var(--tertiary-container)" stroke="var(--on-surface)" stroke-width="2" />
+          <line x1="56" y1="113" x2="66" y2="113" stroke="var(--on-surface)" stroke-width="2" />
+          <line x1="56" y1="119" x2="64" y2="119" stroke="var(--on-surface)" stroke-width="2" />
+          <!-- Arms & C-Hands -->
+          <path d="M40 98 L26 112 L34 120 L44 108" fill="var(--minifig-shirt)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M90 98 L108 88 L113 96 L94 108" fill="var(--minifig-shirt)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round" />
+          <circle cx="29" cy="117" r="6" fill="var(--minifig-skin)" stroke="var(--on-surface)" stroke-width="2" />
+          <circle cx="111" cy="89" r="6" fill="var(--minifig-skin)" stroke="var(--on-surface)" stroke-width="2" />
+          <!-- Binoculars -->
+          <rect x="98" y="72" width="24" height="11" rx="4" fill="var(--lego-blue)" stroke="var(--on-surface)" stroke-width="2" />
+          <circle cx="122" cy="77.5" r="5" fill="var(--lego-blue-soft)" stroke="var(--on-surface)" stroke-width="2" />
+          <!-- Head -->
+          <rect x="47" y="54" width="36" height="36" rx="10" fill="var(--minifig-skin)" stroke="var(--on-surface)" stroke-width="2.5" />
+          <!-- Eyes & Smile -->
+          <circle cx="58" cy="70" r="3" fill="var(--on-surface)" />
+          <circle cx="72" cy="70" r="3" fill="var(--on-surface)" />
+          <path d="M58 78 Q65 84 72 78" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Explorer Cap + LEGO Stud -->
+          <rect x="55" y="34" width="20" height="8" rx="2" fill="var(--minifig-hat)" stroke="var(--on-surface)" stroke-width="2.5" />
+          <path d="M44 55 L46 41 L84 41 L94 55 Z" fill="var(--minifig-hat)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round" />
+
+          <!-- Cute Brick Bulbul "Abai" (Right) -->
+          <!-- Tail -->
+          <path d="M214 114 L244 126 L236 135 L206 124 Z" fill="var(--bird-body-grey)" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round" />
+          <!-- Legs -->
+          <line x1="186" y1="126" x2="186" y2="138" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round" />
+          <line x1="198" y1="126" x2="198" y2="138" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round" />
+          <!-- Body (Grey shirt + Olive jacket) -->
+          <rect x="168" y="88" width="48" height="40" rx="16" fill="var(--bird-body-grey)" stroke="var(--on-surface)" stroke-width="2.5" />
+          <!-- Olive green jacket wing -->
+          <path d="M188 94 C208 94 218 106 212 122 C202 126 186 120 184 106 Z" fill="var(--bird-wing-olive)" stroke="var(--on-surface)" stroke-width="2.5" />
+          <!-- Head -->
+          <circle cx="176" cy="74" r="21" fill="var(--on-surface)" />
+          <!-- White Cap (白色毛帽) -->
+          <path d="M161 62 C166 50 188 50 194 64 C184 68 170 68 161 62 Z" fill="var(--bird-head-cap)" stroke="var(--on-surface)" stroke-width="2" />
+          <!-- White Cheek & Eye -->
+          <ellipse cx="182" cy="78" rx="7" ry="5" fill="var(--bird-head-cap)" />
+          <circle cx="171" cy="72" r="3" fill="var(--bird-head-cap)" />
+          <circle cx="170" cy="72" r="1.4" fill="var(--on-surface)" />
+          <circle cx="177" cy="80" r="3.2" fill="var(--bird-cheek)" opacity="0.85" />
+          <!-- Beak -->
+          <path d="M157 73 L145 77 L157 81 Z" fill="var(--bird-beak)" stroke="var(--on-surface)" stroke-width="1.5" stroke-linejoin="round" />
+
+          <!-- Speech Bubble -->
+          <rect x="136" y="14" width="128" height="32" rx="14" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2" />
+          <path d="M174 46 L168 56 L184 46 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2" stroke-linejoin="round" />
+          <rect x="171" y="42" width="14" height="5" fill="var(--surface-container-low)" />
+          <text id="mascot-call-text" x="200" y="35" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="14" font-weight="900" fill="var(--secondary)">「不理不理」♪</text>
+        </svg>
+        <button type="button" class="bird-call-btn" id="cycle-call-btn" onclick="cycleBirdCall()">
+          <span>🔊 聽阿白變換叫聲</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="lego-tablist" role="tablist" aria-label="學習模組切換">
+      <button type="button" class="lego-tab-btn" role="tab" id="tab-btn-1" aria-selected="true" aria-controls="panel-1" onclick="switchTab(1)">
+        <span class="tab-stud" aria-hidden="true"></span>
+        <span>模組一：段落大意與結構釐清</span>
+      </button>
+      <button type="button" class="lego-tab-btn" role="tab" id="tab-btn-2" aria-selected="false" aria-controls="panel-2" onclick="switchTab(2)">
+        <span class="tab-stud" aria-hidden="true"></span>
+        <span>模組二：閱讀理解四層次測驗</span>
+      </button>
+      <button type="button" class="lego-tab-btn" role="tab" id="tab-btn-3" aria-selected="false" aria-controls="panel-3" onclick="switchTab(3)">
+        <span class="tab-stud" aria-hidden="true"></span>
+        <span>模組三：課文重點心智圖總表</span>
+      </button>
+    </nav>
+
+    <!-- =========================================================
+         MODULE 1: 段落大意與結構釐清
+         ========================================================= -->
+    <main>
+      <section id="panel-1" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-1">
+        <!-- Part 1A: Natural Paragraphs 1-7 -->
+        <div class="section-card">
+          <div class="section-header-row">
+            <div class="section-title-group">
+              <h2 class="section-title">
+                <span class="stud-dot is-yellow" aria-hidden="true"></span>
+                <span>一、自然段整理（第 1～7 自然段）</span>
+              </h2>
+              <p class="section-subtitle">先想一想這一段發生了什麼事，再點擊積木卡片展開確認段落大意！</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="lego-btn lego-btn-primary" onclick="toggleAllParagraphs(true)">全部展開</button>
+              <button type="button" class="lego-btn lego-btn-neutral" onclick="toggleAllParagraphs(false)">全部收合</button>
+            </div>
+          </div>
+
+          <div class="para-grid" id="para-cards-container">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Part 1B: Meaning Segment Matching -->
+        <div class="section-card">
+          <div class="section-header-row">
+            <div class="section-title-group">
+              <h2 class="section-title">
+                <span class="stud-dot is-orange" aria-hidden="true"></span>
+                <span>二、意義段與因果結構配對挑戰</span>
+              </h2>
+              <p class="section-subtitle">《阿白觀察記》採用「因果式」結構，請為「起因、經過、結果」選出正確的自然段組合與段落主旨。</p>
+            </div>
+          </div>
+
+          <div class="matching-grid">
+            <!-- Cause -->
+            <div class="matching-row" id="match-row-cause">
+              <div class="stage-brick-label">
+                <span class="stage-pill cause">☀️ 起因</span>
+                <span class="field-label">故事的開端</span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="sel-range-cause">對應自然段組合</label>
+                <select id="sel-range-cause" class="lego-select" onchange="onMatchInputChange()">
+                  <option value="">-- 請選擇段落 --</option>
+                  <option value="1">第 1 自然段</option>
+                  <option value="2-6">第 2～6 自然段</option>
+                  <option value="7">第 7 自然段</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="sel-main-cause">對應段落主旨</label>
+                <select id="sel-main-cause" class="lego-select" onchange="onMatchInputChange()">
+                  <option value="">-- 請選擇主旨 --</option>
+                  <option value="cause">作者清晨被阿白的叫聲吵醒，產生好奇並決定觀察牠在做什麼。</option>
+                  <option value="process">記錄阿白求偶歌舞、築巢產蛋與育雛護巢的生態歷程。</option>
+                  <option value="result">夏末幼鳥離巢、阿白不告而別，作者雖恢復寧靜卻忍不住想念。</option>
+                </select>
+              </div>
+              <div class="matching-feedback" id="match-fb-cause"></div>
+            </div>
+
+            <!-- Process -->
+            <div class="matching-row" id="match-row-process">
+              <div class="stage-brick-label">
+                <span class="stage-pill process">🔭 經過</span>
+                <span class="field-label">核心觀察歷程</span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="sel-range-process">對應自然段組合</label>
+                <select id="sel-range-process" class="lego-select" onchange="onMatchInputChange()">
+                  <option value="">-- 請選擇段落 --</option>
+                  <option value="1">第 1 自然段</option>
+                  <option value="2-6">第 2～6 自然段</option>
+                  <option value="7">第 7 自然段</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="sel-main-process">對應段落主旨</label>
+                <select id="sel-main-process" class="lego-select" onchange="onMatchInputChange()">
+                  <option value="">-- 請選擇主旨 --</option>
+                  <option value="cause">作者清晨被阿白的叫聲吵醒，產生好奇並決定觀察牠在做什麼。</option>
+                  <option value="process">記錄阿白求偶歌舞、築巢產蛋與育雛護巢的生態歷程。</option>
+                  <option value="result">夏末幼鳥離巢、阿白不告而別，作者雖恢復寧靜卻忍不住想念。</option>
+                </select>
+              </div>
+              <div class="matching-feedback" id="match-fb-process"></div>
+            </div>
+
+            <!-- Result -->
+            <div class="matching-row" id="match-row-result">
+              <div class="stage-brick-label">
+                <span class="stage-pill result">🍂 結果</span>
+                <span class="field-label">離去與懷念</span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="sel-range-result">對應自然段組合</label>
+                <select id="sel-range-result" class="lego-select" onchange="onMatchInputChange()">
+                  <option value="">-- 請選擇段落 --</option>
+                  <option value="1">第 1 自然段</option>
+                  <option value="2-6">第 2～6 自然段</option>
+                  <option value="7">第 7 自然段</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="sel-main-result">對應段落主旨</label>
+                <select id="sel-main-result" class="lego-select" onchange="onMatchInputChange()">
+                  <option value="">-- 請選擇主旨 --</option>
+                  <option value="cause">作者清晨被阿白的叫聲吵醒，產生好奇並決定觀察牠在做什麼。</option>
+                  <option value="process">記錄阿白求偶歌舞、築巢產蛋與育雛護巢的生態歷程。</option>
+                  <option value="result">夏末幼鳥離巢、阿白不告而別，作者雖恢復寧靜卻忍不住想念。</option>
+                </select>
+              </div>
+              <div class="matching-feedback" id="match-fb-result"></div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="lego-btn lego-btn-secondary" onclick="checkMatchingAnswers()">✔ 檢查配對答案</button>
+            <button type="button" class="lego-btn lego-btn-neutral" onclick="resetMatchingAnswers()">↺ 清除重配</button>
+          </div>
+
+          <div class="matching-summary-banner" id="matching-summary-banner" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           MODULE 2: 閱讀理解四層次測驗（16題）
+           ========================================================= -->
+      <section id="panel-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-2">
+        <div class="section-card">
+          <div class="section-header-row">
+            <div class="section-title-group">
+              <h2 class="section-title">
+                <span class="stud-dot is-blue" aria-hidden="true"></span>
+                <span>PIRLS 閱讀理解四層次測驗（共 16 題）</span>
+              </h2>
+              <p class="section-subtitle">點選選項立即查看對錯與課文解析！完成後點擊下方「計算總分」領取樂高觀察家勳章。</p>
+            </div>
+          </div>
+
+          <div class="quiz-filter-bar" role="group" aria-label="篩選閱讀理解層次">
+            <button type="button" class="filter-pill-btn" aria-pressed="true" onclick="filterQuizLevel('all', this)">全部顯示 (16)</button>
+            <button type="button" class="filter-pill-btn" aria-pressed="false" onclick="filterQuizLevel('1', this)">提取訊息 (4)</button>
+            <button type="button" class="filter-pill-btn" aria-pressed="false" onclick="filterQuizLevel('2', this)">推論訊息 (4)</button>
+            <button type="button" class="filter-pill-btn" aria-pressed="false" onclick="filterQuizLevel('3', this)">詮釋整合 (4)</button>
+            <button type="button" class="filter-pill-btn" aria-pressed="false" onclick="filterQuizLevel('4', this)">比較評估 (4)</button>
+          </div>
+        </div>
+
+        <div class="quiz-list" id="quiz-list-container">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Score & Badge Reward Panel -->
+        <div class="quiz-scoreboard">
+          <div class="scoreboard-controls">
+            <div class="section-title-group">
+              <h3 class="section-title">
+                <span class="stud-dot is-yellow" aria-hidden="true"></span>
+                <span>測驗成績結算與樂高勳章</span>
+              </h3>
+              <p class="section-subtitle" id="quiz-unanswered-hint">目前已完成 0 / 16 題，隨時可計算總分或重新測驗。</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="lego-btn lego-btn-blue" onclick="calculateQuizScore()">🏆 計算總分（滿分 100 分）</button>
+              <button type="button" class="lego-btn lego-btn-neutral" id="btn-reset-quiz" onclick="handleResetQuiz(this)">↺ 重新測驗</button>
+            </div>
+          </div>
+
+          <div class="score-result-box" id="score-result-box" aria-live="polite">
+            <div class="score-medal-badge">
+              <div class="score-number-big" id="score-num-display">0</div>
+              <div class="score-unit-label" id="score-fraction-display">答對 0 / 16 題</div>
+            </div>
+            <div class="score-detail-col">
+              <h4 class="lego-rank-title" id="score-rank-title">稱號計算中</h4>
+              <p id="score-rank-desc" style="margin: 0;"></p>
+              <div class="level-breakdown-row" id="level-breakdown-row"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           MODULE 3: 課文重點心智圖與結構總表
+           ========================================================= -->
+      <section id="panel-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-3">
+        <div class="mindmap-tree">
+          <!-- Root Node -->
+          <div class="mindmap-root-node">
+            <div>
+              <h2 class="mindmap-root-title">🧱 第九課《阿白觀察記》課文心智圖總表</h2>
+              <p style="margin: 0.35rem 0 0; opacity: 0.95;">從陽臺上的鳥叫聲出發，完整掌握文體、主旨、因果結構與寫作技法</p>
+            </div>
+            <div class="mindmap-root-meta">
+              <span class="root-meta-tag">文體：記敘文本（觀察日記）</span>
+              <span class="root-meta-tag">主角：白頭翁（都市三俠）</span>
+            </div>
+          </div>
+
+          <!-- Stepped Branches -->
+          <div class="mindmap-branches">
+            <!-- Branch 1: Theme & Core Value -->
+            <div class="branch-card">
+              <div class="branch-head">
+                <span class="branch-brick-num is-green">1</span>
+                <h3 class="branch-title">課文主旨與生態態度</h3>
+              </div>
+              <p style="margin: 0;">
+                透過作者在陽臺上長期觀察白頭翁<strong>求偶、築巢、產卵、保護幼鳥與離巢</strong>的生態歷程，認識白頭翁的習性，進而培養<strong>尊重生命、珍惜自然萬物</strong>的態度，並學會保持安全距離、不打擾野生動物。
+              </p>
+              <div class="tech-quote">
+                <strong>🔎 觀察亮點：</strong>都市三俠是指常見的「白頭翁、綠繡眼、麻雀」；作者使用<strong>望遠鏡</strong>觀察鳥巢，正是愛護生命、避免親鳥棄巢的表現！
+              </div>
+            </div>
+
+            <!-- Branch 2: Bird Calls Evolution -->
+            <div class="branch-card">
+              <div class="branch-head">
+                <span class="branch-brick-num">2</span>
+                <h3 class="branch-title">阿白叫聲的三階段變化</h3>
+              </div>
+              <div class="sound-timeline">
+                <div class="sound-brick">
+                  <span class="field-label">第 1 段・求偶期</span>
+                  <span class="sound-onomatopoeia">「不理不理」</span>
+                  <span style="font-size: 0.9rem;">清晨五點半鳴唱，搭配舞姿吸引母鳥。</span>
+                </div>
+                <div class="sound-brick">
+                  <span class="field-label">第 6 段・護巢期</span>
+                  <span class="sound-onomatopoeia">「唧唧唧」</span>
+                  <span style="font-size: 0.9rem;">短促大聲警告，保護幼鳥不讓人靠近。</span>
+                </div>
+                <div class="sound-brick">
+                  <span class="field-label">第 7 段・夏末平時</span>
+                  <span class="sound-onomatopoeia">「巧克力」</span>
+                  <span style="font-size: 0.9rem;">節奏輕快分明的招牌三連音。</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Branch 3: Causal Structure (Wide Stepped Card) -->
+            <div class="branch-card is-wide">
+              <div class="branch-head">
+                <span class="branch-brick-num is-blue">3</span>
+                <h3 class="branch-title">因果式文章結構階梯圖（起因 → 經過 → 結果）</h3>
+              </div>
+              <div class="stepped-flow">
+                <div class="step-brick step-1">
+                  <h4 class="step-brick-heading">階段一：起因（第 1 段）</h4>
+                  <ul class="step-brick-list">
+                    <li><strong>時間與地點：</strong>春天清晨五點半、作者家陽臺。</li>
+                    <li><strong>事件：</strong>被阿白清亮急促的叫聲吵醒，看到牠灰衣、灰綠夾克、白毛帽的外形。</li>
+                    <li><strong>動機：</strong>無法再睡且心生好奇，決定觀察牠在做什麼。</li>
+                  </ul>
+                </div>
+                <div class="step-brick step-2">
+                  <h4 class="step-brick-heading">階段二：經過（第 2～6 段）</h4>
+                  <ul class="step-brick-list">
+                    <li><strong>求偶表演（2～3段）：</strong>唱歌跳舞像舞者與戰鬥機；查百科得知 3～5 月為求偶季。</li>
+                    <li><strong>築巢產蛋（4～5段）：</strong>夫妻用乾草築黃褐色鳥巢，藏在樹枝間，外側夾塑膠碎片，巢內有三顆巧克力色斑點蛋。</li>
+                    <li><strong>護雛警戒（6段）：</strong>幼鳥誕生後變凶，靠近就一飛沖天繞圈警告，不敢越雷池一步。</li>
+                  </ul>
+                </div>
+                <div class="step-brick step-3">
+                  <h4 class="step-brick-heading">階段三：結果（第 7 段）</h4>
+                  <ul class="step-brick-list">
+                    <li><strong>季節與變化：</strong>夏天到了尾聲，阿白唱回「巧克力」。</li>
+                    <li><strong>離巢：</strong>幼鳥長出豐滿羽毛後很快不見鳥影，阿白不告而別。</li>
+                    <li><strong>情感轉折：</strong>少了擾人的「鬧鐘」，生活回歸寧靜，卻忍不住想念觀察阿白的樂趣。</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Branch 4: Writing Techniques & Rhetoric -->
+            <div class="branch-card is-wide">
+              <div class="branch-head">
+                <span class="branch-brick-num is-purple">4</span>
+                <h3 class="branch-title">修辭技法與重點句型總整理</h3>
+              </div>
+              <div class="technique-grid">
+                <div class="tech-tile">
+                  <span class="tech-badge">擬人修辭</span>
+                  <strong>把小鳥當成人類來描寫</strong>
+                  <p class="tech-quote">「穿著灰色上衣，灰綠色夾克，頭上還戴著一頂白色毛帽」</p>
+                  <span style="font-size: 0.9rem; color: var(--on-surface-variant);">還有「熱情、歌唱家、舞林高手、不告而別」。</span>
+                </div>
+                <div class="tech-tile">
+                  <span class="tech-badge">譬喻修辭</span>
+                  <strong>用熟悉事物比喻動作特徵</strong>
+                  <p class="tech-quote">「看起來像林間的舞者，又像動力十足的戰鬥機。」</p>
+                  <span style="font-size: 0.9rem; color: var(--on-surface-variant);">同時也是「像……又像……」並列複句！</span>
+                </div>
+                <div class="tech-tile">
+                  <span class="tech-badge">摹寫（視覺・聽覺）</span>
+                  <strong>眼看色彩、耳聽聲音</strong>
+                  <p class="tech-quote">視覺：三顆帶著巧克力色斑點的蛋<br>聽覺：「啾！啾！」、「不理不理」、「唧唧唧」</p>
+                </div>
+                <div class="tech-tile">
+                  <span class="tech-badge is-amber">設問與類疊</span>
+                  <strong>引發好奇與增強節奏</strong>
+                  <p class="tech-quote">設問：「不知道是不是阿白特別喜歡它？」<br>類疊：一陣陣、不理不理、唧唧唧</p>
+                </div>
+                <div class="tech-tile">
+                  <span class="tech-badge is-green">遞進複句</span>
+                  <strong>不只是……還是……</strong>
+                  <p class="tech-quote">「阿白不只是歌唱家，還是舞林高手呢！」</p>
+                  <span style="font-size: 0.9rem; color: var(--on-surface-variant);">後句比前句意思更進一層。</span>
+                </div>
+                <div class="tech-tile">
+                  <span class="tech-badge is-green">目的 &amp; 連貫複句</span>
+                  <strong>為了…… ／ 一……立即……</strong>
+                  <p class="tech-quote">目的：「為了吸引母鳥，公鳥會賣力的表演。」<br>連貫：「只要我一靠近，牠立即『一飛沖天』」</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Branch 5: Interactive Static vs Dynamic Comparison -->
+            <div class="branch-card is-wide">
+              <div class="branch-head">
+                <span class="branch-brick-num is-green">5</span>
+                <h3 class="branch-title">語文焦點互動區：靜態描寫 vs. 動態描寫</h3>
+              </div>
+              <p style="margin: 0; color: var(--on-surface-variant);">點選下方積木按鈕，比較作者如何結合靜止畫面與活動變化，讓讀者腦中浮現生動畫面：</p>
+              <div class="compare-toggle-group" role="group" aria-label="靜態與動態描寫切換">
+                <button type="button" class="lego-btn lego-btn-primary" id="btn-mode-static" onclick="showMotionCompare('static')">🥚 靜態描寫（靜止狀態）</button>
+                <button type="button" class="lego-btn lego-btn-neutral" id="btn-mode-dynamic" onclick="showMotionCompare('dynamic')">🕊️ 動態描寫（活動變化）</button>
+              </div>
+              <div class="compare-panel" id="motion-compare-panel" aria-live="polite">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      資料來源：國語第九課《阿白觀察記》課文與教學指引｜專為學童設計之護眼暖色積木手帳學習網頁
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // Data Definitions (Strictly grounded in lesson09.pdf)
+    // =========================================================
+    const PARAGRAPH_CARDS = [
+      {
+        num: 1,
+        stage: `起因`,
+        stageClass: `is-cause`,
+        prompt: `第 1 自然段：清晨陽臺的鬧鐘與好奇`,
+        summary: `春天清晨五點半被阿白清亮急促的叫聲吵醒，無法再睡，決定觀察穿著灰衣、灰綠夾克、戴白毛帽的牠到底在做什麼。`,
+        keywords: [`清晨五點半`, `「不理不理」`, `擬人外形`, `好奇觀察`]
+      },
+      {
+        num: 2,
+        stage: `經過`,
+        stageClass: `is-process`,
+        prompt: `第 2 自然段：歌王兼舞林高手`,
+        summary: `觀察發現阿白不僅會唱歌還會跳舞，牠在細枝上放低身體、展開尾羽成一直線，振翅碎步走動，像林間舞者又像動力十足的戰鬥機。`,
+        keywords: [`林間舞者`, `戰鬥機`, `動態描寫`, `遞進複句`]
+      },
+      {
+        num: 3,
+        stage: `經過`,
+        stageClass: `is-process`,
+        prompt: `第 3 自然段：翻查動物百科解謎`,
+        summary: `翻查動物百科後，得知三到五月為白頭翁的求偶季節，公鳥會賣力唱歌跳舞吸引母鳥。`,
+        keywords: [`動物百科`, `三到五月`, `求偶季`, `目的複句`]
+      },
+      {
+        num: 4,
+        stage: `經過`,
+        stageClass: `is-process`,
+        prompt: `第 4 自然段：夫妻齊心築鳥巢`,
+        summary: `兩個多月後阿白與伴侶忙進忙出築巢，黃褐色鳥巢藏於陽臺樹枝間，並在外側夾著一條細長的塑膠碎片。`,
+        keywords: [`兩個多月後`, `黃褐色鳥巢`, `藏在樹枝間`, `塑膠碎片`]
+      },
+      {
+        num: 5,
+        stage: `經過`,
+        stageClass: `is-process`,
+        prompt: `第 5 自然段：望遠鏡下的驚喜`,
+        summary: `趁阿白不在時用望遠鏡遠距觀察，驚喜發現鳥巢裡頭有三顆帶著巧克力色斑點的蛋（並留意到巢外的塑膠碎片）。`,
+        keywords: [`望遠鏡觀察`, `三顆蛋`, `巧克力色斑點`, `靜態描寫`]
+      },
+      {
+        num: 6,
+        stage: `經過`,
+        stageClass: `is-process`,
+        prompt: `第 6 自然段：變身護雛小戰士`,
+        summary: `幼鳥誕生後阿白變得很凶，只要有人靠近立即「一飛沖天」，一邊在空中繞圈一邊「唧唧唧」大聲警報保護幼鳥。`,
+        keywords: [`一飛沖天`, `空中繞圈`, `不敢越雷池一步`, `連貫複句`]
+      },
+      {
+        num: 7,
+        stage: `結果`,
+        stageClass: `is-result`,
+        prompt: `第 7 自然段：夏末離巢與想念`,
+        summary: `夏末阿白唱回招牌三連音「巧克力」，幼鳥羽毛豐滿離巢後阿白不告而別；生活雖少了擾人「鬧鐘」，作者卻忍不住深感想念。`,
+        keywords: [`「巧克力」`, `羽翼豐滿`, `不告而別`, `依依不捨`]
+      }
+    ];
+
+    // 16 PIRLS Questions: 4 per level, exact 4 A / 4 B / 4 C / 4 D balanced distribution
+    const QUIZ_QUESTIONS = [
+      // Level 1: 提取訊息 (Ans: B, D, A, C)
+      {
+        id: 1,
+        level: `1`,
+        levelName: `提取訊息`,
+        levelClass: `pirls-1`,
+        question: `根據課文，春天時阿白每天在什麼時間準時到作者家的陽臺唱歌？`,
+        options: [
+          `清晨五點整`,
+          `清晨五點半`,
+          `清晨六點整`,
+          `傍晚五點半`
+        ],
+        correct: 1, // B
+        paraRef: `第 1 自然段`,
+        explanation: `課文第 1 自然段開頭寫道：「春天時，每天清晨五點半，熱情的阿白總是準時在我家陽臺唱歌。」`
+      },
+      {
+        id: 2,
+        level: `1`,
+        levelName: `提取訊息`,
+        levelClass: `pirls-1`,
+        question: `作者用望遠鏡觀察鳥巢時，在裡頭驚喜地發現了什麼？`,
+        options: [
+          `兩顆純白色的鳥蛋`,
+          `四顆灰綠色的鳥蛋`,
+          `三隻剛出生的幼鳥`,
+          `三顆帶著巧克力色斑點的蛋`
+        ],
+        correct: 3, // D
+        paraRef: `第 5 自然段`,
+        explanation: `課文第 5 自然段寫道，作者趁阿白不在時用望遠鏡觀察鳥巢，驚喜地發現裡頭有「三顆帶著巧克力色斑點的蛋」。`
+      },
+      {
+        id: 3,
+        level: `1`,
+        levelName: `提取訊息`,
+        levelClass: `pirls-1`,
+        question: `作者翻查動物百科後，得知白頭翁的求偶季節是在哪幾個月？`,
+        options: [
+          `三到五月`,
+          `一到三月`,
+          `六到八月`,
+          `九到十一月`
+        ],
+        correct: 0, // A
+        paraRef: `第 3 自然段`,
+        explanation: `課文第 3 自然段提到：「翻了動物百科後才知道，原來，三到五月是白頭翁的求偶季節。」`
+      },
+      {
+        id: 4,
+        level: `1`,
+        levelName: `提取訊息`,
+        levelClass: `pirls-1`,
+        question: `在求偶期間，阿白在微亮的天色中會唱出什麼樣的歌聲？`,
+        options: [
+          `「巧克力」`,
+          `「唧唧唧」`,
+          `「不理不理」`,
+          `「咕嚕咕嚕」`
+        ],
+        correct: 2, // C
+        paraRef: `第 1 自然段`,
+        explanation: `課文第 1 自然段描寫阿白在微亮天色中唱著「不理不理」；「唧唧唧」是保護幼鳥時的叫聲（第 6 段），「巧克力」是夏末唱回的招牌三連音（第 7 段）。`
+      },
+
+      // Level 2: 推論訊息 (Ans: C, A, D, B)
+      {
+        id: 5,
+        level: `2`,
+        levelName: `推論訊息`,
+        levelClass: `pirls-2`,
+        question: `作者為什麼形容求偶中的阿白「像林間的舞者，又像動力十足的戰鬥機」？`,
+        options: [
+          `因為阿白的羽毛顏色像軍用飛機一樣鮮豔`,
+          `因為阿白會飛到高空再俯衝下來捉蟲吃`,
+          `因為牠放低身體、展開尾羽成一直線，快速振翅與碎步走動，兼具舞姿美感與力量速度感`,
+          `因為阿白每天都在樹枝上和同伴比賽飛行`
+        ],
+        correct: 2, // C
+        paraRef: `第 2 自然段`,
+        explanation: `第 2 自然段具體描繪牠的求偶動作：頭、身、尾成一直線，快速振動雙翅、雙腳碎步走動，動作既優雅又充滿動感與衝勁，因此像舞者又像戰鬥機。`
+      },
+      {
+        id: 6,
+        level: `2`,
+        levelName: `推論訊息`,
+        levelClass: `pirls-2`,
+        question: `鳥巢外側的樹枝夾著一條細長的塑膠碎片，推論其最可能的原因是什麼？`,
+        options: [
+          `阿白就地取材築巢，將環境中的塑膠碎片當成築巢材料、裝飾或玩具`,
+          `鄰居故意把塑膠垃圾塞進陽臺的鳥巢裡`,
+          `鳥巢快要散開了，作者用塑膠碎片幫忙綁緊`,
+          `塑膠碎片是阿白帶回來當作晚餐的食物`
+        ],
+        correct: 0, // A
+        paraRef: `第 5 自然段`,
+        explanation: `課文第 5 自然段提到「不知道是不是阿白特別喜歡它？」，從鳥類築巢習慣推論，可能是阿白在附近就地取材，拿來築巢、裝飾或當玩具。`
+      },
+      {
+        id: 7,
+        level: `2`,
+        levelName: `推論訊息`,
+        levelClass: `pirls-2`,
+        question: `自從有了幼鳥後，阿白為什麼突然變得很凶，只要人一靠近就「一飛沖天」並大聲叫？`,
+        options: [
+          `因為阿白生病了，感到很不舒服`,
+          `因為陽臺空間太小，阿白想趕快搬家`,
+          `因為夏天天氣太炎熱，讓阿白心情煩躁`,
+          `因為牠要保護剛出生的幼鳥，用飛行和叫聲警告人不要靠近`
+        ],
+        correct: 3, // D
+        paraRef: `第 6 自然段`,
+        explanation: `第 6 自然段寫出阿白「用短促的叫聲警告，好像隨時要衝下來啄我」，這是親鳥護巢、保護幼鳥不被天敵或人類打擾的本能行為。`
+      },
+      {
+        id: 8,
+        level: `2`,
+        levelName: `推論訊息`,
+        levelClass: `pirls-2`,
+        question: `課文中作者觀察鳥巢裡的蛋時，為什麼要用「望遠鏡」而不是直接走近撥開樹枝看？`,
+        options: [
+          `因為陽臺的欄杆太高，作者看不見樹枝`,
+          `為了不打擾正在孵蛋與育雛的親鳥，避免親鳥受驚嚇而棄巢`,
+          `因為作者剛好新買了一副望遠鏡想試用`,
+          `因為樹枝上長滿了刺，作者不敢走過去`
+        ],
+        correct: 1, // B
+        paraRef: `第 5 自然段`,
+        explanation: `親鳥在孵蛋或照顧雛鳥時若受到近距離驚擾，可能會棄巢而去導致蛋或幼鳥失去照顧，因此作者貼心地保持距離，改用望遠鏡觀察。`
+      },
+
+      // Level 3: 詮釋整合 (Ans: A, C, D, B)
+      {
+        id: 9,
+        level: `3`,
+        levelName: `詮釋整合`,
+        levelClass: `pirls-3`,
+        question: `《阿白觀察記》整篇課文主要採用哪一種文章結構來組織段落？`,
+        options: [
+          `因果式結構（起因 → 經過 → 結果）`,
+          `總分總結構（總起 → 分述 → 總結）`,
+          `四季循環結構（春 → 夏 → 秋 → 冬）`,
+          `空間移動結構（客廳 → 陽臺 → 公園）`
+        ],
+        correct: 0, // A
+        paraRef: `第 1～7 自然段`,
+        explanation: `課文清楚依照「起因（第 1 段：被吵醒而決定觀察）→ 經過（第 2～6 段：求偶、築巢、護幼）→ 結果（第 7 段：離巢與想念）」的因果結構敘寫。`
+      },
+      {
+        id: 10,
+        level: `3`,
+        levelName: `詮釋整合`,
+        levelClass: `pirls-3`,
+        question: `阿白的叫聲從求偶時的「不理不理」，到夏末唱回招牌三連音「巧克力」，這樣的轉變說明了什麼？`,
+        options: [
+          `阿白經過一個夏天學會了新的歌曲`,
+          `阿白因為很想吃巧克力才改變叫聲`,
+          `求偶期的叫聲是為了吸引母鳥而特別賣力表現，育雛結束後便恢復平時的叫聲`,
+          `阿白忘記自己原本在春天唱的歌了`
+        ],
+        correct: 2, // C
+        paraRef: `第 1、3、7 自然段`,
+        explanation: `整合第 3 段「為了吸引母鳥，公鳥會賣力的表演」與第 7 段「唱回招牌三連音『巧克力』─與求偶時不同」，可知叫聲會隨求偶與平日狀態而改變。`
+      },
+      {
+        id: 11,
+        level: `3`,
+        levelName: `詮釋整合`,
+        levelClass: `pirls-3`,
+        question: `下列哪一個課文句子主要運用了「靜態描寫」，呈現景物靜止的外觀狀態？`,
+        options: [
+          `牠快速振動微微張開的雙翅，雙腳碎步走動。`,
+          `只要我一靠近，牠立即「一飛沖天」，一邊在空中繞圈。`,
+          `兩隻鳥每天忙進忙出，用嘴把乾草來回穿過樹枝。`,
+          `鳥巢裡頭有三顆帶著巧克力色斑點的蛋。`
+        ],
+        correct: 3, // D
+        paraRef: `第 5 自然段`,
+        explanation: `「鳥巢裡頭有三顆帶著巧克力色斑點的蛋」描寫物體靜止的模樣與顏色特徵，屬於靜態描寫；其餘三個選項都捕捉了動作變化，屬於動態描寫。`
+      },
+      {
+        id: 12,
+        level: `3`,
+        levelName: `詮釋整合`,
+        levelClass: `pirls-3`,
+        question: `課文第 1 段描寫阿白「穿著灰色上衣，灰綠色夾克，頭上還戴著一頂白色毛帽」，這裡同時運用了哪些寫作技巧？`,
+        options: [
+          `設問修辭與動態描寫`,
+          `擬人修辭與視覺摹寫`,
+          `遞進複句與聽覺摹寫`,
+          `類疊修辭與觸覺摹寫`
+        ],
+        correct: 1, // B
+        paraRef: `第 1 自然段`,
+        explanation: `作者將白頭翁身上的羽毛顏色比擬為人類穿的「上衣、夾克、毛帽」（擬人），並細膩寫出眼睛所見的色彩搭配（視覺摹寫）。`
+      },
+
+      // Level 4: 比較評估 (Ans: D, A, B, C)
+      {
+        id: 13,
+        level: `4`,
+        levelName: `比較評估`,
+        levelClass: `pirls-4`,
+        question: `課文第 1 段作者被吵醒時嘆氣說「唉！」，第 7 段在阿白不告而別後卻「忍不住想念起牠們」，作者心情轉變的原因是什麼？`,
+        options: [
+          `因為少了鳥叫當鬧鐘，作者每天都會睡過頭`,
+          `因為作者原本就不喜歡在安靜的早晨睡覺`,
+          `因為陽臺突然變得太安靜，讓作者感到害怕`,
+          `因為長期觀察阿白的求偶與育雛，培養出深厚感情並體會到觀察生態的樂趣`
+        ],
+        correct: 3, // D
+        paraRef: `第 1、7 自然段`,
+        explanation: `從一開始被「擾人的鬧鐘」吵醒的無奈，到持續參與觀察阿白成家育雛的點滴，作者對阿白一家日久生情，因此格外想念觀察的樂趣。`
+      },
+      {
+        id: 14,
+        level: `4`,
+        levelName: `比較評估`,
+        levelClass: `pirls-4`,
+        question: `課文中阿白的鳥巢夾著一條細長的塑膠碎片，這件事帶給我們什麼關於環境保護的省思？`,
+        options: [
+          `人類棄置的塑膠垃圾已進入鳥類生活圈，可能危害幼鳥安全，我們應減塑並妥善回收`,
+          `塑膠碎片防水又耐用，我們可以多放塑膠條在樹上給小鳥築巢`,
+          `小鳥很喜歡塑膠玩具，環境中有塑膠垃圾其實沒關係`,
+          `只有陽臺上的鳥會撿塑膠，森林裡的動物完全不受影響`
+        ],
+        correct: 0, // A
+        paraRef: `第 5 自然段`,
+        explanation: `塑膠碎片出現在鳥巢裡，反映人造垃圾容易被動物誤當建材或誤食，甚至纏繞幼鳥造成危險；這提醒我們維護環境整潔、愛護生態。`
+      },
+      {
+        id: 15,
+        level: `4`,
+        levelName: `比較評估`,
+        levelClass: `pirls-4`,
+        question: `讀完《阿白觀察記》後，如果家裡陽臺也有野鳥來築巢，哪一種做法最符合「尊重與珍惜生命」的態度？`,
+        options: [
+          `每天用手機開閃光燈近距離拍攝鳥蛋`,
+          `保持適當距離安靜觀察，不隨意觸摸鳥巢或驚嚇親鳥`,
+          `等幼鳥出生後抓進鳥籠裡，自己帶回家當寵物養`,
+          `嫌鳥叫聲太吵，趁親鳥飛走時把鳥巢清掉`
+        ],
+        correct: 1, // B
+        paraRef: `第 5、6 自然段與主旨`,
+        explanation: `本課主旨是培養尊重與珍惜生命的態度。學習作者用望遠鏡遠距觀察、不越雷池一步打擾親鳥育雛，才是最友善的對待方式。`
+      },
+      {
+        id: 16,
+        level: `4`,
+        levelName: `比較評估`,
+        levelClass: `pirls-4`,
+        question: `在這篇觀察記中，作者除了用眼睛仔細觀察，還做了哪一項行動讓自己的紀錄變得更深入且具科學知識？`,
+        options: [
+          `完全憑自己的想像猜測阿白為什麼跳舞`,
+          `隨便聽別人說說就相信白頭翁的習性`,
+          `主動翻查動物百科，印證觀察到的求偶行為與季節`,
+          `把阿白抓起來量體重並記錄羽毛長度`
+        ],
+        correct: 2, // C
+        paraRef: `第 3 自然段`,
+        explanation: `當作者對阿白特別的歌聲和舞姿感到好奇時，主動「翻了動物百科」查證三到五月是求偶季，將實際觀察與知識查證結合，非常值得學習！`
+      }
+    ];
+
+    const BIRD_CALLS = [
+      `「啾！啾！」清晨報到`,
+      `「不理不理」求偶情歌`,
+      `「唧唧唧！」護雛警報`,
+      `「巧克力」招牌三連音`
+    ];
+
+    // =========================================================
+    // Application State
+    // =========================================================
+    let appState = {
+      activeTab: 1,
+      revealedCards: [],      // array of paragraph numbers [1..7]
+      matching: {
+        causeRange: ``,
+        causeMain: ``,
+        processRange: ``,
+        processMain: ``,
+        resultRange: ``,
+        resultMain: ``,
+        checked: false,
+        allCorrect: false
+      },
+      quizAnswers: {},        // { "1": 1, "2": 3, ... }
+      quizFilter: `all`,
+      scoreCalculated: false,
+      birdCallIndex: 1,
+      motionCompare: `static`
+    };
+
+    // =========================================================
+    // Persistence Helpers (notebookAppApi)
+    // =========================================================
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors silently in standalone mode
+      }
+    }
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              activeTab: typeof saved.activeTab === `number` ? saved.activeTab : 1,
+              revealedCards: Array.isArray(saved.revealedCards) ? saved.revealedCards : [],
+              matching: saved.matching && typeof saved.matching === `object` ? {
+                causeRange: saved.matching.causeRange || ``,
+                causeMain: saved.matching.causeMain || ``,
+                processRange: saved.matching.processRange || ``,
+                processMain: saved.matching.processMain || ``,
+                resultRange: saved.matching.resultRange || ``,
+                resultMain: saved.matching.resultMain || ``,
+                checked: Boolean(saved.matching.checked),
+                allCorrect: Boolean(saved.matching.allCorrect)
+              } : appState.matching,
+              quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === `object` ? saved.quizAnswers : {},
+              quizFilter: typeof saved.quizFilter === `string` ? saved.quizFilter : `all`,
+              scoreCalculated: Boolean(saved.scoreCalculated),
+              birdCallIndex: typeof saved.birdCallIndex === `number` ? saved.birdCallIndex : 1,
+              motionCompare: saved.motionCompare === `dynamic` ? `dynamic` : `static`
+            };
+          }
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+    }
+
+    // =========================================================
+    // UI Rendering & Interactions
+    // =========================================================
+    function updateHUD() {
+      const cardsEl = document.getElementById(`hud-cards-count`);
+      if (cardsEl) {
+        cardsEl.textContent = `${appState.revealedCards.length} / 7`;
+      }
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      const quizEl = document.getElementById(`hud-quiz-count`);
+      if (quizEl) {
+        quizEl.textContent = `${answeredCount} / 16`;
+      }
+
+      const hintEl = document.getElementById(`quiz-unanswered-hint`);
+      if (hintEl) {
+        hintEl.textContent = `目前已完成 ${answeredCount} / 16 題，隨時可計算總分或重新測驗。`;
+      }
+
+      const matchEl = document.getElementById(`hud-match-status`);
+      if (matchEl) {
+        if (!appState.matching.checked) {
+          matchEl.textContent = `尚未檢查`;
+        } else if (appState.matching.allCorrect) {
+          matchEl.textContent = `全對過關 ★`;
+        } else {
+          matchEl.textContent = `尚待修正`;
+        }
+      }
+    }
+
+    function switchTab(tabIndex) {
+      appState.activeTab = tabIndex;
+      for (let i = 1; i <= 3; i++) {
+        const btn = document.getElementById(`tab-btn-${i}`);
+        const panel = document.getElementById(`panel-${i}`);
+        const isCurrent = i === tabIndex;
+        if (btn) {
+          btn.setAttribute(`aria-selected`, isCurrent ? `true` : `false`);
+        }
+        if (panel) {
+          if (isCurrent) {
+            panel.classList.add(`is-active`);
+          } else {
+            panel.classList.remove(`is-active`);
+          }
+        }
+      }
+      saveAppState();
+    }
+
+    function cycleBirdCall() {
+      appState.birdCallIndex = (appState.birdCallIndex + 1) % BIRD_CALLS.length;
+      const textEl = document.getElementById(`mascot-call-text`);
+      if (textEl) {
+        textEl.textContent = BIRD_CALLS[appState.birdCallIndex];
+      }
+      saveAppState();
+    }
+
+    // Module 1: Render Paragraph Cards
+    function renderParagraphCards() {
+      const container = document.getElementById(`para-cards-container`);
+      if (!container) return;
+
+      container.innerHTML = PARAGRAPH_CARDS.map((card) => {
+        const isExpanded = appState.revealedCards.includes(card.num);
+        const keywordsHtml = card.keywords.map((kw) => `<span class="kw-chip">${kw}</span>`).join(``);
+        return `
+          <button type="button" class="para-card" id="para-card-${card.num}" aria-expanded="${isExpanded ? `true` : `false`}" onclick="toggleParagraphCard(${card.num})">
+            <div class="para-card-top">
+              <span class="para-brick-badge">🧱 第 ${card.num} 段</span>
+              <span class="para-stage-tag ${card.stageClass}">${card.stage}</span>
+            </div>
+            <h3 class="para-prompt-title">${card.prompt}</h3>
+            <span class="para-hint-cue">${isExpanded ? `▲ 點擊收合段落大意` : `▼ 點擊翻開查看段落大意`}</span>
+            <div class="para-answer-box">
+              <div>${card.summary}</div>
+              <div class="para-keyword-chips">${keywordsHtml}</div>
+            </div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function toggleParagraphCard(num) {
+      const idx = appState.revealedCards.indexOf(num);
+      if (idx === -1) {
+        appState.revealedCards.push(num);
+      } else {
+        appState.revealedCards.splice(idx, 1);
+      }
+      renderParagraphCards();
+      updateHUD();
+      saveAppState();
+    }
+
+    function toggleAllParagraphs(expandAll) {
+      if (expandAll) {
+        appState.revealedCards = [1, 2, 3, 4, 5, 6, 7];
+      } else {
+        appState.revealedCards = [];
+      }
+      renderParagraphCards();
+      updateHUD();
+      saveAppState();
+    }
+
+    // Module 1: Matching Logic
+    function syncMatchingDOMFromState() {
+      const ids = [
+        [`sel-range-cause`, `causeRange`],
+        [`sel-main-cause`, `causeMain`],
+        [`sel-range-process`, `processRange`],
+        [`sel-main-process`, `processMain`],
+        [`sel-range-result`, `resultRange`],
+        [`sel-main-result`, `resultMain`]
+      ];
+      ids.forEach(([elId, key]) => {
+        const el = document.getElementById(elId);
+        if (el) el.value = appState.matching[key] || ``;
+      });
+      if (appState.matching.checked) {
+        evaluateMatchingUI(false);
+      }
+    }
+
+    function onMatchInputChange() {
+      const readVal = (id) => {
+        const el = document.getElementById(id);
+        return el ? el.value : ``;
+      };
+      appState.matching.causeRange = readVal(`sel-range-cause`);
+      appState.matching.causeMain = readVal(`sel-main-cause`);
+      appState.matching.processRange = readVal(`sel-range-process`);
+      appState.matching.processMain = readVal(`sel-main-process`);
+      appState.matching.resultRange = readVal(`sel-range-result`);
+      appState.matching.resultMain = readVal(`sel-main-result`);
+      appState.matching.checked = false;
+      appState.matching.allCorrect = false;
+      clearMatchingFeedbackUI();
+      updateHUD();
+      saveAppState();
+    }
+
+    function clearMatchingFeedbackUI() {
+      [`cause`, `process`, `result`].forEach((stage) => {
+        const row = document.getElementById(`match-row-${stage}`);
+        const fb = document.getElementById(`match-fb-${stage}`);
+        if (row) row.classList.remove(`is-correct`, `is-wrong`);
+        if (fb) {
+          fb.className = `matching-feedback`;
+          fb.textContent = ``;
+        }
+      });
+      const summary = document.getElementById(`matching-summary-banner`);
+      if (summary) {
+        summary.className = `matching-summary-banner`;
+        summary.textContent = ``;
+      }
+    }
+
+    function evaluateMatchingUI(shouldSave) {
+      const specs = [
+        {
+          key: `cause`,
+          label: `起因`,
+          rangeVal: appState.matching.causeRange,
+          mainVal: appState.matching.causeMain,
+          expectedRange: `1`,
+          expectedMain: `cause`,
+          okText: `✔ 答對了！第 1 自然段寫作者在清晨被阿白叫聲吵醒並決定開始觀察，正是整篇觀察記的「起因」。`,
+          badText: `✘ 再想一想：「起因」發生在故事最開頭（第 1 自然段），說明作者為何開始觀察阿白。`
+        },
+        {
+          key: `process`,
+          label: `經過`,
+          rangeVal: appState.matching.processRange,
+          mainVal: appState.matching.processMain,
+          expectedRange: `2-6`,
+          expectedMain: `process`,
+          okText: `✔ 答對了！第 2～6 自然段詳細描寫阿白求偶歌舞、築巢產蛋與護雛的過程，是文章的「經過」。`,
+          badText: `✘ 再想一想：「經過」包含觀察白頭翁求偶、築巢、產蛋到護雛的多個階段（第 2～6 自然段）。`
+        },
+        {
+          key: `result`,
+          label: `結果`,
+          rangeVal: appState.matching.resultRange,
+          mainVal: appState.matching.resultMain,
+          expectedRange: `7`,
+          expectedMain: `result`,
+          okText: `✔ 答對了！第 7 自然段寫幼鳥離巢、阿白不告而別，以及作者對這段日子的想念，是文章的「結果」。`,
+          badText: `✘ 再想一想：「結果」位於文章結尾（第 7 自然段），寫阿白一家離開與作者的心情感受。`
+        }
+      ];
+
+      let correctCount = 0;
+      specs.forEach((item) => {
+        const isOk = item.rangeVal === item.expectedRange && item.mainVal === item.expectedMain;
+        if (isOk) correctCount++;
+
+        const row = document.getElementById(`match-row-${item.key}`);
+        const fb = document.getElementById(`match-fb-${item.key}`);
+        if (row) {
+          row.classList.remove(`is-correct`, `is-wrong`);
+          row.classList.add(isOk ? `is-correct` : `is-wrong`);
+        }
+        if (fb) {
+          fb.className = `matching-feedback is-visible ${isOk ? `ok` : `bad`}`;
+          fb.textContent = isOk ? item.okText : item.badText;
+        }
+      });
+
+      appState.matching.checked = true;
+      appState.matching.allCorrect = correctCount === 3;
+
+      const summary = document.getElementById(`matching-summary-banner`);
+      if (summary) {
+        summary.className = `matching-summary-banner is-visible ${correctCount === 3 ? `all-ok` : `has-err`}`;
+        summary.innerHTML = correctCount === 3
+          ? `<span>🎉 太棒了！三個意義段與因果結構完全配對正確！</span><span>得分：3 / 3</span>`
+          : `<span>💡 目前配對正確 ${correctCount} / 3 組，請參考各組提示調整後再檢查一次。</span><span>得分：${correctCount} / 3</span>`;
+      }
+
+      updateHUD();
+      if (shouldSave) saveAppState();
+    }
+
+    function checkMatchingAnswers() {
+      onMatchInputChange();
+      evaluateMatchingUI(true);
+    }
+
+    function resetMatchingAnswers() {
+      appState.matching = {
+        causeRange: ``,
+        causeMain: ``,
+        processRange: ``,
+        processMain: ``,
+        resultRange: ``,
+        resultMain: ``,
+        checked: false,
+        allCorrect: false
+      };
+      syncMatchingDOMFromState();
+      clearMatchingFeedbackUI();
+      updateHUD();
+      saveAppState();
+    }
+
+    // Module 2: PIRLS 4-Level Quiz
+    function renderQuizList() {
+      const container = document.getElementById(`quiz-list-container`);
+      if (!container) return;
+
+      const letters = [`A`, `B`, `C`, `D`];
+      container.innerHTML = QUIZ_QUESTIONS.map((q) => {
+        const userChoice = appState.quizAnswers[String(q.id)];
+        const hasAnswered = typeof userChoice === `number`;
+        const isCorrect = hasAnswered && userChoice === q.correct;
+        const isHidden = appState.quizFilter !== `all` && appState.quizFilter !== q.level;
+
+        const cardStatusClass = hasAnswered ? (isCorrect ? `answered-right` : `answered-wrong`) : ``;
+        const hiddenClass = isHidden ? `is-hidden` : ``;
+
+        const optionsHtml = q.options.map((optText, idx) => {
+          let btnClass = `quiz-opt-btn`;
+          if (hasAnswered) {
+            if (idx === q.correct) {
+              btnClass += ` is-correct-choice`;
+            } else if (idx === userChoice) {
+              btnClass += ` is-wrong-choice`;
+            }
+          }
+          return `
+            <button type="button" class="${btnClass}" ${hasAnswered ? `disabled` : ``} onclick="selectQuizOption(${q.id}, ${idx})">
+              <span class="opt-letter">${letters[idx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const expVisibleClass = hasAnswered ? `is-visible ${isCorrect ? `is-right` : `is-wrong`}` : ``;
+        const expHeadline = isCorrect
+          ? `✔ 答對了！（出自：${q.paraRef}）`
+          : `✘ 答錯了，正確答案是 (${letters[q.correct]})（出自：${q.paraRef}）`;
+
+        return `
+          <article class="quiz-card ${cardStatusClass} ${hiddenClass}" id="quiz-card-${q.id}">
+            <div class="quiz-meta-row">
+              <span class="quiz-num-badge">Q${String(q.id).padStart(2, `0`)}</span>
+              <span class="pirls-badge ${q.levelClass}">PIRLS 層次｜${q.levelName}</span>
+            </div>
+            <h3 class="quiz-question-text">${q.question}</h3>
+            <div class="quiz-options-grid">
+              ${optionsHtml}
+            </div>
+            <div class="quiz-explanation ${expVisibleClass}">
+              <strong>${expHeadline}</strong><br>
+              <span>${q.explanation}</span>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function selectQuizOption(questionId, optionIndex) {
+      const key = String(questionId);
+      if (typeof appState.quizAnswers[key] === `number`) return;
+      appState.quizAnswers[key] = optionIndex;
+
+      // Reset arm state on reset button if user interacts again
+      const resetBtn = document.getElementById(`btn-reset-quiz`);
+      if (resetBtn) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `↺ 重新測驗`;
+      }
+
+      renderQuizList();
+      updateHUD();
+      if (appState.scoreCalculated) {
+        renderScoreboard();
+      }
+      saveAppState();
+    }
+
+    function filterQuizLevel(level, clickedBtn) {
+      appState.quizFilter = level;
+      const allBtns = document.querySelectorAll(`.filter-pill-btn`);
+      allBtns.forEach((btn) => {
+        btn.setAttribute(`aria-pressed`, btn === clickedBtn ? `true` : `false`);
+      });
+      renderQuizList();
+      saveAppState();
+    }
+
+    function calculateQuizScore() {
+      appState.scoreCalculated = true;
+      renderScoreboard();
+      saveAppState();
+    }
+
+    function renderScoreboard() {
+      const box = document.getElementById(`score-result-box`);
+      const numEl = document.getElementById(`score-num-display`);
+      const fracEl = document.getElementById(`score-fraction-display`);
+      const titleEl = document.getElementById(`score-rank-title`);
+      const descEl = document.getElementById(`score-rank-desc`);
+      const breakdownEl = document.getElementById(`level-breakdown-row`);
+      if (!box || !numEl || !fracEl || !titleEl || !descEl || !breakdownEl) return;
+
+      let totalCorrect = 0;
+      const levelCounts = { "1": 0, "2": 0, "3": 0, "4": 0 };
+
+      QUIZ_QUESTIONS.forEach((q) => {
+        const ans = appState.quizAnswers[String(q.id)];
+        if (typeof ans === `number` && ans === q.correct) {
+          totalCorrect++;
+          levelCounts[q.level]++;
+        }
+      });
+
+      const score = Math.round((totalCorrect / QUIZ_QUESTIONS.length) * 100);
+      numEl.textContent = `${score} 分`;
+      fracEl.textContent = `答對 ${totalCorrect} / ${QUIZ_QUESTIONS.length} 題`;
+
+      let rankTitle = ``;
+      let rankDesc = ``;
+      if (score === 100) {
+        rankTitle = `🏆 樂高金磚鳥類大博士`;
+        rankDesc = `滿分通過！你把《阿白觀察記》的細節、推論與生命情懷全部拼進積木腦袋裡了！`;
+      } else if (score >= 85) {
+        rankTitle = `🎖️ 神探積木觀察家`;
+        rankDesc = `表現超級優秀！你的觀察力和望遠鏡一樣敏銳，只差一點點就能拿到滿分金磚！`;
+      } else if (score >= 70) {
+        rankTitle = `🧱 創意樂高小大師`;
+        rankDesc = `很棒的表現！已經掌握課文主要脈絡，可以再回顧錯題的段落解析喔！`;
+      } else if (score >= 50) {
+        rankTitle = `🌱 陽光陽臺見習生`;
+        rankDesc = `繼續加油！建議先到「模組一」翻開自然段卡片複習一遍，再來挑戰！`;
+      } else {
+        rankTitle = `🔍 好奇積木小萌新`;
+        rankDesc = `別灰心！還沒寫完的題目可以繼續作答，也可以到「模組三」看心智圖總整理再試一次！`;
+      }
+
+      titleEl.textContent = rankTitle;
+      descEl.textContent = rankDesc;
+      breakdownEl.innerHTML = `
+        <span class="level-stat-pill">提取訊息：${levelCounts["1"]} / 4</span>
+        <span class="level-stat-pill">推論訊息：${levelCounts["2"]} / 4</span>
+        <span class="level-stat-pill">詮釋整合：${levelCounts["3"]} / 4</span>
+        <span class="level-stat-pill">比較評估：${levelCounts["4"]} / 4</span>
+      `;
+      box.classList.add(`is-visible`);
+    }
+
+    // Inline two-step confirmation (no confirm() dialog per defensive JS rules)
+    function handleResetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `⚠️ 再點一次確認清空重測`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `↺ 重新測驗`;
+
+      appState.quizAnswers = {};
+      appState.scoreCalculated = false;
+
+      const box = document.getElementById(`score-result-box`);
+      if (box) box.classList.remove(`is-visible`);
+
+      renderQuizList();
+      updateHUD();
+      saveAppState();
+    }
+
+    // Module 3: Static vs Dynamic Compare Switcher
+    function showMotionCompare(mode) {
+      appState.motionCompare = mode;
+      const staticBtn = document.getElementById(`btn-mode-static`);
+      const dynamicBtn = document.getElementById(`btn-mode-dynamic`);
+      const panel = document.getElementById(`motion-compare-panel`);
+
+      if (staticBtn && dynamicBtn) {
+        if (mode === `static`) {
+          staticBtn.className = `lego-btn lego-btn-primary`;
+          dynamicBtn.className = `lego-btn lego-btn-neutral`;
+        } else {
+          staticBtn.className = `lego-btn lego-btn-neutral`;
+          dynamicBtn.className = `lego-btn lego-btn-primary`;
+        }
+      }
+
+      if (panel) {
+        if (mode === `static`) {
+          panel.innerHTML = `
+            <strong style="color: var(--primary); font-size: 1.1rem;">🥚 靜態描寫：描寫景物靜止的狀態（形狀、顏色、位置）</strong>
+            <p class="tech-quote">例句 1：「鳥巢裡頭有三顆帶著巧克力色斑點的蛋。」</p>
+            <p class="tech-quote">例句 2：「鳥巢外側的樹枝夾著一條細長的塑膠碎片。」</p>
+            <span style="color: var(--on-surface-variant);">💡 寫作小秘訣：像拍一張定格照片，看清楚顏色、花紋與物品擺放的位置。</span>
+          `;
+        } else {
+          panel.innerHTML = `
+            <strong style="color: var(--secondary); font-size: 1.1rem;">🕊️ 動態描寫：捕捉物體的活動變化（動作、速度、路線）</strong>
+            <p class="tech-quote">例句 1：「牠站在細枝上，放低身體，展開尾羽，頭、身、尾成一直線……快速振動微微張開的雙翅，雙腳碎步走動。」</p>
+            <p class="tech-quote">例句 2：「只要我一靠近，牠立即『一飛沖天』，一邊在空中繞圈，一邊唧唧唧的大聲叫。」</p>
+            <span style="color: var(--on-surface-variant);">💡 寫作小秘訣：善用連續動詞（放低、展開、振動、碎步、繞圈），像拍一段短影片！</span>
+          `;
+        }
+      }
+      saveAppState();
+    }
+
+    // =========================================================
+    // Startup & Initialization
+    // =========================================================
+    async function initApp() {
+      await loadAppState();
+
+      // Restore Mascot Call
+      const callTextEl = document.getElementById(`mascot-call-text`);
+      if (callTextEl) {
+        callTextEl.textContent = BIRD_CALLS[appState.birdCallIndex % BIRD_CALLS.length];
+      }
+
+      // Render Module 1
+      renderParagraphCards();
+      syncMatchingDOMFromState();
+
+      // Render Module 2
+      const filterBtns = document.querySelectorAll(`.filter-pill-btn`);
+      filterBtns.forEach((btn) => {
+        const isMatch = (appState.quizFilter === `all` && btn.textContent.includes(`全部`)) ||
+                        (appState.quizFilter === `1` && btn.textContent.includes(`提取`)) ||
+                        (appState.quizFilter === `2` && btn.textContent.includes(`推論`)) ||
+                        (appState.quizFilter === `3` && btn.textContent.includes(`詮釋`)) ||
+                        (appState.quizFilter === `4` && btn.textContent.includes(`比較`));
+        btn.setAttribute(`aria-pressed`, isMatch ? `true` : `false`);
+      });
+      renderQuizList();
+      if (appState.scoreCalculated) {
+        renderScoreboard();
+      }
+
+      // Render Module 3 interactive panel
+      showMotionCompare(appState.motionCompare);
+
+      // Restore Active Tab & HUD
+      switchTab(appState.activeTab);
+      updateHUD();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

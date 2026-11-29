@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>402國語互動學習網</title>
+    <!-- 引入圓潤可愛的繁體中文字體 -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- 引入輕量級灑花特效套件 canvas-confetti -->
+    <script src="https://jsdelivr.net"></script>
+    <style>
+        :root {
+            --bg-color: #F7F5F0;   /* 莫蘭迪燕麥奶底色 */
+            --dot-color: #E2DDD5;  /* 莫蘭迪暖灰點點 */
+        }
+
+        body {
+            font-family: "Zen Maru Gothic", "Microsoft JhengHei", "微軟正黑體", sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(var(--dot-color) 2px, transparent 2px);
+            background-size: 28px 28px;
+            color: #4A4A4A;
+            margin: 0;
+            padding: 40px 20px 60px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* 標題區塊：莫蘭迪溫柔貼紙質感 */
+        .header-box {
+            background: #FFFFFF;
+            border: 4px dashed #C89B8B; /* 莫蘭迪陶土粉 */
+            border-radius: 30px;
+            padding: 28px 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 0 #E5D4CE;
+            position: relative;
+        }
+
+        h1 {
+            color: #6B7B8C; /* 莫蘭迪霧霾藍灰 */
+            font-size: 2.3em;
+            margin: 0 0 14px 0;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .title-icon {
+            font-size: 1.3em;
+            filter: drop-shadow(0 3px 2px rgba(0,0,0,0.1));
+        }
+
+        p.subtitle {
+            font-size: 1.15em;
+            font-weight: 700;
+            margin: 0;
+            background: #EAEFE9; /* 莫蘭迪極淺鼠尾草綠 */
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 22px;
+            border-radius: 50px;
+            color: #5F7A6A; /* 莫蘭迪深鼠尾草綠 */
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 24px;
+        }
+
+        /* 基礎卡片樣式：立體按鈕風格 */
+        .lesson-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-width: 3px;
+            border-style: solid;
+            border-radius: 24px;
+            padding: 26px 18px;
+            text-decoration: none;
+            font-size: 1.3em;
+            font-weight: 900;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* 懸停時的彈跳效果 */
+        .lesson-card:hover {
+            transform: translateY(-8px) scale(1.03);
+        }
+
+        .lesson-card:active {
+            transform: translateY(2px);
+        }
+
+        /* 放大版課程專屬 Emoji 圖示 */
+        .lesson-emoji {
+            font-size: 3em;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: drop-shadow(0 4px 4px rgba(0,0,0,0.08));
+        }
+
+        .lesson-card:hover .lesson-emoji {
+            transform: scale(1.18) rotate(-6deg);
+        }
+
+        .lesson-num {
+            font-size: 0.7em;
+            color: #FFFFFF;
+            padding: 4px 16px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 0 rgba(0,0,0,0.08);
+        }
+
+        /* =========================================
+           6種「莫蘭迪高級質感色系」循環套用
+           ========================================= */
+
+        /* 色系 1：莫蘭迪煙燻粉 (Dusty Rose) */
+        .lesson-card:nth-child(6n+1) {
+            border-color: #D4A3A8;
+            color: #7A4B51;
+            background-color: #F7EFEF;
+            box-shadow: 0 6px 0 #D4A3A8;
+        }
+        .lesson-card:nth-child(6n+1) .lesson-num { background: #B87D84; }
+        .lesson-card:nth-child(6n+1):hover { background-color: #F1E2E3; }
+
+        /* 色系 2：莫蘭迪霧霾藍 (Haze Blue) */
+        .lesson-card:nth-child(6n+2) {
+            border-color: #9BB2C4;
+            color: #465E70;
+            background-color: #EEF3F6;
+            box-shadow: 0 6px 0 #9BB2C4;
+        }
+        .lesson-card:nth-child(6n+2) .lesson-num { background: #7692A8; }
+        .lesson-card:nth-child(6n+2):hover { background-color: #E0E9EF; }
+
+        /* 色系 3：莫蘭迪鼠尾草綠 (Sage Green) */
+        .lesson-card:nth-child(6n+3) {
+            border-color: #A3B8A8;
+            color: #496150;
+            background-color: #EFF4F0;
+            box-shadow: 0 6px 0 #A3B8A8;
+        }
+        .lesson-card:nth-child(6n+3) .lesson-num { background: #7D9984; }
+        .lesson-card:nth-child(6n+3):hover { background-color: #E2ECE4; }
+
+        /* 色系 4：莫蘭迪暖杏薑黃 (Muted Mustard) */
+        .lesson-card:nth-child(6n+4) {
+            border-color: #D6BC8B;
+            color: #786035;
+            background-color: #F8F3EA;
+            box-shadow: 0 6px 0 #D6BC8B;
+        }
+        .lesson-card:nth-child(6n+4) .lesson-num { background: #BA9B65; }
+        .lesson-card:nth-child(6n+4):hover { background-color: #F1E8D7; }
+
+        /* 色系 5：莫蘭迪香芋灰紫 (Muted Lavender) */
+        .lesson-card:nth-child(6n+5) {
+            border-color: #B6A8C4;
+            color: #5A4B69;
+            background-color: #F3F0F6;
+            box-shadow: 0 6px 0 #B6A8C4;
+        }
+        .lesson-card:nth-child(6n+5) .lesson-num { background: #9381A6; }
+        .lesson-card:nth-child(6n+5):hover { background-color: #E7E1EE; }
+
+        /* 色系 6：莫蘭迪焦糖奶茶 (Terracotta Milk Tea) */
+        .lesson-card:nth-child(6n+6) {
+            border-color: #CCA593;
+            color: #734E3E;
+            background-color: #F7F0EC;
+            box-shadow: 0 6px 0 #CCA593;
+        }
+        .lesson-card:nth-child(6n+6) .lesson-num { background: #B0826D; }
+        .lesson-card:nth-child(6n+6):hover { background-color: #EFE2DC; }
+
+        /* 卡片右上角可愛小星星裝飾 */
+        .lesson-card::after {
+            content: "✨";
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            font-size: 0.9em;
+            opacity: 0.55;
+            transition: transform 0.3s ease;
+        }
+
+        .lesson-card:hover::after {
+            transform: rotate(25deg) scale(1.3);
+            opacity: 1;
+        }
+
+        /* 手機版微調 */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.75em; }
+            p.subtitle { font-size: 0.98em; }
+            .grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+            .lesson-card { padding: 20px 12px; font-size: 1.15em; }
+            .lesson-emoji { font-size: 2.5em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-box">
+            <h1>
+                <span class="title-icon">🎨</span>
+                402國語科課文互動學習網
+                <span class="title-icon">📚</span>
+            </h1>
+            <p class="subtitle">
+                <span style="font-size: 1.3em;">🚀</span>
+                請點選下方課次，開始進行段落結構釐清與四層次閱讀測驗！
+            </p>
+        </div>
+
+        <div class="grid">
+            <a href="lesson1.html" class="lesson-card">
+                <span class="lesson-emoji">📖</span>
+                <span class="lesson-num">第一課</span>
+                請修改為第一課課名
+            </a>
+            <a href="lesson2.html" class="lesson-card">
+                <span class="lesson-emoji">✏️</span>
+                <span class="lesson-num">第二課</span>
+                請修改為第二課課名
+            </a>
+            <a href="lesson3.html" class="lesson-card">
+                <span class="lesson-emoji">🌱</span>
+                <span class="lesson-num">第三課</span>
+                請修改為第三課課名
+            </a>
+            <a href="lesson4.html" class="lesson-card">
+                <span class="lesson-emoji">🌈</span>
+                <span class="lesson-num">第四課</span>
+                請修改為第四課課名
+            </a>
+            <a href="lesson5.html" class="lesson-card">
+                <span class="lesson-emoji">🎈</span>
+                <span class="lesson-num">第五課</span>
+                請修改為第五課課名
+            </a>
+            <a href="lesson6.html" class="lesson-card">
+                <span class="lesson-emoji">🧭</span>
+                <span class="lesson-num">第六課</span>
+                請修改為第六課課名
+            </a>
+            <a href="lesson7.html" class="lesson-card">
+                <span class="lesson-emoji">🧩</span>
+                <span class="lesson-num">第七課</span>
+                請修改為第七課課名
+            </a>
+            <a href="lesson8.html" class="lesson-card">
+                <span class="lesson-emoji">🦉</span>
+                <span class="lesson-num">第八課</span>
+                請修改為第八課課名
+            </a>
+            <a href="lesson9.html" class="lesson-card">
+                <span class="lesson-emoji">🌟</span>
+                <span class="lesson-num">第九課</span>
+               阿白觀察記
+            </a>
+            <a href="lesson10.html" class="lesson-card">
+                <span class="lesson-emoji">🐭</span>
+                <span class="lesson-num">第十課</span>
+                老鼠嫁女兒
+            </a>
+            <a href="lesson11.html" class="lesson-card">
+                <span class="lesson-emoji">🥣</span>
+                <span class="lesson-num">第十一課</span>
+                豆粥婆婆
+            </a>
+            <a href="lesson12.html" class="lesson-card">
+                <span class="lesson-emoji">👒</span>
+                <span class="lesson-num">第十二課</span>
+                戴斗笠的地藏
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // 為所有課程卡片綁定點擊灑花特效
