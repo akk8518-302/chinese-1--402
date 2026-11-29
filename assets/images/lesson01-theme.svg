@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220">
+  <defs>
+    <linearGradient id="sky1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A8DADC"/>
+      <stop offset="100%" stop-color="#F1FAEE"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="220" rx="20" fill="url(#sky1)"/>
+  <!-- Sun -->
+  <circle cx="330" cy="52" r="28" fill="#FFCA3A" stroke="#F4A261" stroke-width="4"/>
+  <!-- Clouds (Lego-like rounded blocks) -->
+  <rect x="42" y="34" width="68" height="26" rx="13" fill="#FFF" opacity="0.9"/>
+  <rect x="58" y="22" width="36" height="20" rx="10" fill="#FFF" opacity="0.9"/>
+  <rect x="190" y="44" width="58" height="22" rx="11" fill="#FFF" opacity="0.85"/>
+  <!-- Rolling Hills -->
+  <path d="M0 160 Q100 120 220 155 T400 145 L400 220 L0 220 Z" fill="#8AC926"/>
+  <path d="M0 180 Q150 150 280 175 T400 170 L400 220 L0 220 Z" fill="#52B788"/>
+  <!-- Paper Kite (追風的紙鳶) -->
+  <g transform="translate(175, 58) rotate(-15)">
+    <polygon points="35,0 70,40 35,85 0,40" fill="#FF595E" stroke="#C9184A" stroke-width="3"/>
+    <polygon points="35,0 70,40 35,40" fill="#FFCA3A"/>
+    <polygon points="35,40 0,40 35,85" fill="#1982C4"/>
+    <line x1="35" y1="0" x2="35" y2="85" stroke="#FFF" stroke-width="2.5"/>
+    <line x1="0" y1="40" x2="70" y2="40" stroke="#FFF" stroke-width="2.5"/>
+    <!-- Tail -->
+    <path d="M 35 85 Q 50 110 25 130 Q 45 150 30 170" fill="none" stroke="#FFCA3A" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Kite String -->
+  <path d="M 185 110 Q 130 145 95 178" fill="none" stroke="#457B9D" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <!-- Cute Lego Child Silhouette -->
+  <rect x="76" y="154" width="26" height="32" rx="6" fill="#1982C4" stroke="#0F4C81" stroke-width="2.5"/>
+  <rect x="78" y="132" width="22" height="22" rx="6" fill="#FFCA3A" stroke="#E09F3E" stroke-width="2.5"/>
+</svg>

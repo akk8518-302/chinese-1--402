@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220">
+  <defs>
+    <linearGradient id="sky6" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#BDE0FE"/>
+      <stop offset="100%" stop-color="#F1FAEE"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="220" rx="20" fill="url(#sky6)"/>
+  <!-- Sun & Clouds -->
+  <circle cx="62" cy="52" r="24" fill="#FFCA3A" stroke="#F4A261" stroke-width="3"/>
+  <rect x="112" y="34" width="60" height="22" rx="11" fill="#FFF" opacity="0.9"/>
+  <rect x="200" y="26" width="52" height="20" rx="10" fill="#FFF" opacity="0.85"/>
+  <!-- River (Zhuoshui River) -->
+  <path d="M0 170 Q110 155 210 175 T400 165 L400 220 L0 220 Z" fill="#4EA8DE"/>
+  <!-- Xiluo Bridge (Left) -->
+  <rect x="28" y="156" width="14" height="30" rx="3" fill="#ADB5BD"/>
+  <rect x="86" y="156" width="14" height="30" rx="3" fill="#ADB5BD"/>
+  <rect x="144" y="156" width="14" height="30" rx="3" fill="#ADB5BD"/>
+  <rect x="14" y="148" width="166" height="10" rx="4" fill="#E63946"/>
+  <path d="M22 148 Q45 112 68 148 M68 148 Q91 112 114 148 M114 148 Q137 112 160 148" fill="none" stroke="#FF595E" stroke-width="6" stroke-linecap="round"/>
+  <!-- Taipei 101 (Right, Lego stacked trapezoids) -->
+  <rect x="280" y="144" width="56" height="46" rx="4" fill="#48CAE4" stroke="#0077B6" stroke-width="3"/>
+  <rect x="286" y="122" width="44" height="22" rx="4" fill="#90E0EF" stroke="#0077B6" stroke-width="3"/>
+  <rect x="289" y="100" width="38" height="22" rx="4" fill="#48CAE4" stroke="#0077B6" stroke-width="3"/>
+  <rect x="292" y="78" width="32" height="22" rx="4" fill="#90E0EF" stroke="#0077B6" stroke-width="3"/>
+  <rect x="295" y="56" width="26" height="22" rx="4" fill="#48CAE4" stroke="#0077B6" stroke-width="3"/>
+  <rect x="304" y="24" width="8" height="32" rx="3" fill="#0077B6"/>
+  <!-- Fireworks / Stars -->
+  <circle cx="258" cy="54" r="4" fill="#FFCA3A"/>
+  <circle cx="352" cy="48" r="5" fill="#FF595E"/>
+  <circle cx="364" cy="78" r="3.5" fill="#8AC926"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" width="400" height="220">
+  <defs>
+    <linearGradient id="sky2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CFE1B9"/>
+      <stop offset="100%" stop-color="#E9F5DB"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="220" rx="20" fill="url(#sky2)"/>
+  <!-- Forest Hills -->
+  <path d="M0 165 Q120 130 240 160 T400 150 L400 220 L0 220 Z" fill="#718355"/>
+  <path d="M0 185 Q180 160 400 180 L400 220 L0 220 Z" fill="#87986A"/>
+  <!-- Lego Trees -->
+  <rect x="55" y="125" width="14" height="45" fill="#7F5539"/>
+  <rect x="34" y="85" width="56" height="45" rx="12" fill="#52B788" stroke="#2D6A4F" stroke-width="3"/>
+  <rect x="46" y="65" width="32" height="26" rx="8" fill="#74C69D" stroke="#2D6A4F" stroke-width="3"/>
+  <rect x="328" y="130" width="14" height="42" fill="#7F5539"/>
+  <rect x="308" y="92" width="54" height="44" rx="12" fill="#40916C" stroke="#1B4332" stroke-width="3"/>
+  <!-- Woodland Lego Library Cabin -->
+  <rect x="135" y="100" width="130" height="82" rx="10" fill="#FFE8D6" stroke="#CB997E" stroke-width="4"/>
+  <!-- Roof (Lego Red Bricks) -->
+  <polygon points="120,104 200,52 280,104" fill="#E63946" stroke="#9B2226" stroke-width="4"/>
+  <rect x="176" y="50" width="48" height="10" rx="4" fill="#FF595E"/>
+  <!-- Door & Windows -->
+  <rect x="184" y="132" width="32" height="50" rx="6" fill="#DDB892" stroke="#7F5539" stroke-width="3"/>
+  <rect x="148" y="120" width="24" height="24" rx="5" fill="#A8DADC" stroke="#457B9D" stroke-width="3"/>
+  <rect x="228" y="120" width="24" height="24" rx="5" fill="#A8DADC" stroke="#457B9D" stroke-width="3"/>
+  <!-- Open Book Sign -->
+  <rect x="176" y="80" width="48" height="24" rx="5" fill="#FFCA3A" stroke="#E09F3E" stroke-width="2.5"/>
+  <line x1="200" y1="82" x2="200" y2="102" stroke="#E09F3E" stroke-width="2.5"/>
+</svg>

@@ -1,0 +1,74 @@
+{
+  "siteTitle": "國小402班國語科 AI 智慧互動學習網站",
+  "semester": "114學年度 下學期",
+  "className": "402班",
+  "welcomeMessage": "歡迎來到 402 班國語積木樂園！跟著樂樂、文文和奇奇一起讀課文、玩闖關、收集星星和徽章吧！",
+  "lessons": [
+    {
+      "id": "lesson01",
+      "lessonNumber": 1,
+      "title": "追風的紙鳶",
+      "subtitle": "在失敗中學會觀察與調整的勇氣",
+      "status": "available",
+      "dataFile": "data/lesson01.json",
+      "coverImage": "assets/images/lesson01-theme.svg",
+      "themeColor": "#FF595E",
+      "estimatedMinutes": 20
+    },
+    {
+      "id": "lesson02",
+      "lessonNumber": 2,
+      "title": "山林裡的圖書館",
+      "subtitle": "用閱讀與分享點亮山村的微光",
+      "status": "available",
+      "dataFile": "data/lesson02.json",
+      "coverImage": "assets/images/lesson02-theme.svg",
+      "themeColor": "#8AC926",
+      "estimatedMinutes": 20
+    },
+    {
+      "id": "lesson03",
+      "lessonNumber": 3,
+      "title": "第三課（待解鎖）",
+      "subtitle": "老師上傳課文 PDF 後即可開放學習",
+      "status": "locked",
+      "dataFile": null,
+      "coverImage": "",
+      "themeColor": "#1982C4",
+      "estimatedMinutes": 20
+    },
+    {
+      "id": "lesson04",
+      "lessonNumber": 4,
+      "title": "第四課（待解鎖）",
+      "subtitle": "敬請期待本學期新單元",
+      "status": "locked",
+      "dataFile": null,
+      "coverImage": "",
+      "themeColor": "#FFCA3A",
+      "estimatedMinutes": 20
+    },
+    {
+      "id": "lesson05",
+      "lessonNumber": 5,
+      "title": "第五課（尚未開放）",
+      "subtitle": "敬請期待本學期新單元",
+      "status": "locked",
+      "dataFile": null,
+      "coverImage": "",
+      "themeColor": "#6A4C93",
+      "estimatedMinutes": 20
+    },
+    {
+      "id": "lesson06",
+      "lessonNumber": 6,
+      "title": "臺灣的驕傲",
+      "subtitle": "認識西螺大橋與臺北一○一的建築榮耀",
+      "status": "available",
+      "dataFile": "data/lesson06.json",
+      "coverImage": "assets/images/lesson06-theme.svg",
+      "themeColor": "#4EA8DE",
+      "estimatedMinutes": 20
+    }
+  ]
+}

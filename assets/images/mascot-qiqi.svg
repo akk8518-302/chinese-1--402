@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B7E4C7"/>
+      <stop offset="100%" stop-color="#8AC926"/>
+    </linearGradient>
+    <linearGradient id="body3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF595E"/>
+      <stop offset="100%" stop-color="#D62828"/>
+    </linearGradient>
+    <filter id="shadow3" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#000" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <!-- Cap -->
+  <rect x="64" y="16" width="72" height="20" rx="8" fill="#1982C4" stroke="#0F4C81" stroke-width="3"/>
+  <rect x="92" y="24" width="60" height="12" rx="6" fill="#1982C4" stroke="#0F4C81" stroke-width="3"/>
+  <!-- Head -->
+  <rect x="48" y="34" width="104" height="82" rx="22" fill="url(#bg3)" stroke="#558B2F" stroke-width="4" filter="url(#shadow3)"/>
+  <!-- Eyes -->
+  <circle cx="76" cy="70" r="7" fill="#1D3557"/>
+  <circle cx="78" cy="67" r="2.5" fill="#FFF"/>
+  <circle cx="124" cy="70" r="7" fill="#1D3557"/>
+  <circle cx="126" cy="67" r="2.5" fill="#FFF"/>
+  <!-- Eyebrows (energetic) -->
+  <line x1="65" y1="56" x2="85" y2="60" stroke="#1D3557" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="135" y1="56" x2="115" y2="60" stroke="#1D3557" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Grin -->
+  <path d="M 82 88 Q 100 102 118 88 Z" fill="#FFF" stroke="#1D3557" stroke-width="3"/>
+  <!-- Body -->
+  <rect x="54" y="118" width="92" height="60" rx="14" fill="url(#body3)" stroke="#9B1B1B" stroke-width="4" filter="url(#shadow3)"/>
+  <!-- Trophy / Lightning -->
+  <polygon points="104,126 90,148 100,148 96,166 112,142 102,142" fill="#FFCA3A" stroke="#E09F3E" stroke-width="2"/>
+</svg>
